@@ -2,7 +2,8 @@ import html, os
 MP_MUSICA = "https://mpago.la/12MWRpE"
 MP_SUNSET = "https://mpago.la/2SLt43t"
 WA_SITE = "https://wa.me/525133221400"
-WA_FLYER = "https://wa.me/523319780196"
+WA_FLYER = "https://wa.me/523351221400"
+WA_SENTIDO = "https://wa.me/523346693622"
 
 CSS = """
 *{box-sizing:border-box}
@@ -45,15 +46,18 @@ def page(title, body):
 </body></html>"""
 
 events = [
- dict(slug="musica-viva-2027", t="Música Viva", meta="Miércoles 20 de enero de 2027 · 6:00 pm<br>La Puerta Azul · Ajijic<br>$250 MXN", mp=MP_MUSICA,
+ dict(slug="musica-viva-2027", t="Música Viva", meta="Miércoles 20 de enero de 2027 · 6:00 pm<br>La Puerta Azul · Boulevard de Jin Xi 46, Ajijic<br>Preventa $250 MXN · $350 el día del evento", mp=MP_MUSICA,
       art="Sebastián Domínguez · Pablo Loaiza · Gilberto Ríos · Eleazar Soto",
       desc="Música original, una sola noche, irrepetible. Costa Rica · México."),
- dict(slug="sunset-set-2027", t="The Sunset Set", meta="Jueves 21 de enero de 2027 · cena 5:00 pm · concierto 6:00 pm<br>La Letra CH · Ajijic<br>$700 MXN (cena y concierto)", mp=MP_SUNSET,
+ dict(slug="sunset-set-2027", t="The Sunset Set", meta="Jueves 21 de enero de 2027 · cena 5:00 pm · concierto 6:00 pm<br>Letra CH · Cosalá<br>$700 MXN (incluye cena y concierto)", mp=MP_SUNSET,
       art="Eleazar Soto Quartet · Gala Dinner",
       desc="One night, one sunset, never repeated. Aforo limitado."),
- dict(slug="sebastian-dominguez-2027", t="Sebastián Domínguez Quartet", meta="Viernes 22 de enero de 2027 · hora por confirmar<br>4to Sentido Restaurant · Ajijic<br>Precio por confirmar", mp=None,
+ dict(slug="master-class-2027", t="Master Class · Armonía Modal", meta="Martes 19 de enero de 2027 · 4:00 pm – 6:00 pm<br>La Puerta Azul · Boulevard de Jin Xi 46, Ajijic<br>Entrada libre · Taller de la residencia artística", mp=None,
+      art="Impartida por Sebastián Domínguez",
+      desc="Herramientas para la construcción de un pensamiento libre en la composición e interpretación. Confirma tu lugar por WhatsApp."),
+ dict(slug="sebastian-dominguez-2027", t="Sebastián Domínguez Quartet", meta="Viernes 22 de enero de 2027 · cena 5:00 pm · concierto 6:00 pm<br>4to Sentido Restaurant · Chulavista 89, San Antonio Tlayacapan<br>$700 MXN (incluye cena y concierto) · Bebidas aparte", mp=None,
       art="Sebastián Domínguez Quartet",
-      desc="Jazz para saborear, una sola noche, irrepetible. Reservas por WhatsApp."),
+      desc="Jazz para saborear, una sola noche, irrepetible. Con Pablo Loaiza (batería), Gilberto Ríos (contrabajo) y Eleazar Soto (saxofón). Reservaciones y boletos en 4to Sentido: 33 4669 3622."),
 ]
 
 # Encuentro home
@@ -61,7 +65,7 @@ cards = "".join(f"""<a class="card" href="/{e['slug']}/"><div class="kicker">Aji
 <div class="meta">{e['meta']}</div><p class="small">{html.escape(e['art'])}</p></a>""" for e in events)
 home_body = f"""<div class="kicker">4.º Encuentro Internacional de Músicos de Jazz · Ajijic 2027</div>
 <h1>Música viva en el Lago de Chapala</h1>
-<p>Tres conciertos del 20 al 22 de enero de 2027, en tres espacios de Ajijic, con identidad propia cada uno. Elige un concierto para ver los detalles y comprar boletos en línea.</p>
+<p>Una residencia del 19 al 22 de enero de 2027, con master class y tres conciertos, en tres espacios de Ajijic, con identidad propia cada uno. Elige un concierto para ver los detalles y comprar boletos en línea.</p>
 <div class="grid">{cards}</div>
 <h2>Rezzonante</h2>
 <p>Rezzonante es un ecosistema de música en Ajijic, fundado en 2017. Tiene dos brazos: <a href="/producciones/">Rezzonante Producciones</a>, que organiza conciertos, la historia y los datos de cada temporada, y <a href="/estudio/">Rezzonante Estudio</a>, con clases y grabación.</p>
@@ -73,13 +77,13 @@ for e in events:
     if e["mp"]:
         cta = f'<a class="btn" href="{e["mp"]}">Comprar boletos en línea</a>'
     else:
-        cta = f'<a class="btn alt" href="{WA_FLYER}">Reservar por WhatsApp</a>'
+        cta = f'<a class="btn alt" href="{WA_SENTIDO if e["slug"]=="sebastian-dominguez-2027" else WA_FLYER}">Reservar por WhatsApp</a>'
     body = f"""<div class="kicker"><a href="/">← Encuentro 2027</a></div>
 <h1>{html.escape(e['t'])}</h1>
 <div class="meta" style="font-size:16px;margin:10px 0 18px">{e['meta']}</div>
 <p>{html.escape(e['desc'])}</p>
 <p class="small">{html.escape(e['art'])}</p>
 {cta}
-<p class="small">Informes por WhatsApp: 33 19 78 01 96.</p>"""
+<p class="small">Informes por WhatsApp: 33 51 22 14 00.</p>"""
     open(f"{e['slug']}/index.html","w",encoding="utf-8").write(page(e["t"]+" · Encuentro 2027", body))
 print("ok")
