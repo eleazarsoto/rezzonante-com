@@ -55,7 +55,7 @@ events = [
  dict(slug="master-class-2027", t="Master Class · Armonía Modal", meta="Martes 19 de enero de 2027 · 4:00 pm – 6:00 pm<br>La Puerta Azul · Boulevard de Jin Xi 46, Ajijic<br>Entrada libre · Taller de la residencia artística", mp=None,
       art="Impartida por Sebastián Domínguez",
       desc="Herramientas para la construcción de un pensamiento libre en la composición e interpretación. Confirma tu lugar por WhatsApp."),
- dict(slug="sebastian-dominguez-2027", t="Sebastián Domínguez Quartet", meta="Viernes 22 de enero de 2027 · cena 5:00 pm · concierto 6:00 pm<br>4to Sentido Restaurant · Chulavista 89, San Antonio Tlayacapan<br>$700 MXN (incluye cena y concierto) · Bebidas aparte", mp=None,
+ dict(slug="sebastian-dominguez-2027", t="Sebastián Domínguez Quartet", meta="Viernes 22 de enero de 2027 · cena 5:00 pm · concierto 6:00 pm<br>4to Sentido Restaurant · Chulavista 89, San Antonio Tlayacapan<br>$700 MXN (incluye cena y concierto) · Bebidas aparte", mp="https://mpago.la/2HYoY2z",
       art="Sebastián Domínguez Quartet",
       desc="Jazz para saborear, una sola noche, irrepetible. Con Pablo Loaiza (batería), Gilberto Ríos (contrabajo) y Eleazar Soto (saxofón). Reservaciones y boletos en 4to Sentido: 33 4669 3622."),
 ]
