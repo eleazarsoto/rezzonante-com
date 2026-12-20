@@ -1444,7 +1444,20 @@ def synopsis_block(slug, lang):
     title = "Sinopsis" if lang == "es" else "Synopsis"
     return f'<section class="bp-sin"><h2>{title}</h2><p>{html.escape(t)}</p></section>\n'
 
+HOME_INTRO = {
+    ("Sebastián Domínguez", "es"): "Su guitarra busca la armonía que nace del modo, y la convierte en una conversación entre el jazz de hoy y la memoria de sus raíces.",
+    ("Sebastián Domínguez", "en"): "His guitar follows the harmony that grows from the mode, turning it into a conversation between today's jazz and the memory of its roots.",
+    ("Pablo Loaiza", "es"): "Desde la batería construye el pulso con escucha. Entre Costa Rica y la Ciudad de México, su música cruza la improvisación con la fuerza de la Ribera de Chapala.",
+    ("Pablo Loaiza", "en"): "From the drums he builds the pulse by listening first. Between Costa Rica and Mexico City, his music crosses improvisation with the strength of the Chapala Lakeshore.",
+    ("Eleazar Soto", "es"): "Su saxofón habla desde Ajijic, donde vive desde 2014. Compone, toca y enseña buscando que cada nota tenga un lugar y una historia.",
+    ("Eleazar Soto", "en"): "His saxophone speaks from Ajijic, where he has lived since 2014. He composes, plays and teaches, looking for each note to have its place and its story.",
+    ("Gilberto Ríos", "es"): "El contrabajo y el bajo eléctrico le sirven para tender el puente entre el jazz, el flamenco y la fusión, con el lago como horizonte.",
+    ("Gilberto Ríos", "en"): "The double bass and the electric bass let him bridge jazz, flamenco and fusion, with the lake as his horizon.",
+}
+
 def _intro_for(name, lang):
+    if (name, lang) in HOME_INTRO:
+        return HOME_INTRO[(name, lang)]
     pairs = []
     pairs += [ARTIST_BIO.get("sebastian-dominguez-2027", {}).get(lang)]
     pairs += EXTRA_BIO.get(("musica-viva-2027", lang), []) + EXTRA_BIO.get(("musica-viva-2027", lang + "2"), [])
