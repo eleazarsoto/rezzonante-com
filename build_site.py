@@ -1424,7 +1424,7 @@ def artist_block(slug, lang):
         parts.append(f'<h3>{html.escape(bio["name"])} · {html.escape(bio["role"])}</h3><p>{html.escape(bio["intro"])}</p><ul>{lis}</ul>')
     return f'<section class="bp-artist"><h2>{title}</h2>' + "".join(parts) + '</section>\n'
 
-TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}"
+TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}#quienes{position:relative;z-index:3;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}"
 
 SYNOPSIS = {
  "master-class-2027": {"es": "Una clase abierta para músicos y estudiantes de la Ribera de Chapala sobre cómo construir un pensamiento libre en la composición y la interpretación.",
