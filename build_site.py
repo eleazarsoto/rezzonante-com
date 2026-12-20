@@ -400,7 +400,7 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 EVENTS = [
  dict(slug="musica-viva-2027", theme="encuentro", start="2027-01-20T18:00-06:00", end="2027-01-20T21:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=250, kicker="Miércoles 20 · Enero 2027", t="Música Viva",
       meta="6:00 pm · La Puerta Azul<br>Boulevard de Jin Xi 46, Ajijic", price="Entrada $250 MXN",
-      lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · bajo","Eleazar Soto · saxofón"],
+      lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · contrabajo y bajo eléctrico","Eleazar Soto · saxofón"],
       tag="Música original, una sola noche, irrepetible.", mp=MP_MUSICA, flyer="flyer-musica-viva.jpg",
       cta="Comprar boletos", extra="Venta de boletos en Mia's Boutique y en línea · Informes · WhatsApp 33 51 22 14 00"),
  dict(slug="sunset-set-2027", theme="sunset", start="2027-01-21T18:00-06:00", end="2027-01-21T21:00-06:00", venue="Letra CH", street="Cosalá", price_num=700, kicker="Jueves 21 · Enero 2027", t="The Sunset Set",
@@ -410,7 +410,7 @@ EVENTS = [
       cta="Comprar boletos", extra="Boletos en La Letra CH y en línea · Reserva tu mesa al 33 51 22 14 00 · Asientos limitados"),
  dict(slug="sebastian-dominguez-2027", theme="viernes", start="2027-01-22T18:00-06:00", end="2027-01-22T21:00-06:00", venue="4to Sentido Restaurant", street="Chulavista 89, San Antonio Tlayacapan", price_num=700, kicker="Viernes 22 · Enero 2027", t="Sebastián Domínguez Quartet",
       meta="Cena 5:00 pm · Concierto 6:00 pm<br>4to Sentido Restaurant · Chulavista 89, San Antonio Tlayacapan", price="$700 MXN · incluye cena y concierto · bebidas aparte",
-      lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · bajo","Eleazar Soto · saxofón"],
+      lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · contrabajo y bajo eléctrico","Eleazar Soto · saxofón"],
       tag="Una sola noche, irrepetible.", mp=MP_SEBAS, flyer="flyer-sebastian.jpg",
       cta="Comprar boletos", extra="Reservaciones y boletos en 4to Sentido · 33 51 22 14 00"),
  dict(slug="master-class-2027", theme="encuentro", start="2027-01-19T16:00-06:00", end="2027-01-19T18:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=0, kicker="Martes 19 · Enero 2027", t="Master Class · Armonía Modal",
@@ -536,9 +536,9 @@ POSTER["master-class-2027"] = dict(
     program=[], org_label="", org_text="", faq_buy="Confirma tu lugar escribiendo por WhatsApp al 33 51 22 14 00.",
 )
 POSTER_MEMBERS = {
-  "sebastian-dominguez-2027": [("Sebastián Domínguez", "Guitarra · líder del quartet"), ("Pablo Loaiza", "Batería"), ("Gilberto Ríos", "Bajo"), ("Eleazar Soto", "Saxofón")],
+  "sebastian-dominguez-2027": [("Sebastián Domínguez", "Guitarra · líder del quartet"), ("Pablo Loaiza", "Batería"), ("Gilberto Ríos", "Contrabajo y bajo eléctrico"), ("Eleazar Soto", "Saxofón")],
   "sunset-set-2027": [("Eleazar Soto", "Saxofón · Quartet")],
-  "musica-viva-2027": [("Sebastián Domínguez", "Guitarra · México"), ("Pablo Loaiza", "Batería · Costa Rica"), ("Gilberto Ríos", "Bajo · México"), ("Eleazar Soto", "Saxofón · México")],
+  "musica-viva-2027": [("Sebastián Domínguez", "Guitarra · México"), ("Pablo Loaiza", "Batería · Costa Rica"), ("Gilberto Ríos", "Contrabajo y bajo eléctrico · México"), ("Eleazar Soto", "Saxofón · México")],
 }
 
 def poster_page(e):
@@ -1244,12 +1244,12 @@ def home():
  </div>
  <div class="hero-img hero-scene">{scene("encuentro")}</div>
 </div></section>
-<div class="marquee"><div>Master Class <span>✦</span> Música Viva <span>✦</span> The Sunset Set <span>✦</span> Sebastián Domínguez Quartet <span>✦</span> Recording Session <span>✦</span></div></div>
+<div class="marquee"><div>Master Class <span>✦</span> Música Viva <span>✦</span> The Sunset Set <span>✦</span> Sebastián Domínguez Quartet <span>✦</span> Sesión de grabación <span>✦</span></div></div>
 <section class="wrap rv" aria-label="Cifras"><div class="stats">
 <div><b>139</b><span>conciertos producidos</span></div><div><b>25+</b><span>años enseñando música</span></div><div><b>16</b><span>países en el escenario</span></div><div><b>6</b><span>temporadas de El Lago Suena</span></div></div></section>
 <section id="quienes" class="wrap rv" style="padding-top:clamp(40px,6vw,70px);padding-bottom:10px"><p class="kicker">Lineup</p><h2>Quiénes tocan</h2>
 <div class="team">
- <figure><img src="/assets/photos/gilberto-rios.jpg" alt="Gilberto Ríos tocando el contrabajo" loading="lazy" width="800" height="533"><figcaption><b>Gilberto Ríos</b><span>Contrabajo</span></figcaption></figure>
+ <figure><img src="/assets/photos/gilberto-rios.jpg" alt="Gilberto Ríos tocando el contrabajo" loading="lazy" width="800" height="533"><figcaption><b>Gilberto Ríos</b><span>Contrabajo y bajo eléctrico</span></figcaption></figure>
  <figure><img src="/assets/photos/pablo-loaiza.jpg" alt="Pablo Loaiza en la batería" loading="lazy" width="800" height="533"><figcaption><b>Pablo Loaiza</b><span>Batería</span></figcaption></figure>
  <figure><img src="/assets/photos/sebastian-dominguez.jpg" alt="Sebastián Domínguez con su guitarra" loading="lazy" width="800" height="622"><figcaption><b>Sebastián Domínguez</b><span>Guitarra</span></figcaption></figure>
  <figure><img src="/assets/photos/eleazar-soto.jpg" alt="Eleazar Soto con su saxofón" loading="lazy" width="800" height="800"><figcaption><b>Eleazar Soto</b><span>Saxofón</span></figcaption></figure>
@@ -1295,7 +1295,7 @@ def home_en():
 <div><b>139</b><span>concerts produced</span></div><div><b>25+</b><span>years teaching music</span></div><div><b>16</b><span>countries on stage</span></div><div><b>6</b><span>seasons of El Lago Suena</span></div></div></section>
 <section id="quienes" class="wrap rv" style="padding-top:clamp(40px,6vw,70px);padding-bottom:10px"><p class="kicker">Lineup</p><h2>Who plays</h2>
 <div class="team">
- <figure><img src="/assets/photos/gilberto-rios.jpg" alt="Gilberto Ríos playing the double bass" loading="lazy" width="800" height="533"><figcaption><b>Gilberto Ríos</b><span>Double bass</span></figcaption></figure>
+ <figure><img src="/assets/photos/gilberto-rios.jpg" alt="Gilberto Ríos playing the double bass" loading="lazy" width="800" height="533"><figcaption><b>Gilberto Ríos</b><span>Double bass and electric bass</span></figcaption></figure>
  <figure><img src="/assets/photos/pablo-loaiza.jpg" alt="Pablo Loaiza on drums" loading="lazy" width="800" height="533"><figcaption><b>Pablo Loaiza</b><span>Drums</span></figcaption></figure>
  <figure><img src="/assets/photos/sebastian-dominguez.jpg" alt="Sebastián Domínguez with his guitar" loading="lazy" width="800" height="622"><figcaption><b>Sebastián Domínguez</b><span>Guitar</span></figcaption></figure>
  <figure><img src="/assets/photos/eleazar-soto.jpg" alt="Eleazar Soto with his saxophone" loading="lazy" width="800" height="800"><figcaption><b>Eleazar Soto</b><span>Saxophone</span></figcaption></figure>
