@@ -17,8 +17,8 @@ def kit(name, label=""):
 MP_MUSICA = "https://mpago.la/12MWRpE"
 MP_SUNSET = "https://mpago.la/2SLt43t"
 MP_SEBAS = "https://mpago.la/2HYoY2z"
-WA_FLYER = "https://wa.me/523319780196"   # WhatsApp de boletos y reservas (ver pendiente de confirmación)
-WA_STUDIO = "https://wa.me/525133221400"  # Estudio
+WA_FLYER = "https://wa.me/523351221400"   # WhatsApp de boletos y reservas (ver pendiente de confirmación)
+WA_STUDIO = "https://wa.me/523351221400"  # Estudio
 
 BASE = """
 *{box-sizing:border-box;margin:0;padding:0}
@@ -377,17 +377,17 @@ EVENTS = [
       meta="6:00 pm · La Puerta Azul<br>Boulevard de Jin Xi 46, Ajijic", price="Entrada $250 MXN",
       lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · bajo","Eleazar Soto · saxofón"],
       tag="Música original, una sola noche, irrepetible.", mp=MP_MUSICA, flyer="flyer-musica-viva.jpg",
-      cta="Comprar boletos", extra="Venta de boletos en Mia's Boutique y en línea · Informes · WhatsApp 33 19 78 01 96"),
+      cta="Comprar boletos", extra="Venta de boletos en Mia's Boutique y en línea · Informes · WhatsApp 33 51 22 14 00"),
  dict(slug="sunset-set-2027", theme="sunset", start="2027-01-21T18:00-06:00", end="2027-01-21T21:00-06:00", venue="Letra CH", street="Cosalá", price_num=700, kicker="Jueves 21 · Enero 2027", t="The Sunset Set",
       meta="Cena 5:00 pm · Concierto 6:00 pm<br>Letra CH · Cosalá", price="$700 MXN · incluye cena y concierto",
       lineup=["Eleazar Soto Quartet","Cena de gala","Concierto en vivo"],
       tag="One night, one sunset, never repeated. Aforo limitado.", mp=MP_SUNSET, flyer="flyer-sunset-set.jpg",
-      cta="Comprar boletos", extra="Boletos en La Letra CH y en línea · Reserva tu mesa al 33 1007 0216 · Asientos limitados"),
+      cta="Comprar boletos", extra="Boletos en La Letra CH y en línea · Reserva tu mesa al 33 51 22 14 00 · Asientos limitados"),
  dict(slug="sebastian-dominguez-2027", theme="viernes", start="2027-01-22T18:00-06:00", end="2027-01-22T21:00-06:00", venue="4to Sentido Restaurant", street="Chulavista 89, San Antonio Tlayacapan", price_num=700, kicker="Viernes 22 · Enero 2027", t="Sebastián Domínguez Quartet",
       meta="Cena 5:00 pm · Concierto 6:00 pm<br>4to Sentido Restaurant · Chulavista 89, San Antonio Tlayacapan", price="$700 MXN · incluye cena y concierto · bebidas aparte",
       lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · bajo","Eleazar Soto · saxofón"],
       tag="Jazz para saborear. Una sola noche, irrepetible.", mp=MP_SEBAS, flyer="flyer-sebastian.jpg",
-      cta="Comprar boletos", extra="Reservaciones y boletos en 4to Sentido · 33 4669 3622"),
+      cta="Comprar boletos", extra="Reservaciones y boletos en 4to Sentido · 33 51 22 14 00"),
  dict(slug="master-class-2027", theme="encuentro", start="2027-01-19T16:00-06:00", end="2027-01-19T18:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=0, kicker="Martes 19 · Enero 2027", t="Master Class · Armonía Modal",
       meta="4:00 pm – 6:00 pm · La Puerta Azul<br>Boulevard de Jin Xi 46, Ajijic", price="Entrada libre · confirma tu lugar",
       lineup=["Impartida por Sebastián Domínguez"],
@@ -466,12 +466,12 @@ POSTER = {
     facts=[("Jueves 21 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("Letra CH · Cosalá, Ajijic", "Asientos limitados")],
     price="$700", price_note="MXN · incluye cena y concierto",
     buy_note="Boletos en La Letra CH y en línea · Asientos limitados",
-    phone="33 1007 0216", phone_href="tel:+523310070216",
+    phone="33 51 22 14 00", phone_href="tel:+523351221400",
     photo="/assets/photos/eleazar-color.jpg", photo_alt="Eleazar Soto con saxofón",
     seal=None, sun=True, logo=("/assets/kit/letra_ch_color.png", "Letra CH"),
     program=[("Cena de gala", "5:00 pm", "Cena incluida con tu boleto."), ("Concierto en vivo", "6:00 pm", "Eleazar Soto Quartet, en vivo, una sola noche.")],
-    org_label="Sede: Letra CH", org_text="Letra CH · Cosalá, Ajijic, Jalisco. Reserva tu mesa al 33 1007 0216.",
-    faq_buy="Compra en línea con Mercado Pago o en La Letra CH. Reserva tu mesa al 33 1007 0216.",
+    org_label="Sede: Letra CH", org_text="Letra CH · Cosalá, Ajijic, Jalisco. Reserva tu mesa al 33 51 22 14 00.",
+    faq_buy="Compra en línea con Mercado Pago o en La Letra CH. Reserva tu mesa al 33 51 22 14 00.",
   ),
   "sebastian-dominguez-2027": dict(
     stage="sebas", plain=True, kicker="Música Viva · 4º Encuentro · Ajijic 2027",
@@ -479,13 +479,13 @@ POSTER = {
     tag="One night only · Never repeated",
     facts=[("Viernes 22 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("4to Sentido Restaurant", "Chulavista 89, San Antonio Tlayacapan")],
     price="$700", price_note="MXN · cena y concierto · bebidas no incluidas, barra de pago en el lugar",
-    buy_note="Reservaciones y boletos en 4to Sentido · 33 4669 3622",
-    phone="33 4669 3622", phone_href="tel:+523346693622",
+    buy_note="Reservaciones y boletos en 4to Sentido · 33 51 22 14 00",
+    phone="33 51 22 14 00", phone_href="tel:+523351221400",
     photo="/assets/kit/sebastian/web/12_retrato_Sebastian_Dominguez.webp", photo_alt="Sebastián Domínguez con guitarra",
     seal=("VIERNES", "22", "ENERO"), sun=False, logo=("/assets/kit/4to_sentido.png", "4to Sentido Restaurant"),
     program=[("Cena", "5:00 pm", "Cena incluida con tu boleto."), ("Concierto", "6:00 pm", "Sebastián Domínguez Quartet en vivo.")],
     org_label="Sede: 4to Sentido Restaurant", org_text="Chulavista 89, San Antonio Tlayacapan, Ajijic, Jalisco.",
-    faq_buy="Compra en línea con Mercado Pago o reserva en 4to Sentido al 33 4669 3622.",
+    faq_buy="Compra en línea con Mercado Pago o reserva en 4to Sentido al 33 51 22 14 00.",
   ),
 }
 POSTER["musica-viva-2027"] = dict(
@@ -495,9 +495,20 @@ POSTER["musica-viva-2027"] = dict(
     facts=[("Miércoles 20 de enero · 6:00 pm", "La Puerta Azul · Boulevard de Jin Xi 46, Ajijic")],
     price="$250", price_note="MXN · entrada",
     buy_note="Venta de boletos en Mia's Boutique y en línea",
-    phone="33 19 78 01 96", phone_href="https://wa.me/523319780196",
+    phone="33 51 22 14 00", phone_href="https://wa.me/523351221400",
     photo="", photo_alt="", seal=None, sun=False, logo=("/assets/kit/puerta_azul_azul_completo.png", "La Puerta Azul"),
     program=[], org_label="", org_text="", faq_buy="Compra en línea en Mercado Pago o en Mia's Boutique.",
+)
+POSTER["master-class-2027"] = dict(
+    stage="none", plain=True, free=True, kicker="La Puerta Azul · 4º Encuentro · Ajijic 2027",
+    h1="Master Class", sub="Armonía Modal · Sebastián Domínguez",
+    tag="Herramientas para la construcción de un pensamiento libre en la composición e interpretación.",
+    facts=[("Martes 19 de enero", "4:00 pm – 6:00 pm"), ("La Puerta Azul", "Boulevard de Jin Xi 46, Ajijic")],
+    price="Gratis", price_note="entrada libre · cupo limitado",
+    buy_note="Confirma tu lugar por WhatsApp",
+    phone="33 51 22 14 00", phone_href="https://wa.me/523351221400",
+    photo="", photo_alt="", seal=None, sun=False, logo=("/assets/kit/puerta_azul_azul_completo.png", "La Puerta Azul"),
+    program=[], org_label="", org_text="", faq_buy="Confirma tu lugar escribiendo por WhatsApp al 33 51 22 14 00.",
 )
 POSTER_MEMBERS = {
   "sebastian-dominguez-2027": [("Sebastián Domínguez", "Guitarra · líder del quartet"), ("Pablo Loaiza", "Batería"), ("Gilberto Ríos", "Bajo"), ("Eleazar Soto", "Saxofón")],
@@ -583,9 +594,210 @@ def poster_page(e):
     buy = f'<div class="buybar"><span class="serif">{html.escape(e["t"])}</span><a class="btn" href="{href}">{html.escape(e["cta"])}</a></div>'
     return page(e["t"], t, body, buy, desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=PZ_CSS)
 
+
+BUY_CSS = """
+.bp{background:var(--bg);color:var(--ink);min-height:100vh;padding:clamp(96px,12vh,120px) clamp(20px,5vw,40px) 72px}
+.bp-in{max-width:590px;margin:0 auto}
+.bp .bp-eyebrow{font-size:15px;color:var(--acc);margin:0}
+.bp h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(40px,6.4vw,58px);line-height:1.04;margin:14px 0 0;color:var(--ink)}
+.bp .bp-meta{margin:22px 0 0;font-size:16px;line-height:1.7}
+.bp .bp-meta b{font-weight:600}
+.bp .bp-meta a{color:var(--acc)}
+.bp .bp-meta .bp-doors{color:var(--ink);opacity:.78}
+.bp hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.bp h2{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 14px;color:var(--ink)}
+.bp .bp-row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.bp .bp-row:last-child{border-bottom:1px solid var(--line)}
+.bp .bp-row span:last-child{color:var(--ink);opacity:.78;font-size:15px;text-align:right}
+.bp .bp-row{flex-wrap:wrap}
+.bp .bp-prices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bp .bp-price{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px}
+.bp .bp-price.on{border-color:var(--acc)}
+.bp .bp-price small{display:block;font-size:13px;color:var(--ink);opacity:.78}
+.bp .bp-price strong{display:block;font-family:Georgia,serif;font-weight:400;font-size:36px;margin:6px 0 4px}
+.bp .bp-price em{display:block;font-style:normal;font-size:13px;color:var(--acc)}
+.bp .bp-step{display:flex;gap:12px;align-items:center;margin:0 0 14px}
+.bp .bp-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--bg);font-size:13px;font-weight:700;flex:none}
+.bp .bp-step h2{margin:0}
+.bp .bp-btn{display:block;text-align:center;background:var(--acc);color:var(--bg);font-weight:700;padding:16px;border-radius:4px;text-decoration:none;font-size:16px}
+.bp .bp-hint{text-align:center;color:var(--acc);font-size:13px;margin:10px 0 0}
+.bp .bp-qr{margin:22px 0 0;text-align:center}
+.bp .bp-qr img{width:180px;max-width:60%;height:auto;background:#fff;padding:12px;display:block;margin:0 auto}
+.bp .bp-qr figcaption{margin-top:10px;font-size:14px;opacity:.78}
+.bp .bp-bank{margin:22px 0 0;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:6px 16px}
+.bp .bp-bank .bp-row{font-size:15px}
+.bp .bp-bank-title{margin:18px 0 0;text-align:center;font-size:14px;opacity:.78}
+.bp-menu fieldset{border:0;padding:0;margin:0}
+.bp-menu legend{font-size:15px;opacity:.85;margin:0 0 12px;padding:0}
+.bp-dish{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:14px;margin:0 0 10px;cursor:pointer}
+.bp-dish input{margin-top:6px;accent-color:var(--acc);flex:none}
+.bp-dish b{display:block;font-family:Georgia,serif;font-weight:400;font-size:18px}
+.bp-dish small{display:block;font-size:14px;opacity:.78;margin-top:4px;line-height:1.45}
+.bp-field{display:block;font-size:14px;margin:16px 0 0}
+.bp-field input{display:block;width:100%;margin-top:6px;padding:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:4px;font:inherit}
+.bp-menu button.bp-btn{width:100%;margin-top:18px;border:0;cursor:pointer;font:inherit;font-weight:700}
+.bp .bp-help{margin:18px 0 0;font-size:15px;line-height:1.6;color:var(--ink);opacity:.78}
+.bp .bp-help a{color:var(--acc)}
+.bp .bp-foot{margin-top:48px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;line-height:1.7;color:var(--ink);opacity:.78}
+.bp .bp-foot a{color:var(--acc)}
+.bp .bp-back{display:inline-block;margin-top:18px;color:var(--acc);font-size:15px}
+.bp [hidden]{display:none!important}
+.bp .bp-err{margin:12px 0 0;font-size:15px;color:var(--acc);font-weight:600}
+.bp .bp-tipo{margin-top:18px}
+@media (max-width:520px){.bp .bp-prices{grid-template-columns:1fr}}
+"""
+
+BUY_QR = {
+  "musica-viva-2027": ("/assets/qr/qr-musica-viva.svg", "Música Viva"),
+  "sunset-set-2027": ("/assets/qr/qr-sunset-set.svg", "The Sunset Set"),
+  "sebastian-dominguez-2027": ("/assets/qr/qr-sebastian-dominguez.svg", "Sebastián Domínguez"),
+}
+
+SUNSET_MENU = [
+  ("Salmón cítrico", "Fresco salmón marinado en salsa de limón y naranja."),
+  ("Salmón parmesano & espinacas asadas", "Salmón servido sobre un espejo de salsa cremosa."),
+  ("Camarones al limón", "Bañados en salsa cremosa de limón con alcaparras."),
+  ("Camarones fritos al coco", "Empanizados con coco rayado y servidos con salsa especial."),
+  ("Chuleta whiskey", "Flameada con whiskey y manzana asada."),
+  ("Pollo pesto", "Pechuga al grill con nuestro pesto hecho en casa."),
+]
+
+# Endpoint de Google Apps Script (ver apps-script/Code.gs). Pegar aquí la URL
+# de "Implementar > Aplicación web" cuando esté publicada. Mientras esté vacía,
+# el formulario solo abre WhatsApp.
+SUNSET_ENDPOINT = ""
+
+def sunset_menu_html(wa_base):
+    dishes="".join(
+        f'<label class="bp-dish"><input type="radio" name="platillo" value="{html.escape(n)}" required><span><b>{html.escape(n)}</b><small>{html.escape(d)}</small></span></label>'
+        for n,d in SUNSET_MENU)
+    return ('<form class="bp-menu" id="bpMenu" novalidate>'
+            '<fieldset><legend>Elige tu platillo de cena · todos incluyen ensalada de la casa</legend>'+dishes+'</fieldset>'
+            '<fieldset class="bp-tipo"><legend>¿Cómo compraste tu boleto?</legend>'
+            '<label class="bp-dish"><input type="radio" name="tipo" value="Digital" checked><span><b>Digital</b><small>Pagué con Mercado Pago o transferencia.</small></span></label>'
+            '<label class="bp-dish"><input type="radio" name="tipo" value="Físico"><span><b>Boleto físico</b><small>Tengo un boleto impreso. Escribe su folio abajo.</small></span></label>'
+            '</fieldset>'
+            '<label class="bp-field" id="bpFolioWrap" hidden>Folio del boleto físico<input name="folio" maxlength="30" autocomplete="off"></label>'
+            '<label class="bp-field">Nombre completo (como en tu boleto)<input name="nombre" autocomplete="name" maxlength="80" required></label>'
+            '<p class="bp-err" id="bpErr" role="alert" hidden></p>'
+            '<button class="bp-btn" type="submit" id="bpSend">Enviar mi elección</button>'
+            '<p class="bp-help" id="bpOk" role="status" hidden></p>'
+            '</form>'
+            '<script>(function(){var f=document.getElementById("bpMenu");if(!f)return;'
+            'var ENDPOINT="'+SUNSET_ENDPOINT+'",WA="'+wa_base+'",EVENTO="The Sunset Set (21 de enero)";'
+            'var wrap=document.getElementById("bpFolioWrap"),err=document.getElementById("bpErr"),ok=document.getElementById("bpOk"),btn=document.getElementById("bpSend");'
+            'function tipo(){return f.tipo.value;}'
+            'Array.prototype.forEach.call(f.tipo,function(r){r.addEventListener("change",function(){var fis=tipo()==="Físico";wrap.hidden=!fis;if(!fis)f.folio.value="";});});'
+            'f.addEventListener("submit",function(ev){ev.preventDefault();err.hidden=true;ok.hidden=true;'
+            'var d=f.platillo.value,n=f.nombre.value.trim(),t=tipo(),folio=f.folio.value.trim();'
+            'if(!d){err.textContent="Elige un platillo.";err.hidden=false;return;}'
+            'if(!n){err.textContent="Escribe tu nombre como aparece en tu boleto.";err.hidden=false;return;}'
+            'if(t==="Físico"&&!folio){err.textContent="Escribe el folio de tu boleto físico.";err.hidden=false;return;}'
+            'var txt="Hola, soy "+n+(t==="Físico"?" (boleto físico, folio "+folio+")":"")+". Compré mi boleto para The Sunset Set (jueves 21 de enero). Mi platillo es: "+d+", con ensalada de la casa.";'
+            'var wa=WA+"?text="+encodeURIComponent(txt);'
+            'if(!ENDPOINT){window.open(wa,"_blank");return;}'
+            'btn.disabled=true;btn.textContent="Enviando…";'
+            'fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},'
+            'body:JSON.stringify({evento:EVENTO,nombre:n,platillo:d,tipo:t,folio:t==="Físico"?folio:""})})'
+            '.then(function(){ok.textContent="¡Listo! Tu elección quedó registrada. Si quieres, envía también tu comprobante por WhatsApp.";ok.hidden=false;f.reset();wrap.hidden=true;btn.textContent="Enviar mi elección";btn.disabled=false;})'
+            '.catch(function(){err.textContent="No pudimos registrar tu elección. Intenta de nuevo o escríbenos por WhatsApp.";err.hidden=false;btn.textContent="Enviar mi elección";btn.disabled=false;});'
+            '});})();</script>')
+
+def buy_page(e):
+    P = POSTER[e["slug"]]
+    href = e["mp"] or WA_FLYER
+    t = e["theme"]
+    meta_rows = "".join(f'<div class="bp-row"><span>{html.escape(a)}</span><span>{html.escape(b)}</span></div>' for a, b in P["facts"])
+    ev = {"@context":"https://schema.org","@type":"MusicEvent","name": e["t"], "startDate": e["start"], "endDate": e["end"],
+          "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+          "location":{"@type":"Place","name":e["venue"],"address":{"@type":"PostalAddress","streetAddress":e["street"],"addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"}},
+          "organizer":{"@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/"}}
+    if e["mp"]:
+        ev["offers"]={"@type":"Offer","url":e["mp"],"price":e["price_num"],"priceCurrency":"MXN","availability":"https://schema.org/InStock","validFrom":"2026-12-19"}
+
+    if P.get("free"):
+        wa_text = "Hola, quiero confirmar mi lugar en la " + P["h1"] + " (19 de enero, La Puerta Azul)."
+        wa_href = P["phone_href"] + "?text=" + __import__("urllib.parse").parse.quote(wa_text)
+        ev["@type"] = "EducationEvent"
+        body = f"""
+<main class="bp"><div class="bp-in">
+ <p class="bp-eyebrow">{html.escape(P["kicker"])}</p>
+ <h1>{html.escape(P["h1"])}<br>{html.escape(P["sub"])}</h1>
+ <div class="bp-meta">{meta_rows}</div>
+ <hr>
+ <h2>Horario</h2>
+ <div class="bp-row"><span>Inicio</span><span>4:00 pm</span></div>
+ <div class="bp-row"><span>Fin</span><span>6:00 pm</span></div>
+ <hr>
+ <h2>Entrada</h2>
+ <div class="bp-prices">
+  <div class="bp-price on"><small>Entrada</small><strong>{html.escape(P["price"])}</strong><em>{html.escape(P["price_note"])}</em></div>
+ </div>
+ <hr>
+ <div class="bp-step"><span class="bp-num">1</span><h2>Confirma tu lugar</h2></div>
+ <a class="bp-btn" href="{wa_href}">Confirmar por WhatsApp</a>
+ <p class="bp-hint">{html.escape(P["buy_note"])}</p>
+ <p class="bp-help">{html.escape(P["tag"])}</p>
+ <div class="bp-foot">
+  Una producción de Rezzonante Producciones · 4º Encuentro Internacional de Músicos de Jazz 2027<br>
+  <a href="mailto:rezzonante@gmail.com">rezzonante@gmail.com</a> · <a href="{P["phone_href"]}">{html.escape(P["phone"])}</a>
+  <br><a class="bp-back" href="/">← Volver al Encuentro · 19–22 enero 2027</a>
+ </div>
+</div></main>
+"""
+        return page(e["t"], t, body, "", desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS)
+
+    price_title = "Boleto" if e["slug"] != "musica-viva-2027" else "Entrada"
+    if P["program"]:
+        horario = "".join(f'<div class="bp-row"><span>{html.escape(n)}</span><span>{html.escape(h)}</span></div>' for n, h, _ in P["program"])
+    else:
+        horario = '<div class="bp-row"><span>Inicio</span><span>6:00 pm</span></div>'
+    if e["slug"] == "sunset-set-2027":
+        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Elige tu platillo</h2></div>'
+                      + sunset_menu_html("https://wa.me/523351221400"))
+    else:
+        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Confirma tu lugar</h2></div>'
+                      f'<p class="bp-help">Envía tu comprobante por WhatsApp a <a href="{P["phone_href"]}">{html.escape(P["phone"])}</a> para confirmar tu boleto.</p>')
+    body = f"""
+<main class="bp"><div class="bp-in">
+ <p class="bp-eyebrow">{html.escape(P["kicker"])}</p>
+ <h1>{html.escape(P["h1"])}<br>{html.escape(P["sub"])}</h1>
+ <div class="bp-meta">{meta_rows}</div>
+ <hr>
+ <h2>Horario</h2>
+ {horario}
+ <hr>
+ <h2>Boletos</h2>
+ <div class="bp-prices">
+  <div class="bp-price on"><small>{price_title}</small><strong>{html.escape(P["price"])}</strong><em>{html.escape(P["price_note"])}</em></div>
+  <div class="bp-price"><small>Compra</small><strong>Mercado Pago</strong><em>{html.escape(P["buy_note"])}</em></div>
+ </div>
+ <hr>
+ <div class="bp-step"><span class="bp-num">1</span><h2>Paga tu boleto</h2></div>
+ <a class="bp-btn" href="{href}">{html.escape(e["cta"])}</a>
+ <p class="bp-hint">Pago seguro con Mercado Pago</p>
+ <p class="bp-bank-title">— o transfiere manualmente con estos datos —</p>
+ <div class="bp-bank">
+  <div class="bp-row"><span>Banco</span><span>Mercado Pago W</span></div>
+  <div class="bp-row"><span>CLABE</span><span>722969010055966236</span></div>
+  <div class="bp-row"><span>Beneficiario</span><span>Jesus Eleazar Soto Luna</span></div>
+  <div class="bp-row"><span>Concepto</span><span>{html.escape(P["h1"])}</span></div>
+ </div>
+ <p class="bp-help">{html.escape(P["faq_buy"])}</p>
+ <hr>
+ {step2_html}
+ <div class="bp-foot">
+  Una producción de Rezzonante Producciones · 4º Encuentro Internacional de Músicos de Jazz 2027<br>
+  <a href="mailto:rezzonante@gmail.com">rezzonante@gmail.com</a> · <a href="{P["phone_href"]}">{html.escape(P["phone"])}</a>
+  <br><a class="bp-back" href="/">← Volver al Encuentro · 19–22 enero 2027</a>
+ </div>
+</div></main>
+"""
+    return page(e["t"], t, body, "", desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS)
+
 def event_page(e):
     if e["slug"] in POSTER:
-        return poster_page(e)
+        return buy_page(e)
     t = e["theme"]
     scene_key = {"musica-viva-2027":"encuentro","sunset-set-2027":"sunset","sebastian-dominguez-2027":"noche","master-class-2027":"master"}[e["slug"]]
     img = f'<div class="hero-img hero-scene">{scene(scene_key)}</div>'
