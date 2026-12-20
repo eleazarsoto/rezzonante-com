@@ -914,16 +914,16 @@ def sebas_menu_html(wa_base):
 
 BP_DESC = {
  "es": {
-  "master-class-2027": "Herramientas para la construcción de un pensamiento libre en la composición e interpretación.",
-  "musica-viva-2027": "Un concierto estelar con la música de los participantes del Encuentro: música original, producida en el Lago de Chapala, en la residencia La Puerta Azul.",
-  "sunset-set-2027": "Concierto en Letra CH, San Juan Cosalá: lo más bello, sofisticado y fino del jazz, con su tradición y su esencia, sobre un escenario bañado por el atardecer y la vista del Lago de Chapala. Disfruta la cena concierto.",
-  "sebastian-dominguez-2027": "Una cena de tres tiempos y un concierto del Sebastián Domínguez Quartet en 4to Sentido, con el atardecer de San Antonio Tlayacapan como telón. Primero la cena, después la música: una sola noche.",
+  "master-class-2027": "Una clase abierta para pensar con libertad la composición y la interpretación.",
+  "musica-viva-2027": "Un concierto de música original, creada y tocada aquí, en La Puerta Azul.",
+  "sunset-set-2027": "Jazz al atardecer, con cena y concierto frente al Lago de Chapala.",
+  "sebastian-dominguez-2027": "Cena de tres tiempos y concierto del Sebastián Domínguez Quartet en 4to Sentido.",
  },
  "en": {
-  "master-class-2027": "Tools for building free thinking in composition and interpretation.",
-  "musica-viva-2027": "A stellar concert with the music of the Encounter's participants: original music, produced at Lake Chapala, at the La Puerta Azul residency.",
-  "sunset-set-2027": "The most beautiful, refined and sophisticated side of jazz: its tradition and its essence, on a stage washed in the sunset of San Juan Cosalá, with a view of Lake Chapala. Enjoy dinner and concert.",
-  "sebastian-dominguez-2027": "A three-course dinner and a concert with the Sebastián Domínguez Quartet at 4to Sentido, with the sunset over San Antonio Tlayacapan as backdrop. Dinner first, then the music: one night only.",
+  "master-class-2027": "An open class on thinking freely about composition and performance.",
+  "musica-viva-2027": "A concert of original music, created and performed here at La Puerta Azul.",
+  "sunset-set-2027": "Jazz at sunset, with dinner and concert facing Lake Chapala.",
+  "sebastian-dominguez-2027": "A three-course dinner and concert with the Sebastián Domínguez Quartet at 4to Sentido.",
  },
 }
 
@@ -1072,9 +1072,7 @@ VENUE_BLOCK = {
 }
 
 def venue_block(slug, lang):
-    if slug != "sebastian-dominguez-2027":
-        return ""
-    return f'<p class="bp-desc bp-venue">{html.escape(VENUE_BLOCK[lang])}</p>'
+    return ""
 
 def buy_page_en(e):
     P = POSTER[e["slug"]]
@@ -1585,8 +1583,10 @@ def home_bios(text, lang):
 def finish_page(text, slug, lang):
     text = soldout_page(text, slug, lang)
     sb = synopsis_block(slug, lang)
-    if sb:
-        text = text.replace('<div class="bp-meta">', sb + '<div class="bp-meta">', 1)
+    vb = ""
+    if slug == "sebastian-dominguez-2027":
+        vb = f'<section class="bp-sin"><p class="kicker">{"El lugar" if lang == "es" else "The venue"}</p><p>{html.escape(VENUE_BLOCK[lang])}</p></section>'
+    below = (sb or "") + vb
     if slug == "sebastian-dominguez-2027" and '<main class="bp">' in text:
         text = text.replace('<main class="bp">', TABLE_CSS + '<style>.bp .bp-desc{font-size:20px;line-height:1.65}.bp .bp-row span{font-size:17px}.bp .bp-help,.bp .bp-hint{font-size:16px;opacity:1}.bp .bp-foot{font-size:15px;opacity:.95}.bp h2{font-size:28px}.bp .bp-field,.bp legend{font-size:17px}.bp .bp-price strong{font-size:44px}</style><main class="bp">', 1)
         text = text.replace('Elige tu platillo y tu mesa', 'Elige tu mesa').replace('Choose your dish and table', 'Choose your table')
@@ -1600,8 +1600,8 @@ def finish_page(text, slug, lang):
     if '<div class="bp-foot">' in text:
         text = text.replace('<div class="bp-foot">', buy_allies(slug, lang) + '<div class="bp-foot">', 1)
     blk = artist_block(slug, lang)
-    if blk:
-        text = text.replace('<div class="bp-foot">', blk + '<div class="bp-foot">', 1)
+    if below or blk:
+        text = text.replace('<div class="bp-foot">', below + (blk or "") + '<div class="bp-foot">', 1)
     return text
 
 PROD_CSS = """.ed-hero{padding:clamp(40px,7vw,80px) 0 20px}.ed-hero h1{font-size:clamp(34px,5vw,60px);line-height:1.05;max-width:18ch}
