@@ -1455,15 +1455,13 @@ def soldout_page(text, slug, lang):
 ARTIST_BIO = {
  "sebastian-dominguez-2027": {
   "es": dict(name="Sebastián Domínguez", role="Guitarra · líder del quartet",
-    intro="Guitarrista de jazz y compositor de la Ciudad de México, con formación en Barcelona. Su trayectoria lo ha llevado a tocar en Europa y Latinoamérica, y esta noche trae esa experiencia internacional a un concierto íntimo en el Cuarto Sentido.",
-    items=["Estudió guitarra de jazz en la ESMUC, en Barcelona, a donde se trasladó en 2010.",
-           "Ha tocado en Barcelona, Madrid, São Paulo y Panamá, y en festivales como JazzMx 2025 y el Festival Jazz Ajijic.",
-           "Ha colaborado con DUMA Quartet, incluido el disco Live at Milano Jazz Club, y es autor del Libro de Armonía Modal."]),
+    intro="Guitarrista de jazz y compositor de la Ciudad de México, formado en Barcelona. Esta noche trae su experiencia internacional al Cuarto Sentido.",
+    items=["Estudió guitarra de jazz en la ESMUC, en Barcelona.",
+           "Ha tocado en Barcelona, Madrid, São Paulo y Panamá, y en JazzMx 2025."]),
   "en": dict(name="Sebastián Domínguez", role="Guitar · quartet leader",
-    intro="Jazz guitarist and composer from Mexico City, trained in Barcelona. His career has taken him to stages in Europe and Latin America, and tonight he brings that international experience to an intimate concert at Cuarto Sentido.",
-    items=["Studied jazz guitar at ESMUC in Barcelona, where he moved in 2010.",
-           "Has played in Barcelona, Madrid, São Paulo and Panama, and at festivals such as JazzMx 2025 and the Jazz Ajijic Festival.",
-           "He has collaborated with DUMA Quartet, including the album Live at Milano Jazz Club, and is the author of the Libro de Armonía Modal."]),
+    intro="Jazz guitarist and composer from Mexico City, trained in Barcelona. Tonight he brings his international experience to Cuarto Sentido.",
+    items=["Studied jazz guitar at ESMUC in Barcelona.",
+           "Has played in Barcelona, Madrid, São Paulo and Panama, and at JazzMx 2025."]),
  },
  "musica-viva-2027": {
   "es": dict(name="Pablo Loaiza", role="Batería",
@@ -1530,12 +1528,12 @@ TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spa
 SYNOPSIS = {
  "master-class-2027": {"es": "Una clase abierta para músicos y estudiantes de la Ribera de Chapala sobre cómo construir un pensamiento libre en la composición y la interpretación.",
                         "en": "An open class for musicians and music students from the Chapala Lakeshore on how to build free thinking in composition and performance."},
- "musica-viva-2027": {"es": "Concierto de música original, creada y tocada aquí, en la Ribera de Chapala. En La Puerta Azul, en Ajijic, escucharás melodías que nacen de nuestra comunidad, con la libertad creativa de la improvisación y la intimidad de un concierto que muestra lo que este lugar crea.",
-                       "en": "A concert of original music, created and performed here on the Chapala Lakeshore. At La Puerta Azul in Ajijic, you will hear melodies born in our community, shaped by the creative freedom of improvisation and the intimacy of a live performance that shows what this place creates."},
- "sunset-set-2027": {"es": "Concierto de jazz al atardecer en Letra CH, San Juan Cosalá, frente al Lago de Chapala: swing, baladas y cena concierto. Una noche para quedarse hasta el final.",
-                       "en": "A jazz concert at sunset at Letra CH in San Juan Cosalá, facing Lake Chapala: swing, ballads and dinner concert. A night to stay for until the end."},
- "sebastian-dominguez-2027": {"es": "Un cuarteto que convierte el jazz en espectáculo, con arreglos vibrantes y momentos de sorpresa. Cena con concierto en 4to Sentido, en San Antonio Tlayacapan.",
-                       "en": "A quartet that turns jazz into a show, with vibrant arrangements and surprises. Dinner and concert at 4to Sentido in San Antonio Tlayacapan."},
+ "musica-viva-2027": {"es": "Concierto de música original con Sebastián Domínguez (guitarra), Pablo Loaiza (batería), Gilberto Ríos (contrabajo y bajo eléctrico) y Eleazar Soto (saxofón). En La Puerta Azul, en Ajijic, escucharás melodías que nacen de nuestra comunidad, con la libertad creativa de la improvisación.",
+                       "en": "A concert of original music with Sebastián Domínguez (guitar), Pablo Loaiza (drums), Gilberto Ríos (double bass and electric bass) and Eleazar Soto (saxophone). At La Puerta Azul in Ajijic, you will hear melodies born in our community, shaped by the creative freedom of improvisation."},
+ "sunset-set-2027": {"es": "Concierto de jazz al atardecer en Letra CH, San Juan Cosalá, frente al Lago de Chapala, con Eleazar Soto (saxofón) y su quartet: swing, baladas y cena concierto. Una noche para quedarse hasta el final.",
+                       "en": "A jazz concert at sunset at Letra CH in San Juan Cosalá, facing Lake Chapala, with Eleazar Soto (saxophone) and his quartet: swing, ballads and dinner concert. A night to stay for until the end."},
+ "sebastian-dominguez-2027": {"es": "Cuarteto de jazz con Sebastián Domínguez (guitarra), Pablo Loaiza (batería), Gilberto Ríos (contrabajo y bajo eléctrico) y Eleazar Soto (saxofón). Arreglos vibrantes y momentos de sorpresa, con cena y concierto en 4to Sentido, en San Antonio Tlayacapan.",
+                       "en": "A jazz quartet with Sebastián Domínguez (guitar), Pablo Loaiza (drums), Gilberto Ríos (double bass and electric bass) and Eleazar Soto (saxophone). Vibrant arrangements and surprises, with dinner and concert at 4to Sentido in San Antonio Tlayacapan."},
 }
 
 def synopsis_block(slug, lang):
