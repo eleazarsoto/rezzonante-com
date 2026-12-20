@@ -543,6 +543,10 @@ def poster_page(e):
 <section class="pz-panel rv"><div class="pz-wrap" style="padding-bottom:50px"><p class="kicker">Parte del Encuentro</p><h2>4º Encuentro Internacional de Músicos de Jazz</h2>
 <p style="max-width:640px;line-height:1.6">Cuatro días de jazz en Ajijic, del 19 al 22 de enero de 2027. <a href="/">Ver el programa completo →</a></p></div></section>
 """
+    # Landing de compra: sin horarios repetidos ni secciones del Encuentro; solo compra, datos y regreso al Encuentro
+    import re as _re
+    body = _re.sub(r'<section class="pz-panel rv"><div class="pz-wrap"[^>]*><p class="kicker">(Programa|Organiza|Parte del Encuentro)</p>.*?</div></section>\n', '', body, flags=_re.S)
+    body += '<section class="pz-panel"><div class="pz-wrap" style="padding-top:36px;padding-bottom:36px"><a class="btn ghost" href="/">← Volver al Encuentro · 19–22 enero 2027</a></div></section>\n'
     ev = {"@context":"https://schema.org","@type":"MusicEvent","name": e["t"], "startDate": e["start"], "endDate": e["end"],
           "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
           "location":{"@type":"Place","name":e["venue"],"address":{"@type":"PostalAddress","streetAddress":e["street"],"addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"}},
