@@ -98,9 +98,9 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>"""
 
 THEMES = {
  "encuentro": dict(bg="#F4EEE2", ink="#14262A", acc="#0E7C7B", accTxt="#F4EEE2", nav="#14262A", navtxt="#F4EEE2", card="#FBF7EE", line="#DCCDB0"),
- "musica":    dict(bg="#F3F1EA", ink="#1C2150", acc="#2B3A8C", accTxt="#F7F5EE", nav="#1C2150", navtxt="#F3F1EA", card="#FBFAF5", line="#D5D6E4"),
- "sunset":    dict(bg="#0D3A2C", ink="#F7EBD0", acc="#F7CF8A", accTxt="#0D3A2C", nav="#082A20", navtxt="#F7EBD0", card="#114A39", line="#2D6B57"),
- "sebas":     dict(bg="#0F0619", ink="#F1E9F8", acc="#B98BE0", accTxt="#0F0619", nav="#0A0412", navtxt="#F1E9F8", card="#1B0E2A", line="#3B2357"),
+ "musica":    dict(bg="#FAF8F2", ink="#262B80", acc="#353B94", accTxt="#FAF8F2", nav="#262B80", navtxt="#FAF8F2", card="#FFFFFF", line="#D9DBEA"),
+ "sunset":    dict(bg="#0B1B2C", ink="#FFF3E0", acc="#F2B560", accTxt="#0B1B2C", nav="#071420", navtxt="#FFF3E0", card="#132A40", line="#24405C"),
+ "sebas":     dict(bg="#0B1B2C", ink="#FFF3E0", acc="#F6A56A", accTxt="#0B1B2C", nav="#071420", navtxt="#FFF3E0", card="#132A40", line="#24405C"),
  "master":    dict(bg="#F4EEE2", ink="#14262A", acc="#0E7C7B", accTxt="#F4EEE2", nav="#14262A", navtxt="#F4EEE2", card="#FBF7EE", line="#DCCDB0"),
 }
 
@@ -215,7 +215,8 @@ EVENTS = [
 
 def event_page(e):
     t = e["theme"]
-    img = f'<div class="hero-img">{ART[t](e["t"])}</div>'
+    hero_img = {"musica-viva-2027":"/assets/kit/azul_hero_completo.webp","sunset-set-2027":"/assets/kit/color_hero_completo_atardecer.webp","sebastian-dominguez-2027":"/assets/kit/color_hero_completo_noche.webp","master-class-2027":"/assets/kit/azul_saxofon.webp"}[e["slug"]]
+    img = f'<div class="hero-img"><img src="{hero_img}" alt="Ilustración de {html.escape(e["t"])}" width="1400" height="809" fetchpriority="high"></div>'
     href = e["mp"] or WA_FLYER
     cta_label = e["cta"]
     e.setdefault("faq_buy", "Usa el botón de compra: el pago se procesa en Mercado Pago." if e["mp"] else "Confirma tu lugar escribiendo por WhatsApp; la entrada es libre.")
@@ -227,10 +228,10 @@ def event_page(e):
     if e["slug"] == "musica-viva-2027":
         portrait = '<section class="wrap rv"><div class="portrait"><img src="/assets/site/eleazar.jpg" alt="Eleazar Soto, saxofón" loading="lazy" width="900" height="900"><div><p class="kicker">Saxofón</p><h2>Eleazar Soto</h2><p>Saxofonista, compositor y educador musical en Ajijic, con más de 25 años de enseñanza.</p></div></div></section>'
     org_map = {
-      "musica-viva-2027": ('/assets/site/juntos-lago-suene.png', 'El Lago Suena · Ciclo Internacional de Jazz'),
-      "sebastian-dominguez-2027": ('/assets/site/juntos-lago-suene.png', 'El Lago Suena · Ciclo Internacional de Jazz'),
-      "sunset-set-2027": ('/assets/site/speakeasy.png', 'Lakeside Speakeasy'),
-      "master-class-2027": ('/assets/site/rz-studio.png', 'Rezzonante Estudio'),
+      "musica-viva-2027": ('/assets/kit/lagosuena_emblema.png', 'El Lago Suena · Sede: La Puerta Azul'),
+      "sebastian-dominguez-2027": ('/assets/kit/4to_sentido.png', 'Sede: 4to Sentido Restaurant'),
+      "sunset-set-2027": ('/assets/kit/letra_ch_color.png', 'Sede: Letra CH'),
+      "master-class-2027": ('/assets/kit/puerta_azul_azul_completo.png', 'Sede: La Puerta Azul'),
     }
     src, label = org_map[e["slug"]]
     org = f'<a class="logo-card" href="/producciones/"><div class="lg"><img src="{src}" alt="{html.escape(label)}" loading="lazy"></div><p>{html.escape(label)}</p></a>'
@@ -280,7 +281,7 @@ def home():
   <p style="margin-top:18px">Cuatro noches de jazz junto al Lago de Chapala: una master class, tres conciertos y una sola semana de música viva.</p>
   <div style="margin-top:26px"><a class="btn" href="#programa">Ver programa →</a> <a class="btn ghost" href="/producciones/" style="margin-left:10px">Rezzonante Producciones</a></div>
  </div>
- <div class="hero-img">{ART["musica"]("")}</div>
+ <div class="hero-img"><img src="/assets/kit/azul_hero_completo.webp" alt="Ilustración Música Viva 2027" width="1400" height="809" fetchpriority="high"></div>
 </div></section>
 <div class="marquee"><div>Master Class <span>✦</span> Música Viva <span>✦</span> The Sunset Set <span>✦</span> Sebastián Domínguez Quartet <span>✦</span> Recording Session <span>✦</span></div></div>
 <section class="wrap rv" aria-label="Cifras"><div class="stats">
@@ -297,6 +298,13 @@ def home():
  <a class="box rv" href="/musica-viva-2027/" style="text-decoration:none"><p class="kicker">20 ene · $250 MXN</p><h3>Música Viva</h3><p class="meta">Sebastián, Pablo, Gilberto y Eleazar</p></a>
  <a class="box rv" href="/sunset-set-2027/" style="text-decoration:none"><p class="kicker">21 ene · $700 MXN</p><h3>The Sunset Set</h3><p class="meta">Cena de gala · Letra CH, Cosalá</p></a>
  <a class="box rv" href="/sebastian-dominguez-2027/" style="text-decoration:none"><p class="kicker">22 ene · $700 MXN</p><h3>Sebastián Domínguez</h3><p class="meta">Quartet · 4to Sentido</p></a>
+</div></section>
+<section class="wrap rv" style="padding:30px 0 10px"><p class="kicker">Cuatro momentos</p><h2>Un disco por noche</h2>
+<div class="logos">
+ <div class="logo-card"><div class="lg"><img src="/assets/kit/azul_disco_dia.webp" alt="19 de enero · día" loading="lazy" width="400" height="400"></div><p>19 ene · Master Class · día</p></div>
+ <div class="logo-card"><div class="lg"><img src="/assets/kit/azul_disco_tarde.webp" alt="20 de enero · tarde" loading="lazy" width="400" height="400"></div><p>20 ene · Música Viva · tarde</p></div>
+ <div class="logo-card"><div class="lg"><img src="/assets/kit/color_disco_tarde.webp" alt="21 de enero · atardecer" loading="lazy" width="400" height="400"></div><p>21 ene · The Sunset Set · atardecer</p></div>
+ <div class="logo-card"><div class="lg"><img src="/assets/kit/color_disco_noche.webp" alt="22 de enero · noche" loading="lazy" width="400" height="400"></div><p>22 ene · Sebastián Domínguez · noche</p></div>
 </div></section>
 <section class="wrap rv" style="padding:30px 0 60px"><p class="kicker">Rezzonante</p><h2>Proyectos</h2>
 <div class="logos">
