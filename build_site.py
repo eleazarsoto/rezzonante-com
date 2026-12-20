@@ -231,25 +231,25 @@ h2.in::after{width:56px}
 
 MOBILE_CSS = """
 @media (max-width:760px){
- body{font-size:19.5px;line-height:1.6}
- p,li{font-size:19.5px;line-height:1.6}
+ body{font-size:21px;line-height:1.6}
+ p,li{font-size:21px;line-height:1.6}
  .kicker{font-size:14px;letter-spacing:.14em}
  h2{font-size:clamp(30px,8vw,38px)!important;line-height:1.15}
- .btn{font-size:18.5px;padding:16px 24px}
- .bio,.team figcaption span{font-size:18.5px!important;line-height:1.55;opacity:1}
+ .btn{font-size:20px;padding:16px 24px}
+ .bio,.team figcaption span{font-size:20px!important;line-height:1.55;opacity:1}
  .team figcaption b{font-size:20px}
  .ticket figcaption b{font-size:20px}
- .ticket figcaption span{font-size:18.5px!important;line-height:1.5}
- .ticket figcaption span[style]{font-size:18.5px!important;opacity:1!important}
- .tline div{font-size:19.5px}
+ .ticket figcaption span{font-size:20px!important;line-height:1.5}
+ .ticket figcaption span[style]{font-size:20px!important;opacity:1!important}
+ .tline div{font-size:21px}
  .tline b{font-size:24px}
  .prog-go{font-size:15px}
  .logo-card p{font-size:16px;line-height:1.45}
- .box p,.meta{font-size:18.5px}
- .ed-card p,.ed-row p{font-size:19.5px}
+ .box p,.meta{font-size:20px}
+ .ed-card p,.ed-row p{font-size:21px}
  .ed-row h3,.ed-card h3{font-size:24px}
  .bp .bp-desc{font-size:20px!important;line-height:1.6}
- .bp .bp-row span,.bp .bp-field,.bp legend,.bp-help,.bp-hint{font-size:18.5px!important}
+ .bp .bp-row span,.bp .bp-field,.bp legend,.bp-help,.bp-hint{font-size:20px!important}
  .bp .bp-price strong{font-size:44px}
  .bp input,.bp textarea{font-size:18px}
  .bp-foot{font-size:16px}
