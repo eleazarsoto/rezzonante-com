@@ -34,7 +34,7 @@ h2{font-size:clamp(30px,4.5vw,52px);margin-bottom:18px}
 p{font-size:clamp(16px,1.6vw,18px);max-width:62ch}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .nav{position:sticky;top:0;z-index:50;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px clamp(18px,4vw,40px);background:var(--nav);color:var(--navtxt);backdrop-filter:blur(8px)}
-.nav img{height:30px;width:auto;filter:brightness(0) invert(1)}
+.nav .brand{font-family:Georgia,serif;font-style:italic;font-size:20px;color:var(--navtxt);text-decoration:none}
 .nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
 .nav a{text-decoration:none;opacity:.85}
 .nav a:hover{opacity:1;text-decoration:underline}
@@ -120,11 +120,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>"""
 
 THEMES = {
- "encuentro": dict(bg="#F4EEE2", ink="#14262A", acc="#0E7C7B", accTxt="#F4EEE2", nav="#14262A", navtxt="#F4EEE2", card="#FBF7EE", line="#DCCDB0"),
- "musica":    dict(bg="#FAF8F2", ink="#262B80", acc="#353B94", accTxt="#FAF8F2", nav="#262B80", navtxt="#FAF8F2", card="#FFFFFF", line="#D9DBEA"),
- "sunset":    dict(bg="#0B1B2C", ink="#FFF3E0", acc="#F2B560", accTxt="#0B1B2C", nav="#071420", navtxt="#FFF3E0", card="#132A40", line="#24405C"),
- "sebas":     dict(bg="#0B1B2C", ink="#FFF3E0", acc="#F6A56A", accTxt="#0B1B2C", nav="#071420", navtxt="#FFF3E0", card="#132A40", line="#24405C"),
- "master":    dict(bg="#F4EEE2", ink="#14262A", acc="#0E7C7B", accTxt="#F4EEE2", nav="#14262A", navtxt="#F4EEE2", card="#FBF7EE", line="#DCCDB0"),
+ "encuentro": dict(bg="#FAF8F2", ink="#262B80", acc="#353B94", accTxt="#FAF8F2", nav="#262B80", navtxt="#FAF8F2", card="#FFFFFF", line="#D9DBEA"),
 }
 
 ART_CSS = """
@@ -187,12 +183,12 @@ def vars_(t):
     return ":root{" + ";".join(f"--{k}:{v}" for k, v in t.items()) + "}"
 
 def nav():
-    return """<header class="nav"><a href="/"><img src="/assets/rz-wordmark.png" alt="Rezzonante"></a>
-<nav><a href="/">Encuentro 2027</a><a href="/producciones/">Producciones</a><a href="/estudio/">Estudio</a><a href="/#contacto">Contacto</a></nav></header>"""
+    return """<header class="nav"><a class="brand" href="/">4º Encuentro · Ajijic 2027</a>
+<nav><a href="/#programa">Programa</a><a href="/producciones/">Producciones</a><a href="/estudio/">Estudio</a><a href="/#contacto">Contacto</a></nav></header>"""
 
 def footer():
-    return f"""<footer id="contacto">REZZONANTE · AJIJIC, JALISCO, MÉXICO<br>
-WhatsApp Estudio: <a href="{WA_STUDIO}">+52 33 5122 1400</a> · rezzonante@gmail.com</footer>"""
+    return f"""<footer id="contacto">4º ENCUENTRO INTERNACIONAL DE MÚSICOS DE JAZZ · AJIJIC, JALISCO<br>
+Organiza Rezzonante Producciones · <a href="{WA_STUDIO}">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com</footer>"""
 
 def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png", jsonld=None):
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
@@ -201,10 +197,10 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 <title>{html.escape(title)} · Rezzonante</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)} · Rezzonante"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="https://rezzonante.com{image}"><meta property="og:type" content="website">
-<meta name="theme-color" content="{THEMES[theme]['nav']}">
+<meta name="theme-color" content="{THEMES['encuentro']['nav']}">
 <link rel="preconnect" href="https://mpago.la">
 {ld}
-<style>{vars_(THEMES[theme])}{BASE}{ART_CSS}{LOGO_CSS}</style></head><body>
+<style>{vars_(THEMES["encuentro"])}{BASE}{ART_CSS}{LOGO_CSS}</style></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 {nav()}
 <main id="contenido">{body}</main>
@@ -237,7 +233,7 @@ EVENTS = [
 ]
 
 def event_page(e):
-    t = e["theme"]
+    t = "encuentro"
     hero_svg = {"musica-viva-2027":("azul_hero_completo.svg","Ilustración Música Viva"),"sunset-set-2027":("color_hero_atardecer.svg","Ilustración The Sunset Set"),"sebastian-dominguez-2027":("color_hero_noche.svg","Ilustración Sebastián Domínguez"),"master-class-2027":("azul_saxofon.svg","Ilustración Master Class")}[e["slug"]]
     img = f'<div class="hero-img">{kit(hero_svg[0], hero_svg[1])}</div>'
     href = e["mp"] or WA_FLYER
@@ -300,7 +296,7 @@ def home():
   <p class="kicker">Ajijic · Jalisco · 19 – 22 enero 2027</p>
   <h1 id="t-home" style="margin-top:14px">Encuentro Internacional de Músicos de Jazz</h1>
   <p style="margin-top:18px">Cuatro noches de jazz junto al Lago de Chapala: una master class, tres conciertos y una sola semana de música viva.</p>
-  <div style="margin-top:26px"><a class="btn" href="#programa">Ver programa →</a> <a class="btn ghost" href="/producciones/" style="margin-left:10px">Rezzonante Producciones</a></div>
+  <div style="margin-top:26px"><a class="btn" href="#programa">Ver programa →</a> <a class="btn ghost" href="/producciones/" style="margin-left:10px">Producciones</a></div>
  </div>
  <div class="hero-img">{kit("azul_hero_completo.svg", "Ilustración Encuentro 2027")}</div>
 </div></section>
@@ -334,12 +330,11 @@ def home():
  <div class="logo-card"><div class="lg">{kit("color_disco_tarde.svg","21 de enero · atardecer")}</div><p>21 ene · The Sunset Set · atardecer</p></div>
  <div class="logo-card"><div class="lg">{kit("color_disco_noche.svg","22 de enero · noche")}</div><p>22 ene · Sebastián Domínguez · noche</p></div>
 </div></section>
-<section class="wrap rv" style="padding:30px 0 60px"><p class="kicker">Rezzonante</p><h2>Proyectos</h2>
+<section class="wrap rv" style="padding:30px 0 60px"><p class="kicker">Aliados y proyectos</p><h2>Quiénes nos acompañan</h2>
 <div class="logos">
  <a class="logo-card" href="/producciones/"><div class="lg"><img src="/assets/site/ciclo-jazz-2026.png" alt="Ciclo Internacional de Jazz El Lago Suena 2026" loading="lazy"></div><p>Historia · El Lago Suena 2026</p></a>
  <a class="logo-card" href="/producciones/"><div class="lg"><img src="/assets/site/juntos-lago-suene.png" alt="Juntos hacemos que el Lago suene" loading="lazy"></div><p>Juntos hacemos que el Lago suene</p></a>
  <a class="logo-card" href="/producciones/"><div class="lg"><img src="/assets/site/speakeasy.png" alt="Lakeside Speakeasy" loading="lazy"></div><p>Lakeside Speakeasy</p></a>
- <a class="logo-card" href="/estudio/"><div class="lg"><img src="/assets/site/rz-studio.png" alt="Rezzonante Studio" loading="lazy"></div><p>Rezzonante Estudio · clases</p></a>
 </div></section>
 """
     return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body, desc="Cuatro noches de jazz en Ajijic, Jalisco, del 19 al 22 de enero de 2027.", jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
