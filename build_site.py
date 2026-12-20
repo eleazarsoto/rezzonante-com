@@ -280,7 +280,7 @@ def art_sebas(t):
 <text x="150" y="252" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="40" fill="#F1E9F8">Sebastián</text>
 <text x="150" y="292" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="40" fill="#F1E9F8">Domínguez</text>
 <text x="150" y="324" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" letter-spacing="8" fill="#B98BE0">QUARTET</text>
-<text x="150" y="366" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" letter-spacing="3" fill="#F1E9F8">JAZZ PARA SABOREAR · 22 ENE</text></svg>"""
+<text x="150" y="366" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" letter-spacing="3" fill="#F1E9F8">CUARTETO EN VIVO · 22 ENE</text></svg>"""
 
 def art_master(t):
     return f"""<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -410,7 +410,7 @@ EVENTS = [
  dict(slug="sebastian-dominguez-2027", theme="viernes", start="2027-01-22T18:00-06:00", end="2027-01-22T21:00-06:00", venue="4to Sentido Restaurant", street="Chulavista 89, San Antonio Tlayacapan", price_num=700, kicker="Viernes 22 · Enero 2027", t="Sebastián Domínguez Quartet",
       meta="Cena 5:00 pm · Concierto 6:00 pm<br>4to Sentido Restaurant · Chulavista 89, San Antonio Tlayacapan", price="$700 MXN · incluye cena y concierto · bebidas aparte",
       lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · bajo","Eleazar Soto · saxofón"],
-      tag="Jazz para saborear. Una sola noche, irrepetible.", mp=MP_SEBAS, flyer="flyer-sebastian.jpg",
+      tag="Una sola noche, irrepetible.", mp=MP_SEBAS, flyer="flyer-sebastian.jpg",
       cta="Comprar boletos", extra="Reservaciones y boletos en 4to Sentido · 33 51 22 14 00"),
  dict(slug="master-class-2027", theme="encuentro", start="2027-01-19T16:00-06:00", end="2027-01-19T18:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=0, kicker="Martes 19 · Enero 2027", t="Master Class · Armonía Modal",
       meta="4:00 pm – 6:00 pm · La Puerta Azul<br>Boulevard de Jin Xi 46, Ajijic", price="Entrada libre · confirma tu lugar",
@@ -808,13 +808,13 @@ BP_DESC = {
   "master-class-2027": "Herramientas para la construcción de un pensamiento libre en la composición e interpretación.",
   "musica-viva-2027": "Un concierto estelar con la música de los participantes del Encuentro: música original, producida en el Lago de Chapala, en la residencia La Puerta Azul.",
   "sunset-set-2027": "Lo más bello, sofisticado y fino del jazz: su tradición y su esencia, sobre un escenario bañado por el atardecer de San Juan Cosalá, con la vista del Lago de Chapala. Disfruta la cena concierto.",
-  "sebastian-dominguez-2027": "Jazz para saborear, en un escenario cálido de San Antonio Tlayacapan. Cena y concierto con el Sebastián Domínguez Quartet en 4to Sentido, una sola noche.",
+  "sebastian-dominguez-2027": "Una cena y un concierto con el Sebastián Domínguez Quartet en 4to Sentido, en un escenario cálido de San Antonio Tlayacapan. Una sola noche.",
  },
  "en": {
   "master-class-2027": "Tools for building free thinking in composition and interpretation.",
   "musica-viva-2027": "A stellar concert with the music of the Encounter's participants: original music, produced at Lake Chapala, at the La Puerta Azul residency.",
   "sunset-set-2027": "The most beautiful, refined and sophisticated side of jazz: its tradition and its essence, on a stage washed in the sunset of San Juan Cosalá, with a view of Lake Chapala. Enjoy dinner and concert.",
-  "sebastian-dominguez-2027": "Jazz to savor, in a warm room in San Antonio Tlayacapan. Dinner and concert with the Sebastián Domínguez Quartet at 4to Sentido, one night only.",
+  "sebastian-dominguez-2027": "A dinner and concert with the Sebastián Domínguez Quartet at 4to Sentido, in a warm room in San Antonio Tlayacapan. One night only.",
  },
 }
 
