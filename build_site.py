@@ -1013,8 +1013,8 @@ EN_EVENT = {
 }
 
 VENUE_BLOCK = {
-  "es": "Cae el atardecer en San Antonio Tlayacapan. Se sirve la cena y el cuarteto empieza a tocar: un concierto de jazz para escuchar con calma, con el mismo ritmo de la conversación en la mesa. Chulavista 89.",
-  "en": "The sun sets over San Antonio Tlayacapan. Dinner is served and the quartet begins to play: a jazz concert to listen to calmly, with the same rhythm as conversation at the table. Chulavista 89.",
+  "es": "Primero, la cena: una mesa para compartir con calma mientras cae el atardecer en San Antonio Tlayacapan. Después, el concierto de jazz del cuarteto, para escuchar sin prisa. Chulavista 89.",
+  "en": "First, dinner: a table to share slowly as the sun sets over San Antonio Tlayacapan. Then, the quartet's jazz concert, to listen without rush. Chulavista 89.",
 }
 
 def venue_block(slug, lang):
