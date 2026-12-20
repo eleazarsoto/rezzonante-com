@@ -15,7 +15,7 @@ var PESTANAS = {
   "master-class-2027": "Master Class"
 };
 
-var ENCABEZADOS = ["Fecha", "Folio", "Evento", "Nombre", "Personas", "Platillo", "Mesa", "Pago", "Idioma", "Estado"];
+var ENCABEZADOS = ["Fecha", "Folio", "Evento", "Nombre", "Personas", "Platillo", "Mesa", "Pago", "Idioma", "Estado", "Origen"];
 
 // El formulario envía sus datos como parámetros de la URL (GET).
 function doGet(e) {
@@ -50,7 +50,7 @@ function guardar(d) {
     var ss = SpreadsheetApp.openById(HOJA_ID);
     var sh = ss.getSheetByName(pestana) || ss.insertSheet(pestana);
     // Si la fila 1 no tiene los encabezados nuevos (hoja creada con el formato anterior), los reescribe
-    if (sh.getLastRow() === 0 || String(sh.getRange(1, 2).getValue()) !== "Folio") {
+    if (sh.getLastRow() === 0 || String(sh.getRange(1, ENCABEZADOS.length).getValue()) !== "Origen") {
       sh.getRange(1, 1, 1, ENCABEZADOS.length).setValues([ENCABEZADOS]);
     }
 
@@ -70,7 +70,8 @@ function guardar(d) {
       limpiar(d.mesa, 120),
       limpiar(d.pago, 40),
       limpiar(d.idioma, 4),
-      limpiar(d.estado, 40) || "Pendiente de confirmar"
+      limpiar(d.estado, 40) || "Pendiente de confirmar",
+      limpiar(d.origen, 80)
     ]);
     return respuesta({ ok: true, folio: folio });
   } catch (err) {
