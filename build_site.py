@@ -699,9 +699,9 @@ def sunset_menu_html(wa_base):
             'if(!ENDPOINT){window.open(wa,"_blank");return;}'
             'btn.disabled=true;btn.textContent="Enviando…";'
             'var q=new URLSearchParams({evento:EVENTO,nombre:n,platillo:d,tipo:t,folio:t==="Físico"?folio:""});'
-            'fetch(ENDPOINT+"?"+q.toString(),{mode:"no-cors",cache:"no-store"})'
-            '.then(function(){ok.textContent="¡Listo! Tu elección quedó registrada. Si quieres, envía también tu comprobante por WhatsApp.";ok.hidden=false;f.reset();wrap.hidden=true;btn.textContent="Enviar mi elección";btn.disabled=false;})'
-            '.catch(function(){err.textContent="No pudimos registrar tu elección. Intenta de nuevo o escríbenos por WhatsApp.";err.hidden=false;btn.textContent="Enviar mi elección";btn.disabled=false;});'
+            'var im=new Image();var done=false;function fin(){if(done)return;done=true;'
+            'ok.textContent="¡Listo! Tu elección quedó registrada. Si quieres, envía también tu comprobante por WhatsApp.";ok.hidden=false;f.reset();wrap.hidden=true;btn.textContent="Enviar mi elección";btn.disabled=false;}'
+            'im.onload=fin;im.onerror=fin;im.src=ENDPOINT+"?"+q.toString();setTimeout(fin,4000);'
             '});})();</script>')
 
 def buy_page(e):
