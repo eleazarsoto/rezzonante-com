@@ -175,6 +175,25 @@ THEMES = {
  "master": dict(bg="#F4EDE0", ink="#3A2A4A", acc="#9C4A66", accTxt="#FFFFFF", nav="#3A2A4A", navtxt="#F4EDE0", card="#FFFFFF", line="#DCCFD6"),
 }
 
+FLY_CSS = """
+.fly{position:relative;width:100%;max-width:560px;aspect-ratio:4/5;margin-left:auto;isolation:isolate}
+.fly .art{position:absolute;inset:0;z-index:0}
+.fly .art svg{width:100%;height:100%;display:block}
+.fly .ph{position:absolute;z-index:2;object-fit:cover;box-shadow:0 30px 60px -22px rgba(0,0,0,.65)}
+.fly .badge{position:absolute;z-index:4;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:700;letter-spacing:.14em;line-height:1.05;background:var(--acc);color:var(--accTxt);font-size:13px;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+.fly .badge b{display:block;font-size:44px;letter-spacing:0;line-height:1}
+.fly-sun .sun{position:absolute;z-index:1;left:12%;top:8%;width:66%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#FFE7A6 0,#F6B267 55%,#E9785A 100%);box-shadow:0 0 90px 12px rgba(243,198,119,.28)}
+.fly-sun .ph{left:14%;top:6%;width:62%;height:90%;border-radius:4px}
+.fly-sun .badge{right:4%;top:4%}
+.fly-noche{background:radial-gradient(ellipse at 50% 30%,#4A2A7A 0,rgba(42,23,71,0) 65%)}
+.fly-noche .ph{left:8%;top:6%;width:84%;height:auto;aspect-ratio:860/600;border-radius:6px}
+.fly-noche .art{top:auto;left:auto;right:-3%;bottom:-2%;width:62%;height:auto;aspect-ratio:1}
+.fly-noche .badge{left:4%;top:4%}
+.fly-noche .art{border-radius:50%;overflow:hidden;background:transparent;box-shadow:none}
+.fly-noche .art svg{clip-path:circle(50% at 50% 50%)}
+@media (max-width:820px){.fly{max-width:100%}}
+"""
+
 ART_CSS = """
 .art{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 30px 60px -28px rgba(0,0,0,.5);isolation:isolate}
 .art svg{position:absolute;inset:0;width:100%;height:100%}
@@ -304,7 +323,7 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 <meta name="theme-color" content="{T['nav']}">
 <link rel="preconnect" href="https://mpago.la">
 {ld}
-<style>{vars_(T)}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}</style></head><body>
+<style>{vars_(T)}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}{FLY_CSS}</style></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 {nav()}
 <main id="contenido">{body}</main>
@@ -340,6 +359,17 @@ def event_page(e):
     t = e["theme"]
     scene_key = {"musica-viva-2027":"encuentro","sunset-set-2027":"sunset","sebastian-dominguez-2027":"noche","master-class-2027":"master"}[e["slug"]]
     img = f'<div class="hero-img hero-scene">{scene(scene_key)}</div>'
+    if e["slug"] == "sunset-set-2027":
+        img = ('<div class="hero-img"><div class="fly fly-sun" role="img" aria-label="The Sunset Set · Eleazar Soto Quartet">'
+               '<div class="sun" aria-hidden="true"></div>'
+               f'<div class="art" aria-hidden="true">{kit("color_hero_atardecer.svg")}</div>'
+               '<img class="ph" src="/assets/photos/eleazar-color.jpg" alt="Eleazar Soto con saxofón" loading="lazy">'
+               '<div class="badge"><div>JUEVES<b>21</b>ENERO</div></div></div></div>')
+    if e["slug"] == "sebastian-dominguez-2027":
+        img = ('<div class="hero-img"><div class="fly fly-noche" role="img" aria-label="Sebastián Domínguez Quartet · guitarra">'
+               '<img class="ph" src="/assets/photos/sebastian-color.jpg" alt="Sebastián Domínguez con guitarra" loading="lazy">'
+               f'<div class="art" aria-hidden="true">{kit("color_disco_noche.svg")}</div>'
+               '<div class="badge"><div>VIERNES<b>22</b>ENERO</div></div></div></div>')
     href = e["mp"] or WA_FLYER
     cta_label = e["cta"]
     e.setdefault("faq_buy", "Usa el botón de compra: el pago se procesa en Mercado Pago." if e["mp"] else "Confirma tu lugar escribiendo por WhatsApp; la entrada es libre.")
