@@ -739,8 +739,12 @@ def buy_page(e):
         step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Elige tu platillo</h2></div>'
                       + sunset_menu_html("https://wa.me/523351221400"))
     else:
-        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Confirma tu lugar</h2></div>'
-                      f'<p class="bp-help">Envía tu comprobante por WhatsApp a <a href="{P["phone_href"]}">{html.escape(P["phone"])}</a> para confirmar tu boleto.</p>')
+        import urllib.parse as _up
+        _wa_txt = f"Hola, ya pagué mi boleto para {P['h1']} {P['sub']}. Mi nombre es: "
+        _wa_href = P["phone_href"] + "?text=" + _up.quote(_wa_txt)
+        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Confirma por WhatsApp</h2></div>'
+                      '<p class="bp-help">Pulsa el botón, escribe tu nombre y envía tu comprobante. Así queda confirmado tu boleto.</p>'
+                      f'<a class="bp-btn" href="{_wa_href}">Confirmar mi boleto por WhatsApp</a>')
     body = f"""
 <main class="bp"><div class="bp-in">
  <p class="bp-eyebrow">{html.escape(P["kicker"])}</p>
