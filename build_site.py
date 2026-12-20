@@ -368,12 +368,12 @@ ACT_MENU_EN = ('<details class="act-menu"><summary>Activities</summary><div>'
 
 def nav(lang="es", cur=""):
     if lang == "en":
-        links = ('<a href="/en/#programa">Program</a>' + '<a href="/en/producciones/">Productions</a>'
+        links = ('<a href="/en/#programa">Program</a>' + ACT_MENU_EN + '<a href="/en/producciones/">Productions</a>'
                  '<a href="/en/estudio/">Studio</a><a href="/en/#contacto">Contact</a>')
         brand = "4th Encounter · Ajijic 2027"; ahref = "/en/"
         es_link = cur or "/"; en_link = "/en/" + cur.lstrip("/") if cur else "/en/"
     else:
-        links = ('<a href="/#programa">Programa</a>' + '<a href="/producciones/">Producciones</a>'
+        links = ('<a href="/#programa">Programa</a>' + ACT_MENU_ES + '<a href="/producciones/">Producciones</a>'
                  '<a href="/estudio/">Estudio</a><a href="/#contacto">Contacto</a>')
         brand = "4º Encuentro · Ajijic 2027"; ahref = "/"
         es_link = cur or "/"; en_link = "/en/" + cur.lstrip("/") if cur else "/en/"
