@@ -401,6 +401,7 @@ PZ_CSS = """
 body>.pz-stage.pz-stage{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:paint}
 .pz-stage .pz-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
 .pz-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 42%,transparent 72%)}
+.pz-hero.plain{grid-template-columns:1fr;max-width:860px}
 .pz-hero{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(24px,4vw,64px);max-width:1280px;margin:0 auto;padding:clamp(110px,16vh,150px) clamp(20px,5vw,72px) clamp(60px,8vh,90px)}
 .pz-kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0}
 .pz-h1{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(56px,9vw,132px);line-height:.92;margin:16px 0 6px;color:var(--ink);letter-spacing:-.01em}
@@ -459,7 +460,7 @@ body>.pz-stage.pz-stage{position:fixed;inset:0;z-index:0;pointer-events:none;ove
 
 POSTER = {
   "sunset-set-2027": dict(
-    stage="sunset", kicker="Letra CH presenta · Música Viva 2027",
+    stage="sunset", plain=True, kicker="Letra CH presenta · Música Viva 2027",
     h1="The Sunset Set", sub="Eleazar Soto Quartet",
     tag="One night · One sunset · Never repeated",
     facts=[("Jueves 21 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("Letra CH · Cosalá, Ajijic", "Asientos limitados")],
@@ -473,7 +474,7 @@ POSTER = {
     faq_buy="Compra en línea con Mercado Pago o en La Letra CH. Reserva tu mesa al 33 1007 0216.",
   ),
   "sebastian-dominguez-2027": dict(
-    stage="sebas", kicker="Música Viva · 4º Encuentro · Ajijic 2027",
+    stage="sebas", plain=True, kicker="Música Viva · 4º Encuentro · Ajijic 2027",
     h1="Sebastián Domínguez", sub="Quartet",
     tag="One night only · Never repeated",
     facts=[("Viernes 22 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("4to Sentido Restaurant", "Chulavista 89, San Antonio Tlayacapan")],
@@ -487,9 +488,21 @@ POSTER = {
     faq_buy="Compra en línea con Mercado Pago o reserva en 4to Sentido al 33 4669 3622.",
   ),
 }
+POSTER["musica-viva-2027"] = dict(
+    stage="none", plain=True, kicker="La Puerta Azul · 4º Encuentro · Ajijic 2027",
+    h1="Música Viva", sub="Sebastián Domínguez · Pablo Loaiza · Gilberto Ríos · Eleazar Soto",
+    tag="Música original · Una sola noche · Irrepetible",
+    facts=[("Miércoles 20 de enero · 6:00 pm", "La Puerta Azul · Boulevard de Jin Xi 46, Ajijic")],
+    price="$250", price_note="MXN · entrada",
+    buy_note="Venta de boletos en Mia's Boutique y en línea",
+    phone="33 19 78 01 96", phone_href="https://wa.me/523319780196",
+    photo="", photo_alt="", seal=None, sun=False, logo=("/assets/kit/puerta_azul_azul_completo.png", "La Puerta Azul"),
+    program=[], org_label="", org_text="", faq_buy="Compra en línea en Mercado Pago o en Mia's Boutique.",
+)
 POSTER_MEMBERS = {
   "sebastian-dominguez-2027": [("Sebastián Domínguez", "Guitarra · líder del quartet"), ("Pablo Loaiza", "Batería"), ("Gilberto Ríos", "Bajo"), ("Eleazar Soto", "Saxofón")],
   "sunset-set-2027": [("Eleazar Soto", "Saxofón · Quartet")],
+  "musica-viva-2027": [("Sebastián Domínguez", "Guitarra · México"), ("Pablo Loaiza", "Batería · Costa Rica"), ("Gilberto Ríos", "Bajo · México"), ("Eleazar Soto", "Saxofón · México")],
 }
 
 def poster_page(e):
@@ -502,7 +515,9 @@ def poster_page(e):
                  '<img class="pz-bg" src="/assets/kit/sebastian/web/FONDO_completo_sin_retrato_1200x1600.webp" alt="">'
                  '</div>')
     sun = ""
-    if P["sun"]:
+    if P.get("plain"):
+        stage = ""
+    elif P["sun"]:
         _layers = [("02",173,-73,1014,907),("03",398,98,564,564),("04",319,19,722,722),("05",0,640,1200,72),("06",0,690,1200,52),("08",10,640,360,262),("09",15,780,287,183)]
         _lay = "".join(f'<img class="ly ly-{k}" src="/assets/kit/sunset/elements/{k}.webp" alt="" aria-hidden="true" loading="lazy" style="position:absolute;left:{x/12:.3f}%;top:{y/16:.3f}%;width:{w/12:.3f}%;height:{h/16:.3f}%">' for k,x,y,w,h in _layers)
         sun = ('<div class="pz-scene" aria-hidden="true"><div class="pz-refl" aria-hidden="true"></div>' + _lay + '</div>'
@@ -518,9 +533,13 @@ def poster_page(e):
     members = "".join(f'<div class="pz-card"><b>{html.escape(n)}</b><span>{html.escape(r)}</span></div>' for n, r in POSTER_MEMBERS[e["slug"]])
     href = e["mp"] or WA_FLYER
     lineup_title = "Quiénes tocan" if e["slug"] == "sebastian-dominguez-2027" else "Programa de la noche"
+    visual_html = "" if P.get("plain") else (
+        '<div class="pz-visual pz-in d2' + (' sun-vis' if P['sun'] else '') + '" style="' + ('aspect-ratio:auto;width:min(100%,480px)' if P['sun'] else '') + '">'
+        + (sun if P["sun"] else '<img class="pz-photo" src="' + P["photo"] + '" alt="' + html.escape(P["photo_alt"]) + '">')
+        + seal + logo + '</div>')
     body = f"""
 {stage}
-<section class="pz-hero">
+<section class="pz-hero{' plain' if P.get('plain') else ''}">
  <div class="pz-copy">
   <p class="pz-kicker pz-in">{html.escape(P["kicker"])}</p>
   <h1 class="pz-h1 pz-in d2">{html.escape(P["h1"])}</h1>
@@ -534,11 +553,7 @@ def poster_page(e):
   </div>
   <p class="pz-note pz-in d4">{html.escape(P["buy_note"])}</p>
  </div>
- <div class="pz-visual pz-in d2{' sun-vis' if P['sun'] else ''}" style="{'aspect-ratio:auto;width:min(100%,480px)' if P['sun'] else ''}">
-  {sun if P["sun"] else '<img class="pz-photo" src="' + P["photo"] + '" alt="' + html.escape(P["photo_alt"]) + '">'}
-  {seal}
-  {logo}
- </div>
+ {visual_html}
 </section>
 <div class="marquee"><div>{" <span>✦</span> ".join(html.escape(x) for x in e["lineup"])} <span>✦</span> {html.escape(e["t"])}</div></div>
 <section class="pz-panel rv"><div class="pz-wrap"><p class="kicker">Lineup</p><h2>{lineup_title}</h2><div class="pz-program">{members}</div></div></section>
@@ -709,7 +724,8 @@ def home():
  <a class="logo-card" href="/producciones/"><div class="lg"><img src="/assets/site/speakeasy.png" alt="Lakeside Speakeasy" loading="lazy"></div><p>Lakeside Speakeasy</p></a>
 </div></section>
 """
-    return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body, desc="Cuatro noches de jazz en Ajijic, Jalisco, del 19 al 22 de enero de 2027.", jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
+    body = ('<div class="pz-stage" aria-hidden="true"><img class="pz-bg" src="/assets/kit/azul_hero_completo.webp" alt="" style="object-fit:contain;object-position:right center;opacity:.35"></div>\n' + body)
+    return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body, extra=PZ_CSS, desc="Cuatro noches de jazz en Ajijic, Jalisco, del 19 al 22 de enero de 2027.", jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
 
 def write(path, text):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
