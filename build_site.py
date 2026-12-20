@@ -47,6 +47,16 @@ p{font-size:clamp(16px,1.6vw,18px);max-width:62ch}
 body>*:not(.site-back):not(.site-back-img){position:relative;z-index:1}
 .site-back{position:fixed;z-index:0;top:0;right:0;height:100vh;aspect-ratio:3/4;pointer-events:none;overflow:hidden}
 .site-back::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--bg) 18%,rgba(0,0,0,0) 62%)}
+.site-parts{position:fixed;z-index:0;top:56px;right:0;width:min(62vw,980px);height:calc(100vh - 56px);pointer-events:none}
+.site-parts::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--bg) 14%,rgba(0,0,0,0) 55%)}
+.site-parts .pt{position:absolute;height:auto;display:block;animation:sebflot 10s ease-in-out infinite alternate}
+.site-parts .pt-disco_tarde{animation-duration:14s}
+.sb-photo{display:block;width:100%;max-width:480px;height:auto;margin-left:auto;aspect-ratio:3/4;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.fly-photo{position:relative;width:100%;max-width:460px;aspect-ratio:4/5;margin-left:auto}
+.fly-photo .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;box-shadow:0 30px 60px -22px rgba(0,0,0,.65)}
+.fly-photo .badge{position:absolute;z-index:4;right:4%;top:4%;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:700;letter-spacing:.14em;line-height:1.05;background:var(--acc);color:var(--accTxt);font-size:13px}
+.fly-photo .badge b{display:block;font-size:44px;letter-spacing:0;line-height:1}
+@media (max-width:820px){.site-parts{display:none}.sb-photo{max-width:100%}}
 .site-back-img{position:fixed;z-index:0;right:-6%;bottom:-3%;width:min(56vw,860px);height:auto;opacity:.55;pointer-events:none}
 @media (max-width:820px){.site-back{height:auto;width:100vw;top:auto;bottom:0;right:auto;left:0;aspect-ratio:3/4;opacity:.16}.site-back::after{background:linear-gradient(to bottom,var(--bg) 0,rgba(0,0,0,0) 60%)}.site-back-img{display:none}}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
@@ -387,26 +397,39 @@ def event_page(e):
     if e["slug"] == "sunset-set-2027":
         back = '<img class="site-back-img" src="/assets/kit/sunset/back.webp" alt="" aria-hidden="true" loading="lazy">'
     if e["slug"] == "sunset-set-2027":
-        img = ('<div class="hero-img"><div class="fly fly-sun" role="img" aria-label="The Sunset Set · Eleazar Soto Quartet">'
-               '<div class="sun" aria-hidden="true"></div>'
-               '<div class="refl" aria-hidden="true"></div>'
+        img = ('<div class="hero-img"><div class="fly fly-photo" role="img" aria-label="Eleazar Soto con saxofón">'
                '<img class="ph" src="/assets/photos/eleazar-color.jpg" alt="Eleazar Soto con saxofón" loading="lazy">'
-               '<img class="fly-logo" src="/assets/kit/letra_ch_color.png" alt="Letra CH" loading="lazy">'
                '<div class="badge"><div>JUEVES<b>21</b>ENERO</div></div></div></div>')
+        _parts = [
+          ("color_disco_tarde", "28%", "14%", "50%"),
+          ("color_saxofon", "42%", "6%", "22%"),
+          ("color_contrabajo", "4%", "22%", "24%"),
+          ("color_guitarra", "80%", "28%", "18%"),
+          ("color_bateria", "40%", "66%", "20%"),
+          ("color_partitura_A7", "2%", "80%", "16%"),
+          ("color_partitura_Db7_Fm11", "74%", "4%", "24%"),
+        ]
+        back = ('<div class="site-parts" aria-hidden="true">' + "".join(
+            f'<img class="pt pt-{n[6:]}" src="/assets/kit/sunset/parts/{n}.webp" alt="" loading="lazy" style="left:{l};top:{t};width:{w}">'
+            for n,l,t,w in _parts) + '</div>')
+        back += ''
     if e["slug"] == "sebastian-dominguez-2027":
         import json as _j
         _pos = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets/kit/sebastian/_posiciones.json"), encoding="utf-8"))
         parts = []
         for name, (x1, y1, x2, y2) in _pos.items():
+            if name.startswith("12_"):
+                continue
             parts.append(f'<img class="ly ly-{name[:2]}" src="/assets/kit/sebastian/web/{name}.webp" alt="" aria-hidden="true" loading="lazy" style="left:{x1/12:.3f}%;top:{y1/16:.3f}%;width:{(x2-x1)/12:.3f}%;height:{(y2-y1)/16:.3f}%">')
         sx1, sy1, sx2, sy2 = _pos["13_sello_fecha_circulo"]
         seal = (f'<div class="seal" style="left:{sx1/12:.3f}%;top:{sy1/16:.3f}%;width:{(sx2-sx1)/12:.3f}%;height:{(sy2-sy1)/16:.3f}%">'
                 '<span>VIERNES</span><b>22</b><span>ENERO</span></div>')
+        photo = '<img class="sb-photo" src="/assets/kit/sebastian/web/12_retrato_Sebastian_Dominguez.webp" alt="Sebastián Domínguez con guitarra" loading="lazy">'
+        img = f'<div class="hero-img">{photo}</div>'
         back = ('<div class="site-back fly-sebas" aria-hidden="true">'
                 + "".join(parts) + seal +
                 '<img class="fly-logo" src="/assets/kit/sebastian/logo_4to_Sentido_lila.png" alt="" loading="lazy">'
                 '</div>')
-        img = ''
     href = e["mp"] or WA_FLYER
     cta_label = e["cta"]
     e.setdefault("faq_buy", "Usa el botón de compra: el pago se procesa en Mercado Pago." if e["mp"] else "Confirma tu lugar escribiendo por WhatsApp; la entrada es libre.")
