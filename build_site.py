@@ -1544,21 +1544,6 @@ def finish_page(text, slug, lang):
     sb = synopsis_block(slug, lang)
     if sb:
         text = text.replace('<div class="bp-meta">', sb + '<div class="bp-meta">', 1)
-    if '<main class="bp">' in text:
-        stroke = {"sunset-set-2027": "%232FD3B5", "musica-viva-2027": "%23353B94", "master-class-2027": "%23353B94", "sebastian-dominguez-2027": "%23E9B872"}[slug]
-        wave = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120'%3E"
-                "%3Cpath d='M0 60 C60 0 120 120 180 60 S300 0 360 60 S480 120 540 60 S600 0 600 60' fill='none' stroke='" + stroke + "' stroke-width='2'/%3E%3C/svg%3E")
-        bg = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 300'%3E"
-              "%3Cg fill='none' stroke='" + stroke + "' stroke-width='1.2'%3E"
-              "%3Cpath d='M0 150 C100 60 200 240 300 150 S500 60 600 150 S760 240 800 150'/%3E"
-              "%3Cpath d='M0 180 C100 90 200 270 300 180 S500 90 600 180 S760 270 800 180' opacity='.6'/%3E"
-              "%3C/g%3E%3C/svg%3E")
-        style = ("<style>.bp{position:relative;overflow:hidden}"
-                 ".bp::before{content:'';position:absolute;left:0;right:0;bottom:0;height:260px;background:url(\"" + bg + "\") center bottom/cover no-repeat;opacity:.16;pointer-events:none;z-index:0}"
-                 ".bp-in{position:relative;z-index:1}"
-                 ".bp hr{border:0;height:22px;margin:30px 0;background:url(\"" + wave + "\") center/contain no-repeat;opacity:.55}"
-                 "</style>")
-        text = text.replace('<main class="bp">', style + '<main class="bp">', 1)
     if slug == "sunset-set-2027":
         logo = '<img src="/assets/kit/letra_ch_color.png" alt="Letra CH" style="width:min(320px,80%);height:auto;display:block;margin:0 0 22px">'
         text = text.replace('<p class="bp-eyebrow">', logo + '<p class="bp-eyebrow">', 1)
