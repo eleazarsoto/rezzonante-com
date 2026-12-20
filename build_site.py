@@ -37,7 +37,7 @@ p{font-size:clamp(16px,1.6vw,18px);max-width:62ch}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .nav{position:sticky;top:0;z-index:50;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px clamp(18px,4vw,40px);background:var(--nav);color:var(--navtxt);backdrop-filter:blur(8px)}
 .nav .brand{font-family:Georgia,serif;font-style:italic;font-size:20px;color:var(--navtxt);text-decoration:none}
-.nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.prog-link{display:block;color:inherit;text-decoration:none}.prog-link:hover{opacity:.8}.prog-go{display:inline-block;margin-left:4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}.act-menu{position:relative}.act-menu summary{cursor:pointer;list-style:none}.act-menu summary::-webkit-details-marker{display:none}.act-menu summary::after{content:" ▾";font-size:11px}.act-menu>div{position:absolute;top:calc(100% + 10px);left:-8px;display:grid;gap:10px;min-width:240px;padding:14px 16px;background:var(--nav);color:var(--navtx);border-radius:12px;box-shadow:0 18px 36px -18px rgba(0,0,0,.5);z-index:60}.act-menu>div a{white-space:nowrap}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.marquee a{color:inherit;text-decoration:none}.marquee a:hover{text-decoration:underline}.prog-link{display:block;color:inherit;text-decoration:none}.prog-link:hover{opacity:.8}.prog-go{display:inline-block;margin-left:4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:4px}.act-menu{position:relative}.act-menu summary{cursor:pointer;list-style:none}.act-menu summary::-webkit-details-marker{display:none}.act-menu summary::after{content:" ▾";font-size:11px}.act-menu>div{position:absolute;top:calc(100% + 10px);left:-8px;display:grid;gap:10px;min-width:240px;padding:14px 16px;background:var(--nav);color:var(--navtx);border-radius:12px;box-shadow:0 18px 36px -18px rgba(0,0,0,.5);z-index:60}.act-menu>div a{white-space:nowrap}
 .nav a{text-decoration:none;opacity:.85}
 .nav a:hover{opacity:1;text-decoration:underline}
 .btn{min-height:44px;display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--accTxt);font-weight:700;text-decoration:none;padding:16px 28px;border-radius:999px;font-size:15px;letter-spacing:.02em;transition:transform .25s ease,box-shadow .25s ease,background .25s}
@@ -1266,7 +1266,7 @@ def home():
  </div>
  <div class="hero-img hero-scene">{scene("encuentro")}</div>
 </div></section>
-<div class="marquee"><div>Master Class <span>✦</span> Música Viva <span>✦</span> The Sunset Set <span>✦</span> Sebastián Domínguez Quartet <span>✦</span> Sesión de grabación <span>✦</span></div></div>
+<div class="marquee"><div><a href="/master-class-2027/">Master Class</a> <span>✦</span> <a href="/musica-viva-2027/">Música Viva</a> <span>✦</span> <a href="/sunset-set-2027/">The Sunset Set</a> <span>✦</span> <a href="/sebastian-dominguez-2027/">Sebastián Domínguez Quartet</a> <span>✦</span> Sesión de grabación <span>✦</span></div></div>
 <section class="wrap rv" aria-label="Cifras"><div class="stats">
 <div><b>139</b><span>conciertos producidos</span></div><div><b>25+</b><span>años enseñando música</span></div><div><b>16</b><span>países en el escenario</span></div><div><b>6</b><span>temporadas de El Lago Suena</span></div></div></section>
 <section id="quienes" class="wrap rv" style="padding-top:clamp(40px,6vw,70px);padding-bottom:10px"><p class="kicker">Lineup</p><h2>Quiénes tocan</h2>
@@ -1313,7 +1313,7 @@ def home_en():
  </div>
  <div class="hero-img hero-scene">{scene("encuentro")}</div>
 </div></section>
-<div class="marquee"><div>Master Class <span>✦</span> Música Viva <span>✦</span> The Sunset Set <span>✦</span> Sebastián Domínguez Quartet <span>✦</span> Recording Session <span>✦</span></div></div>
+<div class="marquee"><div><a href="/en/master-class-2027/">Master Class</a> <span>✦</span> <a href="/en/musica-viva-2027/">Música Viva</a> <span>✦</span> <a href="/en/sunset-set-2027/">The Sunset Set</a> <span>✦</span> <a href="/en/sebastian-dominguez-2027/">Sebastián Domínguez Quartet</a> <span>✦</span> Recording Session <span>✦</span></div></div>
 <section class="wrap rv" aria-label="Figures"><div class="stats">
 <div><b>139</b><span>concerts produced</span></div><div><b>25+</b><span>years teaching music</span></div><div><b>16</b><span>countries on stage</span></div><div><b>6</b><span>seasons of El Lago Suena</span></div></div></section>
 <section id="quienes" class="wrap rv" style="padding-top:clamp(40px,6vw,70px);padding-bottom:10px"><p class="kicker">Lineup</p><h2>Who plays</h2>
