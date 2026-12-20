@@ -229,6 +229,34 @@ h2.in::after{width:56px}
 .js .ticket:hover .qr img{transform:scale(1.03)}
 """
 
+MOBILE_CSS = """
+@media (max-width:760px){
+ body{font-size:18px;line-height:1.6}
+ p,li{font-size:18px;line-height:1.6}
+ .kicker{font-size:14px;letter-spacing:.14em}
+ h2{font-size:clamp(30px,8vw,38px)!important;line-height:1.15}
+ .btn{font-size:17px;padding:16px 24px}
+ .bio,.team figcaption span{font-size:17px!important;line-height:1.55;opacity:1}
+ .team figcaption b{font-size:20px}
+ .ticket figcaption b{font-size:20px}
+ .ticket figcaption span{font-size:17px!important;line-height:1.5}
+ .ticket figcaption span[style]{font-size:17px!important;opacity:1!important}
+ .tline div{font-size:18px}
+ .tline b{font-size:24px}
+ .prog-go{font-size:15px}
+ .logo-card p{font-size:16px;line-height:1.45}
+ .box p,.meta{font-size:17px}
+ .ed-card p,.ed-row p{font-size:18px}
+ .ed-row h3,.ed-card h3{font-size:24px}
+ .bp .bp-desc{font-size:20px!important;line-height:1.6}
+ .bp .bp-row span,.bp .bp-field,.bp legend,.bp-help,.bp-hint{font-size:17px!important}
+ .bp .bp-price strong{font-size:44px}
+ .bp input,.bp textarea{font-size:18px}
+ .bp-foot{font-size:16px}
+ .prog-art{display:none}
+}
+"""
+
 FLY_CSS = """
 .fly{position:relative;width:100%;max-width:560px;aspect-ratio:4/5;margin-left:auto;isolation:isolate}
 .fly .art{position:absolute;inset:0;z-index:0}
@@ -434,7 +462,7 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 <meta name="theme-color" content="{T['nav']}">
 <link rel="preconnect" href="https://mpago.la">
 {ld}
-<style>{vars_(T)}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}{FLY_CSS}{MOTION_CSS}{extra}</style></head><body>
+<style>{vars_(T)}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}{FLY_CSS}{MOTION_CSS}{MOBILE_CSS}{extra}</style></head><body>
 <a class="skip" href="#contenido">{"Skip to content" if lang=="en" else "Saltar al contenido"}</a>
 {nav(lang, cur)}
 <main id="contenido">{body}</main>
