@@ -352,7 +352,7 @@ def footer():
     return f"""<footer id="contacto">4º ENCUENTRO INTERNACIONAL DE MÚSICOS DE JAZZ · AJIJIC, JALISCO<br>
 Organiza Rezzonante Producciones · <a href="{WA_STUDIO}">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com</footer>"""
 
-def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png", jsonld=None):
+def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png", jsonld=None, extra=""):
     T = THEMES[theme]
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
@@ -363,7 +363,7 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 <meta name="theme-color" content="{T['nav']}">
 <link rel="preconnect" href="https://mpago.la">
 {ld}
-<style>{vars_(T)}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}{FLY_CSS}</style></head><body>
+<style>{vars_(T)}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}{FLY_CSS}{extra}</style></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 {nav()}
 <main id="contenido">{body}</main>
@@ -395,7 +395,168 @@ EVENTS = [
       cta="Confirmar lugar por WhatsApp", extra=""),
 ]
 
+
+# ---------- Páginas de evento tipo cartel (Sunset Set y Sebastián Domínguez) ----------
+PZ_CSS = """
+body>.pz-stage.pz-stage{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:paint}
+.pz-stage .pz-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.pz-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 70%,transparent) 42%,transparent 72%)}
+.pz-hero{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:clamp(24px,4vw,64px);max-width:1280px;margin:0 auto;padding:clamp(110px,16vh,150px) clamp(20px,5vw,72px) clamp(60px,8vh,90px)}
+.pz-kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0}
+.pz-h1{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:clamp(56px,9vw,132px);line-height:.92;margin:16px 0 6px;color:var(--ink);letter-spacing:-.01em}
+.pz-sub{font-size:clamp(12px,1.5vw,17px);letter-spacing:.38em;text-transform:uppercase;font-weight:600;color:var(--ink);margin:0}
+.pz-tag{margin:20px 0 0;font-size:clamp(12px,1.4vw,16px);color:var(--acc);letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.pz-facts{margin:26px 0 0;display:grid;gap:8px;font-size:clamp(15px,1.4vw,18px);line-height:1.45}
+.pz-facts b{color:var(--acc);font-weight:700}
+.pz-price{display:flex;align-items:flex-end;gap:18px;margin-top:26px;flex-wrap:wrap}
+.pz-price strong{font-family:Georgia,serif;font-weight:400;font-size:clamp(56px,7vw,96px);line-height:1;color:var(--acc)}
+.pz-price span{font-size:14px;line-height:1.45;max-width:260px;opacity:.92}
+.pz-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:center}
+.pz-cta .btn.ghost{margin-left:0}
+.pz-note{font-size:14px;opacity:.85;margin-top:16px;line-height:1.5}
+.pz-visual{position:relative;justify-self:center;width:min(100%,500px);aspect-ratio:3/4}
+.pz-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;-webkit-mask-image:radial-gradient(ellipse 58% 60% at 50% 42%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 58% 60% at 50% 42%,#000 60%,transparent 100%)}
+.pz-sun{position:absolute;left:12%;top:6%;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#FFE7A6 0,#F6B267 55%,#E9785A 100%);box-shadow:0 0 110px 18px rgba(243,198,119,.30);z-index:1;animation:pzglow 7s ease-in-out infinite alternate}
+.pz-seal{position:absolute;right:0;top:2%;z-index:3;width:min(34%,168px);aspect-ratio:1;border-radius:50%;border:2px solid var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--nav);color:var(--ink);font-weight:700;letter-spacing:.18em;font-size:12px;line-height:1.15;text-align:center}
+.pz-seal b{font-family:Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,60px);letter-spacing:0;line-height:1;color:var(--acc)}
+.pz-logo{position:absolute;left:-2%;bottom:-3%;z-index:3;width:min(44%,240px);background:#FFF3E0;border-radius:16px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.pz-logo img{width:100%;height:auto;display:block}
+.pz-sec{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:clamp(44px,6vw,84px) clamp(20px,5vw,72px)}
+.pz-panel{background:color-mix(in srgb,var(--bg) 88%,transparent);border-top:1px solid var(--line);max-width:none;padding:0}
+.pz-wrap{max-width:1100px;margin:0 auto;padding:clamp(44px,6vw,84px) clamp(20px,5vw,72px)}
+.pz-sec h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,52px);margin:10px 0 0;color:var(--ink)}
+.pz-program{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
+.pz-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.pz-card b{display:block;font-family:Georgia,serif;font-weight:400;font-size:clamp(22px,2.4vw,30px);color:var(--ink)}
+.pz-card span{display:block;margin-top:8px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.pz-card p{margin:10px 0 0;font-size:15px;line-height:1.5;opacity:.92}
+.pz-org{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.pz-org .lg-light{margin:0;max-width:280px}
+.pz-org p{margin:0;font-size:15px;opacity:.9}
+.pz-faq{margin-top:24px}
+@keyframes pzglow{from{opacity:.82;transform:scale(1)}to{opacity:1;transform:scale(1.03)}}
+@keyframes pzrise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.pz-in{animation:pzrise 1.1s cubic-bezier(.2,.7,.2,1) both}
+.pz-in.d2{animation-delay:.12s}.pz-in.d3{animation-delay:.24s}.pz-in.d4{animation-delay:.36s}
+@media (max-width:820px){
+ .pz-hero{grid-template-columns:1fr;min-height:auto;padding-top:110px}
+ .pz-visual{width:min(78%,360px)}
+ body>.pz-stage.pz-stage{opacity:.28}
+}
+@media (prefers-reduced-motion:reduce){.pz-in,.pz-sun,.pz-stage .pz-bg{animation:none!important}}
+"""
+
+POSTER = {
+  "sunset-set-2027": dict(
+    stage="sunset", kicker="Letra CH presenta · Música Viva 2027",
+    h1="The Sunset Set", sub="Eleazar Soto Quartet",
+    tag="One night · One sunset · Never repeated",
+    facts=[("Jueves 21 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("Letra CH · Cosalá, Ajijic", "Asientos limitados")],
+    price="$700", price_note="MXN · incluye cena y concierto",
+    buy_note="Boletos en La Letra CH y en línea · Asientos limitados",
+    phone="33 1007 0216", phone_href="tel:+523310070216",
+    photo="/assets/photos/eleazar-color.jpg", photo_alt="Eleazar Soto con saxofón",
+    seal=None, sun=True, logo=("/assets/kit/letra_ch_color.png", "Letra CH"),
+    program=[("Cena de gala", "5:00 pm", "Cena incluida con tu boleto."), ("Concierto en vivo", "6:00 pm", "Eleazar Soto Quartet, en vivo, una sola noche.")],
+    org_label="Sede: Letra CH", org_text="Letra CH · Cosalá, Ajijic, Jalisco. Reserva tu mesa al 33 1007 0216.",
+    faq_buy="Compra en línea con Mercado Pago o en La Letra CH. Reserva tu mesa al 33 1007 0216.",
+  ),
+  "sebastian-dominguez-2027": dict(
+    stage="sebas", kicker="Música Viva · 4º Encuentro · Ajijic 2027",
+    h1="Sebastián Domínguez", sub="Quartet",
+    tag="One night only · Never repeated",
+    facts=[("Viernes 22 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("4to Sentido Restaurant", "Chulavista 89, San Antonio Tlayacapan")],
+    price="$700", price_note="MXN · cena y concierto · bebidas no incluidas, barra de pago en el lugar",
+    buy_note="Reservaciones y boletos en 4to Sentido · 33 4669 3622",
+    phone="33 4669 3622", phone_href="tel:+523346693622",
+    photo="/assets/kit/sebastian/web/12_retrato_Sebastian_Dominguez.webp", photo_alt="Sebastián Domínguez con guitarra",
+    seal=("VIERNES", "22", "ENERO"), sun=False, logo=("/assets/kit/4to_sentido.png", "4to Sentido Restaurant"),
+    program=[("Cena", "5:00 pm", "Cena incluida con tu boleto."), ("Concierto", "6:00 pm", "Sebastián Domínguez Quartet en vivo.")],
+    org_label="Sede: 4to Sentido Restaurant", org_text="Chulavista 89, San Antonio Tlayacapan, Ajijic, Jalisco.",
+    faq_buy="Compra en línea con Mercado Pago o reserva en 4to Sentido al 33 4669 3622.",
+  ),
+}
+POSTER_MEMBERS = {
+  "sebastian-dominguez-2027": [("Sebastián Domínguez", "Guitarra · líder del quartet"), ("Pablo Loaiza", "Batería"), ("Gilberto Ríos", "Bajo"), ("Eleazar Soto", "Saxofón")],
+  "sunset-set-2027": [("Eleazar Soto", "Saxofón · Quartet"), ("Cena de gala", "Jueves 21 · 5:00 pm"), ("Concierto", "Jueves 21 · 6:00 pm")],
+}
+
+def poster_page(e):
+    P = POSTER[e["slug"]]
+    t = e["theme"]
+    if P["stage"] == "sunset":
+        stage = ('<div class="pz-stage" aria-hidden="true">'
+                 '<div class="pz-canvas" style="position:absolute;right:0;bottom:0;height:100%;aspect-ratio:3/4">'
+                 + "".join(
+                     f'<img class="ly ly-{k}" src="/assets/kit/sunset/elements/{k}.webp" alt="" aria-hidden="true" loading="lazy" style="position:absolute;left:{x/12:.3f}%;top:{y/16:.3f}%;width:{w/12:.3f}%;height:{h/16:.3f}%">'
+                     for k, x, y, w, h in [("02",173,-73,1014,907),("04",319,19,722,722),("05",0,640,1200,72),("06",0,690,1200,52),("07",0,715,1200,324),("08",10,640,360,262),("09",15,780,287,183)])
+                 + '</div></div>')
+    else:
+        stage = ('<div class="pz-stage" aria-hidden="true">'
+                 '<img class="pz-bg" src="/assets/kit/sebastian/web/FONDO_completo_sin_retrato_1200x1600.webp" alt="">'
+                 '</div>')
+    sun = '<div class="pz-sun" aria-hidden="true"></div>' if P["sun"] else ""
+    seal = ""
+    if P["seal"]:
+        d, n, m = P["seal"]
+        seal = f'<div class="pz-seal" aria-hidden="true">{d}<b>{n}</b>{m}</div>'
+    lg_src, lg_alt = P["logo"]
+    logo = f'<div class="pz-logo"><img src="{lg_src}" alt="{html.escape(lg_alt)}" loading="lazy"></div>'
+    facts = "".join(f"<div><b>{html.escape(a)}</b><br>{html.escape(b)}</div>" for a, b in P["facts"])
+    program = "".join(f'<div class="pz-card"><span>{html.escape(h)}</span><b>{html.escape(n)}</b><p>{html.escape(d)}</p></div>' for n, h, d in P["program"])
+    members = "".join(f'<div class="pz-card"><b>{html.escape(n)}</b><span>{html.escape(r)}</span></div>' for n, r in POSTER_MEMBERS[e["slug"]])
+    href = e["mp"] or WA_FLYER
+    lineup_title = "Quiénes tocan" if e["slug"] == "sebastian-dominguez-2027" else "Programa de la noche"
+    body = f"""
+{stage}
+<section class="pz-hero">
+ <div class="pz-copy">
+  <p class="pz-kicker pz-in">{html.escape(P["kicker"])}</p>
+  <h1 class="pz-h1 pz-in d2">{html.escape(P["h1"])}</h1>
+  <p class="pz-sub pz-in d2">{html.escape(P["sub"])}</p>
+  <p class="pz-tag pz-in d3">{html.escape(P["tag"])}</p>
+  <div class="pz-facts pz-in d3">{facts}</div>
+  <div class="pz-price pz-in d4"><strong>{P["price"]}</strong><span>{html.escape(P["price_note"])}</span></div>
+  <div class="pz-cta pz-in d4">
+    <a class="btn" href="{href}">{html.escape(e["cta"])} →</a>
+    <a class="btn ghost" href="{P["phone_href"]}">{html.escape(P["phone"])}</a>
+  </div>
+  <p class="pz-note pz-in d4">{html.escape(P["buy_note"])}</p>
+ </div>
+ <div class="pz-visual pz-in d2">
+  {sun}
+  <img class="pz-photo" src="{P["photo"]}" alt="{html.escape(P["photo_alt"])}">
+  {seal}
+  {logo}
+ </div>
+</section>
+<div class="marquee"><div>{" <span>✦</span> ".join(html.escape(x) for x in e["lineup"])} <span>✦</span> {html.escape(e["t"])}</div></div>
+<section class="pz-panel rv"><div class="pz-wrap"><p class="kicker">Lineup</p><h2>{lineup_title}</h2><div class="pz-program">{members}</div></div></section>
+<section class="pz-panel rv"><div class="pz-wrap"><p class="kicker">Programa</p><h2>Horarios</h2><div class="pz-program">{program}</div></div></section>
+<section class="pz-panel rv"><div class="pz-wrap"><p class="kicker">Organiza</p><div class="pz-org"><div class="lg lg-light"><img src="{lg_src}" alt="{html.escape(lg_alt)}" loading="lazy"></div><p>{html.escape(P["org_label"])}<br>{html.escape(P["org_text"])}</p></div></div></section>
+<section class="pz-panel rv"><div class="pz-wrap"><p class="kicker">Preguntas frecuentes</p><h2>Antes de llegar</h2>
+<div class="faq pz-faq">
+<details><summary>¿Cómo compro boletos?</summary><p>{html.escape(P["faq_buy"])}</p></details>
+<details><summary>¿Dónde es el evento?</summary><p>{html.escape(e["venue"])}, {html.escape(e["street"])}, Ajijic, Jalisco.</p></details>
+<details><summary>¿Hay estacionamiento o llegada en transporte?</summary><p>Consulta la dirección en el mapa de Google antes de salir; te recomendamos llegar 20 minutos antes del inicio.</p></details>
+</div></div></section>
+<section class="pz-panel rv"><div class="pz-wrap" style="padding-bottom:50px"><p class="kicker">Parte del Encuentro</p><h2>4º Encuentro Internacional de Músicos de Jazz</h2>
+<p style="max-width:640px;line-height:1.6">Cuatro días de jazz en Ajijic, del 19 al 22 de enero de 2027. <a href="/">Ver el programa completo →</a></p></div></section>
+"""
+    ev = {"@context":"https://schema.org","@type":"MusicEvent","name": e["t"], "startDate": e["start"], "endDate": e["end"],
+          "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+          "location":{"@type":"Place","name":e["venue"],"address":{"@type":"PostalAddress","streetAddress":e["street"],"addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"}},
+          "performer":[{"@type":"Person","name":n.split(" · ")[0]} for n in e["lineup"]],
+          "organizer":{"@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/"},
+          "image":["https://rezzonante.com/assets/rz-wordmark.png"]}
+    if e["mp"]:
+        ev["offers"]={"@type":"Offer","url":e["mp"],"price":e["price_num"],"priceCurrency":"MXN","availability":"https://schema.org/InStock","validFrom":"2026-12-19"}
+    buy = f'<div class="buybar"><span class="serif">{html.escape(e["t"])}</span><a class="btn" href="{href}">{html.escape(e["cta"])}</a></div>'
+    return page(e["t"], t, body, buy, desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=PZ_CSS)
+
 def event_page(e):
+    if e["slug"] in POSTER:
+        return poster_page(e)
     t = e["theme"]
     scene_key = {"musica-viva-2027":"encuentro","sunset-set-2027":"sunset","sebastian-dominguez-2027":"noche","master-class-2027":"master"}[e["slug"]]
     img = f'<div class="hero-img hero-scene">{scene(scene_key)}</div>'
