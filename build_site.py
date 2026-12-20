@@ -1280,7 +1280,7 @@ def home():
 </div></section>
 """
     body = ('<div class="pz-stage" aria-hidden="true"><img class="pz-bg" src="/assets/kit/azul_hero_completo.webp" alt="" style="object-fit:contain;object-position:right center;opacity:.35"></div>\n' + body)
-    return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body, extra=PZ_CSS+TICKET_CSS, desc="Cuatro noches de jazz en Ajijic, Jalisco, del 19 al 22 de enero de 2027.", jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
+    return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body, extra=PZ_CSS+TICKET_CSS+TEAM_BIO_CSS, desc="Cuatro noches de jazz en Ajijic, Jalisco, del 19 al 22 de enero de 2027.", jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
 
 def home_en():
     body = f"""
@@ -1326,7 +1326,7 @@ def home_en():
 </div></section>
 """
     body = ('<div class="pz-stage" aria-hidden="true"><img class="pz-bg" src="/assets/kit/azul_hero_completo.webp" alt="" style="object-fit:contain;object-position:right center;opacity:.35"></div>\n' + body)
-    return page("International Jazz Musicians Meeting 2027", "encuentro", body, extra=PZ_CSS+TICKET_CSS,
+    return page("International Jazz Musicians Meeting 2027", "encuentro", body, extra=PZ_CSS+TICKET_CSS+TEAM_BIO_CSS,
                 desc="Four nights of jazz in Ajijic, Jalisco, January 19 to 22, 2027.", lang="en", cur="/",
                 jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/en/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
 
@@ -1423,6 +1423,8 @@ def artist_block(slug, lang):
         lis = "".join(f"<li>{html.escape(i)}</li>" for i in bio["items"])
         parts.append(f'<h3>{html.escape(bio["name"])} · {html.escape(bio["role"])}</h3><p>{html.escape(bio["intro"])}</p><ul>{lis}</ul>')
     return f'<section class="bp-artist"><h2>{title}</h2>' + "".join(parts) + '</section>\n'
+
+TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}"
 
 SYNOPSIS = {
  "master-class-2027": {"es": "Una clase abierta para músicos y estudiantes de la Ribera de Chapala sobre cómo construir un pensamiento libre en la composición y la interpretación.",
