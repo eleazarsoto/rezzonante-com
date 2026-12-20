@@ -1,3 +1,4 @@
+import re
 import html, os, json, re
 
 _svg_n = [0]
@@ -777,10 +778,16 @@ def _dishes(kind, lang):
         out.append(f'<label class="bp-dish"><input type="radio" name="platillo" value="{html.escape(es_name)}"><span><b>{html.escape(label)}</b><small>{html.escape(desc)}</small></span></label>')
     return "".join(out)
 
-def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, free=False, hidden=False):
+WAIT_TITLE = {"sunset-set-2027": "The Sunset Set", "sebastian-dominguez-2027": "Sebastián Domínguez Quartet", "musica-viva-2027": "Música Viva 2027", "master-class-2027": "Master Class"}
+SOLD_OUT = set()  # slugs de conciertos agotados; ejemplo: {"sunset-set-2027"}
+
+def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, free=False, hidden=False, waitlist=False):
     U = UI_TXT[lang]; O = ORDER_TXT[slug][lang]
+    head = (f"Hola, quiero anotarme en la lista de espera de {WAIT_TITLE[slug]}. Somos {{n}} persona(s). " if lang == "es"
+            else f"Hi, I would like to join the waitlist for {WAIT_TITLE[slug]}. We are {{n}} person(s). ") if waitlist else O["head"]
     cfg = dict(code=EVENT_CODE[slug], ev=slug, idioma=lang, dish=bool(dishes_html), pay=pay,
-               wa="https://wa.me/523351221400", head=O["head"], tail=O["tail"], name=U["name_lbl"], folio=U["folio_lbl"],
+               estado=("Lista de espera" if waitlist else "Pendiente de confirmar"),
+               wa="https://wa.me/523351221400", head=head, tail=("" if waitlist else O["tail"]), name=U["name_lbl"], folio=U["folio_lbl"],
                dishTxt=U["dish_lbl"], table=U["table_lbl"], payTxt=U["pay_lbl"], sending=U["sending"],
                errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"])
     cfg_attr = html.escape(json.dumps(cfg, ensure_ascii=False), quote=True)
@@ -795,6 +802,8 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
         parts.append('<fieldset><legend>' + U["pay"] + '</legend>' + "".join(
             f'<label class="bp-dish"><input type="radio" name="pago" value="{v}"><span><b>{l}</b></span></label>' for v, l in U["pays"]) + '</fieldset>')
     btn_txt = U["btn_free"] if free else U["btn"]
+    if waitlist:
+        btn_txt = "Anotarme en la lista de espera" if lang == "es" else "Join the waitlist"
     hid = " hidden" if hidden else ""
     return (f'<form class="bp-menu bp-reg" data-lang="{lang}" data-cfg="{cfg_attr}" novalidate{hid}>' + "".join(parts)
             + f'<p class="bp-err" role="alert" hidden></p><button class="bp-btn" type="button">{btn_txt}</button>'
@@ -813,7 +822,7 @@ ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
  'if(C.dish&&!dish){err.textContent=C.errDish;err.hidden=false;return;}'
  'if(C.pay&&!pay){err.textContent=C.errPay;err.hidden=false;return;}'
  'var folio=fo(C.code);'
- 'var q=new URLSearchParams({evento:C.ev,folio:folio,nombre:nombre,personas:String(pers),platillo:dish?dish.value:"",mesa:mesa,pago:pay?pay.value:"",idioma:C.idioma,estado:"Pendiente de confirmar"});'
+ 'var q=new URLSearchParams({evento:C.ev,folio:folio,nombre:nombre,personas:String(pers),platillo:dish?dish.value:"",mesa:mesa,pago:pay?pay.value:"",idioma:C.idioma,estado:C.estado});'
  'var sent=false;var go=function(){if(!sent){sent=true;window.location.href=C.wa+"?text="+encodeURIComponent(msg);}};'
  'fetch(END+"?"+q.toString(),{mode:"no-cors",keepalive:true}).then(go,go);'
  'btn.disabled=true;btn.textContent=C.sending;'
@@ -1318,6 +1327,23 @@ def home_en():
                 desc="Four nights of jazz in Ajijic, Jalisco, January 19 to 22, 2027.", lang="en", cur="/",
                 jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/en/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
 
+def soldout_page(text, slug, lang):
+    if slug not in SOLD_OUT:
+        return text
+    if lang == "es":
+        head = "Agotado · Lista de espera"
+        intro = "Este concierto ya está agotado. Anótate en la lista de espera y te avisamos por WhatsApp si se libera un lugar."
+        label = "Lista de espera"
+    else:
+        head = "Sold out · Waitlist"
+        intro = "This concert is sold out. Join the waitlist and we will message you on WhatsApp if a spot opens up."
+        label = "Join the waitlist"
+    block = (f'<div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>{head}</h2></div>'
+             f'<p class="bp-desc">{intro}</p>' + reg_form_html(slug, lang, people=True, waitlist=True) + '\n <hr>\n ')
+    text = re.sub(r'<div class="bp-step" id="paso-1">.*?(?=<div class="bp-foot">)', lambda m: block, text, flags=re.S)
+    text = text.replace('>Comprar boletos</a>', f'>{label}</a>').replace('>Confirm my spot</a>', f'>{label}</a>').replace('>Buy tickets</a>', f'>{label}</a>')
+    return text
+
 def write(path, text):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     open(path, "w", encoding="utf-8").write(text)
@@ -1325,8 +1351,8 @@ def write(path, text):
 write("index.html", home())
 write("en/index.html", home_en())
 for e in EVENTS:
-    write(f"{e['slug']}/index.html", event_page(e))
+    write(f"{e['slug']}/index.html", soldout_page(event_page(e), e["slug"], "es"))
 for e in EVENTS:
     if e["slug"] in EN_EVENT:
-        write(f"en/{e['slug']}/index.html", buy_page_en(e))
+        write(f"en/{e['slug']}/index.html", soldout_page(buy_page_en(e), e["slug"], "en"))
 print("ok")
