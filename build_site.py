@@ -623,6 +623,8 @@ def poster_page(e):
 BUY_CSS = """
 .bp .bp-policy{font-size:15px;line-height:1.5;margin:14px 0 0;max-width:60ch;opacity:.85}
 .bp .bp-artist{margin:28px 0}.bp .bp-artist ul{padding-left:20px;line-height:1.6}
+.bp .bp-sin{margin:24px 0}.bp .bp-sin p{font-size:18px;line-height:1.6;max-width:60ch}
+.bio{font-size:15px;line-height:1.5;margin:8px 0 0;opacity:.9}
 .bp .bp-desc{font-size:18px;line-height:1.6;margin:18px 0 6px;max-width:60ch}
 .bp{background:var(--bg);color:var(--ink);min-height:100vh;padding:clamp(96px,12vh,120px) clamp(20px,5vw,40px) 72px}
 .bp-in{max-width:590px;margin:0 auto}
@@ -1422,8 +1424,49 @@ def artist_block(slug, lang):
         parts.append(f'<h3>{html.escape(bio["name"])} · {html.escape(bio["role"])}</h3><p>{html.escape(bio["intro"])}</p><ul>{lis}</ul>')
     return f'<section class="bp-artist"><h2>{title}</h2>' + "".join(parts) + '</section>\n'
 
+SYNOPSIS = {
+ "master-class-2027": {"es": "Una clase abierta para músicos y estudiantes de la Ribera de Chapala sobre cómo construir un pensamiento libre en la composición y la interpretación.",
+                        "en": "An open class for musicians and music students from the Chapala Lakeshore on how to build free thinking in composition and performance."},
+ "musica-viva-2027": {"es": "Un concierto de sobremesa con música original de los participantes del Encuentro, en la residencia La Puerta Azul, en Ajijic.",
+                       "en": "An afternoon concert with original music by the Encounter's participants, at La Puerta Azul residence in Ajijic."},
+ "sunset-set-2027": {"es": "Una cena con concierto de jazz frente al lago, en San Juan Cosalá, cuando cae el sol. Una noche para quedarse hasta el final.",
+                      "en": "A dinner concert with jazz by the lake in San Juan Cosalá as the sun goes down. A night to stay for until the end."},
+ "sebastian-dominguez-2027": {"es": "Una cena y un concierto del Sebastián Domínguez Quartet en 4to Sentido, en San Antonio Tlayacapan. Una sola noche, con mesa a elegir.",
+                               "en": "A dinner and concert by the Sebastián Domínguez Quartet at 4to Sentido in San Antonio Tlayacapan. One night only, with table selection."},
+}
+
+def synopsis_block(slug, lang):
+    t = SYNOPSIS.get(slug, {}).get(lang)
+    if not t:
+        return ""
+    title = "Sinopsis" if lang == "es" else "Synopsis"
+    return f'<section class="bp-sin"><h2>{title}</h2><p>{html.escape(t)}</p></section>\n'
+
+def _intro_for(name, lang):
+    pairs = []
+    pairs += [ARTIST_BIO.get("sebastian-dominguez-2027", {}).get(lang)]
+    pairs += EXTRA_BIO.get(("musica-viva-2027", lang), []) + EXTRA_BIO.get(("musica-viva-2027", lang + "2"), [])
+    pairs += ARTIST_BIO.get("musica-viva-2027", {}).get(lang) and [ARTIST_BIO["musica-viva-2027"][lang]] or []
+    for b in pairs:
+        if b and b["name"] == name:
+            return b["intro"]
+    return ""
+
+def home_bios(text, lang):
+    for name in ["Sebastián Domínguez", "Pablo Loaiza", "Eleazar Soto", "Gilberto Ríos"]:
+        intro = _intro_for(name, lang)
+        if not intro:
+            continue
+        pat = re.compile(r'(<figure><img [^>]*>)<figcaption><b>' + re.escape(name) + r'</b><span>([^<]*)</span></figcaption>')
+        text = pat.sub(lambda m: m.group(1) + f'<figcaption><b>{name}</b><span>{m.group(2)}</span><p class="bio">{html.escape(intro)}</p></figcaption>', text)
+    return text
+
+
 def finish_page(text, slug, lang):
     text = soldout_page(text, slug, lang)
+    sb = synopsis_block(slug, lang)
+    if sb:
+        text = text.replace('<div class="bp-meta">', sb + '<div class="bp-meta">', 1)
     blk = artist_block(slug, lang)
     if blk:
         text = text.replace('<div class="bp-foot">', blk + '<div class="bp-foot">', 1)
@@ -1433,8 +1476,8 @@ def write(path, text):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     open(path, "w", encoding="utf-8").write(text)
 
-write("index.html", home())
-write("en/index.html", home_en())
+write("index.html", home_bios(home(), "es"))
+write("en/index.html", home_bios(home_en(), "en"))
 for e in EVENTS:
     write(f"{e['slug']}/index.html", finish_page(event_page(e), e["slug"], "es"))
 for e in EVENTS:
