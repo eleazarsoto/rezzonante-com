@@ -189,7 +189,7 @@ THEMES = {
  # Sunset Set: turquesa profundo y verde-agua de Letra CH (sampleado del logotipo)
  "sunset": dict(bg="#0A5A52", ink="#F4F1E4", acc="#2FD3B5", accTxt="#0A5A52", nav="#07443E", navtxt="#F4F1E4", card="#0E6A60", line="#1A7F73"),
  # Viernes · Sebastián Domínguez Quartet: índigo + rosa (línea a color del kit)
- "viernes": dict(bg="#1D0B2F", ink="#F0D4FF", acc="#F0D4FF", accTxt="#1D0B2F", nav="#0C0415", navtxt="#F0D4FF", card="#3A1852", line="#4E2A6A"),
+ "viernes": dict(bg="#2A143F", ink="#F3E8FB", acc="#E6CCFA", accTxt="#2A143F", nav="#1B0C2A", navtxt="#F3E8FB", card="#3B1F58", line="#5C3D7E"),
  # Música Viva: turquesa profundo + durazno (paleta del kit)
  "musica": dict(bg="#0E2F36", ink="#F4F0E6", acc="#F6A56A", accTxt="#0E2F36", nav="#0A2228", navtxt="#F4F0E6", card="#163E47", line="#24535D"),
  # Master Class: papel crema + ciruela y rosa (paleta del kit)
@@ -422,7 +422,7 @@ EVENTS = [
       tag="One night, one sunset, never repeated. Aforo limitado.", mp=MP_SUNSET, flyer="flyer-sunset-set.jpg",
       cta="Comprar boletos", extra="Boletos en La Letra CH y en línea · Reserva tu mesa al 33 51 22 14 00 · Asientos limitados"),
  dict(slug="sebastian-dominguez-2027", theme="viernes", start="2027-01-22T18:00-06:00", end="2027-01-22T21:00-06:00", venue="4to Sentido Restaurant", street="Chulavista 89, San Antonio Tlayacapan", price_num=700, kicker="Viernes 22 · Enero 2027", t="Sebastián Domínguez Quartet",
-      meta="Cena 5:00 pm · Concierto 6:00 pm<br>4to Sentido Restaurant · Chulavista 89, San Antonio Tlayacapan", price="$700 MXN · incluye cena y concierto · bebidas aparte",
+      meta="Cena 5:00 pm · Concierto 6:00 pm<br>4to Sentido Restaurant · Chulavista 89, San Antonio Tlayacapan", price="$700 MXN · incluye cena de tres tiempos y concierto · bebidas aparte",
       lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · contrabajo y bajo eléctrico","Eleazar Soto · saxofón"],
       tag="Una sola noche, irrepetible.", mp=MP_SEBAS, flyer="flyer-sebastian.jpg",
       cta="Comprar boletos", extra="Reservaciones y boletos en 4to Sentido · 33 51 22 14 00"),
@@ -516,11 +516,11 @@ POSTER = {
     h1="Sebastián Domínguez", sub="Quartet", tag_wa="¡Bienvenido al Viernes 22 · Sebastián Domínguez Quartet!", tag_wa_en="Welcome to Friday 22 · Sebastián Domínguez Quartet!",
     tag="One night only · Never repeated",
     facts=[("Viernes 22 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("4to Sentido Restaurant", "Chulavista 89, San Antonio Tlayacapan")],
-    price="$700", price_note="MXN · cena y concierto · bebidas no incluidas, barra de pago en el lugar",
+    price="$700", price_note="MXN · incluye cena de tres tiempos y concierto · bebidas aparte",
     buy_note="Reservaciones y boletos en 4to Sentido · 33 51 22 14 00",
     phone="33 51 22 14 00", phone_href="tel:+523351221400",
     photo="/assets/kit/sebastian/web/12_retrato_Sebastian_Dominguez.webp", photo_alt="Sebastián Domínguez con guitarra",
-    seal=("VIERNES", "22", "ENERO"), sun=False, logo=("/assets/kit/4to_sentido.png", "4to Sentido Restaurant"),
+    seal=("VIERNES", "22", "ENERO"), sun=False, logo=("/assets/kit/sebastian/logo_4to_Sentido_lila.png", "4to Sentido Restaurant"),
     program=[("Cena", "5:00 pm", "Cena incluida con tu boleto."), ("Concierto", "6:00 pm", "Sebastián Domínguez Quartet en vivo.")],
     org_label="Sede: 4to Sentido Restaurant", org_text="Chulavista 89, San Antonio Tlayacapan, Ajijic, Jalisco.",
     faq_buy="Compra directamente en rezzonante.com. Reserva tu mesa al 33 51 22 14 00.",
@@ -797,6 +797,38 @@ def _dishes(kind, lang):
 WAIT_TITLE = {"sunset-set-2027": "The Sunset Set", "sebastian-dominguez-2027": "Sebastián Domínguez Quartet", "musica-viva-2027": "Música Viva 2027", "master-class-2027": "Master Class"}
 SOLD_OUT = set()  # slugs de conciertos agotados; ejemplo: {"sunset-set-2027"}
 
+TABLE_IDS = list(range(1, 9))
+
+def table_map_html(lang):
+    es = lang == "es"
+    tables = []
+    xs = [62, 140, 220, 298]
+    pos = [(x, 98) for x in xs] + [(x, 178) for x in xs]
+    for n, (x, y) in zip(TABLE_IDS, pos):
+        tables.append(f'<g class="tb" role="button" tabindex="0" data-mesa="{"Mesa " if es else "Table "}{n}">'
+                      f'<circle cx="{x}" cy="{y}" r="27"/>'
+                      f'<text x="{x}" y="{y-3}" text-anchor="middle">{"Mesa" if es else "Table"}</text>'
+                      f'<text x="{x}" y="{y+13}" text-anchor="middle" class="tn">{n}</text></g>')
+    stage = '<rect x="104" y="18" width="152" height="34" rx="6" class="stg"/><text x="180" y="40" text-anchor="middle" class="stt">' + ("Escenario" if es else "Stage") + '</text>'
+    svg = ('<svg class="tmap" viewBox="0 0 360 240" role="img" aria-label="' + ("Mapa de mesas" if es else "Table map") + '">'
+           + stage + "".join(tables) + '</svg>')
+    label = "Elige tu mesa (opcional)" if es else "Choose your table (optional)"
+    none = "Ninguna todavía" if es else "None yet"
+    pre = "Mesa elegida: " if es else "Chosen table: "
+    return (f'<fieldset><legend>{label}</legend>{svg}'
+            f'<input type="hidden" name="mesa" value=""><p class="tb-sel" data-pre="{pre}" data-none="{none}">{none}</p>'
+            f'<p class="bp-help">{"Toca una mesa para elegirla. Toca de nuevo para quitarla." if es else "Tap a table to choose it. Tap again to clear it."}</p></fieldset>')
+
+TABLE_CSS = ("<style>.tmap{width:100%;max-width:440px;display:block;margin:10px 0 6px}"
+             ".tmap .stg{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-dasharray:4 4}"
+             ".tmap .stt{fill:currentColor;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}"
+             ".tmap .tb{cursor:pointer;color:currentColor}"
+             ".tmap .tb circle{fill:none;stroke:currentColor;stroke-width:1.6;transition:all .2s}"
+             ".tmap .tb text{fill:currentColor;font-size:11px}.tmap .tb .tn{font-size:17px;font-family:Georgia,serif}"
+             ".tmap .tb:hover circle,.tmap .tb:focus circle{fill:currentColor;fill-opacity:.15}"
+             ".tmap .tb.on circle{fill:currentColor;fill-opacity:.9}.tmap .tb.on text{fill:var(--tb-on,#2A143F)}"
+             ".tb-sel{margin:4px 0 0;font-weight:600}</style>")
+
 def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, free=False, hidden=False, waitlist=False):
     U = UI_TXT[lang]; O = ORDER_TXT[slug][lang]
     head = (f"Hola, quiero anotarme en la lista de espera de {WAIT_TITLE[slug]}. Somos {{n}} persona(s). " if lang == "es"
@@ -804,7 +836,7 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
     cfg = dict(code=EVENT_CODE[slug], ev=slug, idioma=lang, dish=bool(dishes_html), pay=pay,
                estado=("Lista de espera" if waitlist else "Pendiente de confirmar"),
                wa="https://wa.me/523351221400", head=head, tail=("" if waitlist else O["tail"]), name=U["name_lbl"], folio=U["folio_lbl"],
-               dishTxt=U["dish_lbl"], table=U["table_lbl"], payTxt=U["pay_lbl"], sending=U["sending"],
+               dishTxt=U["dish_lbl"], table=(("Mesa elegida: " if lang == "es" else "Chosen table: ") if slug == "sebastian-dominguez-2027" else U["table_lbl"]), payTxt=U["pay_lbl"], sending=U["sending"],
                errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"])
     cfg_attr = html.escape(json.dumps(cfg, ensure_ascii=False), quote=True)
     parts = [f'<fieldset><label class="bp-field">{U["name"]}<input name="nombre" type="text" maxlength="80" autocomplete="name"></label></fieldset>']
@@ -812,7 +844,9 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
         parts.append(f'<fieldset><label class="bp-field">{U["people"]}<input name="personas" type="number" min="1" max="20" value="1" inputmode="numeric"></label></fieldset>')
     if dishes_html:
         parts.append(f'<fieldset><legend>{U["dish"]}</legend>{dishes_html}</fieldset>')
-    if table:
+    if table and slug == "sebastian-dominguez-2027":
+        parts.append(table_map_html(lang))
+    elif table:
         parts.append(f'<fieldset><label class="bp-field">{U["table"]}<input name="mesa" type="text" maxlength="120"></label></fieldset>')
     if pay:
         parts.append('<fieldset><legend>' + U["pay"] + '</legend>' + "".join(
@@ -846,8 +880,15 @@ ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
  'setTimeout(go,4000);'
  '});});})();')
 
+TABLE_JS = ('(function(){function pick(t){var f=t.closest("form");if(!f)return;var inp=f.querySelector("input[name=mesa]");'
+ 'var cur=f.querySelector(".tb.on");if(cur===t){t.classList.remove("on");t.setAttribute("aria-pressed","false");inp.value="";}'
+ 'else{if(cur){cur.classList.remove("on");cur.setAttribute("aria-pressed","false");}t.classList.add("on");t.setAttribute("aria-pressed","true");inp.value=t.getAttribute("data-mesa");}'
+ 'var sel=f.querySelector(".tb-sel");if(sel){sel.textContent=inp.value?sel.getAttribute("data-pre")+inp.value:sel.getAttribute("data-none");}}'
+ 'document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".tb");if(t)pick(t);});'
+ 'document.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var t=e.target.closest&&e.target.closest(".tb");if(t){e.preventDefault();pick(t);}});})();')
+
 def order_script():
-    return '<script>' + ORDER_JS + '</script>'
+    return '<script>' + ORDER_JS + '</script><script>' + TABLE_JS + '</script>'
 
 def reg_form_html(slug, lang, **kw):
     return order_form(slug, lang, **kw) + order_script()
@@ -857,7 +898,7 @@ def menus_html(kind, wa_base):
     switch = ('<div class="bp-lang" role="group" aria-label="Idioma / Language">'
               '<button type="button" data-set="en" class="on">English</button>'
               '<button type="button" data-set="es">Español</button></div>')
-    forms = "".join(order_form(slug, l, dishes_html=_dishes(kind, l), table=(kind == "sebas"), people=(kind == "sebas"), hidden=(l != "en")) for l in ("es", "en"))
+    forms = "".join(order_form(slug, l, dishes_html=("" if kind == "sebas" else _dishes(kind, l)), table=(kind == "sebas"), people=(kind == "sebas"), hidden=(l != "en")) for l in ("es", "en"))
     show = ('<script>(function(){var sw=document.querySelectorAll(".bp-lang button");'
             'function show(l){Array.prototype.forEach.call(document.querySelectorAll("form.bp-menu"),function(f){f.hidden=f.getAttribute("data-lang")!==l;});'
             'Array.prototype.forEach.call(sw,function(b){b.classList.toggle("on",b.getAttribute("data-set")===l);});}'
@@ -876,13 +917,13 @@ BP_DESC = {
   "master-class-2027": "Herramientas para la construcción de un pensamiento libre en la composición e interpretación.",
   "musica-viva-2027": "Un concierto estelar con la música de los participantes del Encuentro: música original, producida en el Lago de Chapala, en la residencia La Puerta Azul.",
   "sunset-set-2027": "Concierto en Letra CH, San Juan Cosalá: lo más bello, sofisticado y fino del jazz, con su tradición y su esencia, sobre un escenario bañado por el atardecer y la vista del Lago de Chapala. Disfruta la cena concierto.",
-  "sebastian-dominguez-2027": "Una cena y un concierto con el Sebastián Domínguez Quartet en 4to Sentido, en un escenario cálido de San Antonio Tlayacapan. Una sola noche.",
+  "sebastian-dominguez-2027": "Una cena de tres tiempos y un concierto del Sebastián Domínguez Quartet en 4to Sentido, con el atardecer de San Antonio Tlayacapan como telón. Primero la cena, después la música: una sola noche.",
  },
  "en": {
   "master-class-2027": "Tools for building free thinking in composition and interpretation.",
   "musica-viva-2027": "A stellar concert with the music of the Encounter's participants: original music, produced at Lake Chapala, at the La Puerta Azul residency.",
   "sunset-set-2027": "The most beautiful, refined and sophisticated side of jazz: its tradition and its essence, on a stage washed in the sunset of San Juan Cosalá, with a view of Lake Chapala. Enjoy dinner and concert.",
-  "sebastian-dominguez-2027": "A dinner and concert with the Sebastián Domínguez Quartet at 4to Sentido, in a warm room in San Antonio Tlayacapan. One night only.",
+  "sebastian-dominguez-2027": "A three-course dinner and a concert with the Sebastián Domínguez Quartet at 4to Sentido, with the sunset over San Antonio Tlayacapan as backdrop. Dinner first, then the music: one night only.",
  },
 }
 
@@ -1011,10 +1052,10 @@ EN_EVENT = {
    kicker="Música Viva · 4th Encounter · Ajijic 2027", sub="Quartet",
    tag="One night only · Never repeated",
    facts=[("Friday, January 22", "Dinner 5:00 pm · Concert 6:00 pm"), ("4to Sentido Restaurant", "Chulavista 89, San Antonio Tlayacapan")],
-   price_title="Ticket", price="$700", price_note="MXN · dinner and concert · drinks not included, bar payment on site",
+   price_title="Ticket", price="$700", price_note="MXN · includes a three-course dinner and the concert · drinks not included",
    buy_note="Reservations and tickets at 4to Sentido · 33 51 22 14 00",
    faq_buy="Buy directly at rezzonante.com. Reserve your table at 33 51 22 14 00.",
-   program=[("Dinner", "5:00 pm", "Dinner included with your ticket."), ("Concert", "6:00 pm", "Sebastián Domínguez Quartet, live.")],
+   program=[("Dinner", "5:00 pm", "Three-course dinner included with your ticket."), ("Concert", "6:00 pm", "Sebastián Domínguez Quartet, live.")],
    start_line="", cta="Buy tickets", wa_en="Welcome to Friday 22 · Sebastián Domínguez Quartet!", wa_phrase="4to Sentido, Friday, January 22"),
  "master-class-2027": dict(
    kicker="La Puerta Azul · 4th Encounter · Ajijic 2027", sub="Armonía Modal · Sebastián Domínguez",
@@ -1091,7 +1132,7 @@ def buy_page_en(e):
         step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Choose your dish</h2></div>'
                       + sunset_menu_html("https://wa.me/523351221400"))
     elif e["slug"] == "sebastian-dominguez-2027":
-        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Choose your dish and your table</h2></div>'
+        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Choose your table</h2></div>'
                       + sebas_menu_html("https://wa.me/523351221400"))
     else:
         step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Register your ticket</h2></div>'
@@ -1179,7 +1220,7 @@ def event_page(e):
     portrait = ""
     org_map = {
       "musica-viva-2027": ('/assets/kit/puerta_azul_azul_completo.png', 'Sede: La Puerta Azul'),
-      "sebastian-dominguez-2027": ('/assets/kit/4to_sentido.png', 'Sede: 4to Sentido Restaurant'),
+      "sebastian-dominguez-2027": ('/assets/kit/sebastian/logo_4to_Sentido_lila.png', 'Sede: 4to Sentido Restaurant'),
       "sunset-set-2027": ('/assets/kit/letra_ch_color.png', 'Sede: Letra CH'),
       "master-class-2027": ('/assets/kit/puerta_azul_azul_completo.png', 'Sede: La Puerta Azul'),
     }
@@ -1486,7 +1527,7 @@ ALLIES_CARDS = {
  "es": [
   ("/assets/kit/puerta_azul_azul_completo.png", "La Puerta Azul", "Sede · Música Viva y Master Class"),
   ("/assets/kit/letra_ch_color.png", "Letra CH", "Sede · The Sunset Set, San Juan Cosalá"),
-  ("/assets/kit/4to_sentido.png", "4to Sentido", "Sede · Sebastián Domínguez Quartet"),
+  ("/assets/kit/sebastian/logo_4to_Sentido_lila.png", "4to Sentido", "Sede · Sebastián Domínguez Quartet"),
   ("/assets/kit/sonido_ideal.png", "Sonido ideal", "Sonido para el Encuentro"),
   ("/assets/kit/lakeside_news_azul.png", "Lakeside NEWS", "Patrocinador"),
   ("/assets/site/ciclo-jazz-2026.png", "Ciclo Internacional de Jazz El Lago Suena 2026", "Historia · El Lago Suena 2026"),
@@ -1497,7 +1538,7 @@ ALLIES_CARDS = {
 ALLIES_CARDS["en"] = [
   ("/assets/kit/puerta_azul_azul_completo.png", "La Puerta Azul", "Venue · Música Viva and Master Class"),
   ("/assets/kit/letra_ch_color.png", "Letra CH", "Venue · The Sunset Set, San Juan Cosalá"),
-  ("/assets/kit/4to_sentido.png", "4to Sentido", "Venue · Sebastián Domínguez Quartet"),
+  ("/assets/kit/sebastian/logo_4to_Sentido_lila.png", "4to Sentido", "Venue · Sebastián Domínguez Quartet"),
   ("/assets/kit/sonido_ideal.png", "Sonido ideal", "Sound for the Encounter"),
   ("/assets/kit/lakeside_news_azul.png", "Lakeside NEWS", "Sponsor"),
   ("/assets/site/ciclo-jazz-2026.png", "International Jazz Cycle El Lago Suena 2026", "History · El Lago Suena 2026"),
@@ -1512,7 +1553,8 @@ def allies_html(lang):
             lg = f'<img src="{src}" alt="{html.escape(name)}" loading="lazy">'
         else:
             lg = f'<span style="font-family:Georgia,serif;font-size:26px;line-height:1.1">{html.escape(name)}</span>'
-        cards.append(f'<div class="logo-card"><div class="lg">{lg}</div><p>{html.escape(label)}</p></div>')
+        bgs = ' style="background:#2A143F;border-radius:14px"' if "4to_Sentido" in src else ""
+        cards.append(f'<div class="logo-card"><div class="lg"{bgs}>{lg}</div><p>{html.escape(label)}</p></div>')
     return '<div class="logos">' + "".join(cards) + '</div>'
 
 def replace_allies(text, lang):
@@ -1545,6 +1587,9 @@ def finish_page(text, slug, lang):
     sb = synopsis_block(slug, lang)
     if sb:
         text = text.replace('<div class="bp-meta">', sb + '<div class="bp-meta">', 1)
+    if slug == "sebastian-dominguez-2027" and '<main class="bp">' in text:
+        text = text.replace('<main class="bp">', TABLE_CSS + '<style>.bp .bp-desc{font-size:20px;line-height:1.65}.bp .bp-row span{font-size:17px}.bp .bp-help,.bp .bp-hint{font-size:16px;opacity:1}.bp .bp-foot{font-size:15px;opacity:.95}.bp h2{font-size:28px}.bp .bp-field,.bp legend{font-size:17px}.bp .bp-price strong{font-size:44px}</style><main class="bp">', 1)
+        text = text.replace('Elige tu platillo y tu mesa', 'Elige tu mesa').replace('Choose your dish and table', 'Choose your table')
     if slug == "sunset-set-2027":
         word = ('<p class="lc-word" style="margin:0 0 20px;line-height:1;color:#2FD3B5">'
                 '<span style="font-family:Georgia,serif;font-style:italic;font-size:clamp(44px,7vw,76px)">letra</span> '
