@@ -696,11 +696,12 @@ def sunset_menu_html(wa_base):
             'if(t==="Físico"&&!folio){err.textContent="Escribe el folio de tu boleto físico.";err.hidden=false;return;}'
             'var txt="Hola, soy "+n+(t==="Físico"?" (boleto físico, folio "+folio+")":"")+". Compré mi boleto para The Sunset Set (jueves 21 de enero). Mi platillo es: "+d+", con ensalada de la casa.";'
             'var wa=WA+"?text="+encodeURIComponent(txt);'
-            'if(!ENDPOINT){window.open(wa,"_blank");return;}'
+            'window.open(wa,"_blank");'
+            'if(!ENDPOINT){ok.textContent="Abrimos WhatsApp con tu elección. Envía el mensaje para confirmarla.";ok.hidden=false;return;}'
             'btn.disabled=true;btn.textContent="Enviando…";'
             'var q=new URLSearchParams({evento:EVENTO,nombre:n,platillo:d,tipo:t,folio:t==="Físico"?folio:""});'
             'var im=new Image();var done=false;function fin(){if(done)return;done=true;'
-            'ok.textContent="¡Listo! Tu elección quedó registrada. Si quieres, envía también tu comprobante por WhatsApp.";ok.hidden=false;f.reset();wrap.hidden=true;btn.textContent="Enviar mi elección";btn.disabled=false;}'
+            'ok.textContent="Abrimos WhatsApp con tu elección. Envía el mensaje para confirmarla.";ok.hidden=false;f.reset();wrap.hidden=true;btn.textContent="Enviar mi elección";btn.disabled=false;}'
             'im.onload=fin;im.onerror=fin;im.src=ENDPOINT+"?"+q.toString();setTimeout(fin,4000);'
             '});})();</script>')
 
