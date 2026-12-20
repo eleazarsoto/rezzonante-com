@@ -1,4 +1,19 @@
-import html, os, json
+import html, os, json, re
+
+_svg_n = [0]
+def kit(name, label=""):
+    """Inserta el SVG del kit directamente en el HTML (sin archivo externo), con ids únicos por instancia."""
+    _svg_n[0] += 1
+    p = f"s{_svg_n[0]}"
+    raw = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "svg", name), encoding="utf-8").read()
+    raw = re.sub(r'<\?xml[^>]*\?>', '', raw).strip()
+    raw = re.sub(r'\bwidth="[^"]*"\s*height="[^"]*"', '', raw, count=1)
+    ids = set(re.findall(r'\bid="([^"]+)"', raw))
+    for i in ids:
+        raw = raw.replace(f'id="{i}"', f'id="{p}-{i}"').replace(f'url(#{i})', f'url(#{p}-{i})').replace(f'href="#{i}"', f'href="#{p}-{i}"')
+    aria = f'role="img" aria-label="{html.escape(label)}"' if label else 'aria-hidden="true" focusable="false"'
+    return raw.replace('<svg ', f'<svg class="kit" {aria} style="width:100%;height:auto;display:block" ', 1)
+
 MP_MUSICA = "https://mpago.la/12MWRpE"
 MP_SUNSET = "https://mpago.la/2SLt43t"
 MP_SEBAS = "https://mpago.la/2HYoY2z"
@@ -89,6 +104,14 @@ LOGO_CSS = """
 .portrait{display:grid;grid-template-columns:minmax(200px,.8fr) 1.2fr;gap:clamp(20px,4vw,40px);align-items:center;margin-top:34px}
 .portrait img{width:100%;border-radius:18px;aspect-ratio:1/1;object-fit:cover;filter:grayscale(.15) contrast(1.05);transition:transform 1s ease}
 .portrait:hover img{transform:scale(1.03)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px;align-items:start}
+.team figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.team figure:hover{transform:translateY(-6px);box-shadow:0 22px 40px -26px rgba(0,0,0,.45)}
+.team img{width:100%;height:340px;object-fit:cover;object-position:center top;transition:transform 1s ease}
+.team figure:hover img{transform:scale(1.04)}
+.team figcaption{padding:14px 16px 18px;display:flex;flex-direction:column;gap:2px}
+.team figcaption b{font-family:Georgia,serif;font-weight:400;font-size:20px}
+.team figcaption span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 @media (max-width:820px){.portrait{grid-template-columns:1fr}}
 """
 
@@ -215,8 +238,8 @@ EVENTS = [
 
 def event_page(e):
     t = e["theme"]
-    hero_img = {"musica-viva-2027":"/assets/kit/azul_hero_completo.webp","sunset-set-2027":"/assets/kit/color_hero_completo_atardecer.webp","sebastian-dominguez-2027":"/assets/kit/color_hero_completo_noche.webp","master-class-2027":"/assets/kit/azul_saxofon.webp"}[e["slug"]]
-    img = f'<div class="hero-img"><img src="{hero_img}" alt="Ilustración de {html.escape(e["t"])}" width="1400" height="809" fetchpriority="high"></div>'
+    hero_svg = {"musica-viva-2027":("azul_hero_completo.svg","Ilustración Música Viva"),"sunset-set-2027":("color_hero_atardecer.svg","Ilustración The Sunset Set"),"sebastian-dominguez-2027":("color_hero_noche.svg","Ilustración Sebastián Domínguez"),"master-class-2027":("azul_saxofon.svg","Ilustración Master Class")}[e["slug"]]
+    img = f'<div class="hero-img">{kit(hero_svg[0], hero_svg[1])}</div>'
     href = e["mp"] or WA_FLYER
     cta_label = e["cta"]
     e.setdefault("faq_buy", "Usa el botón de compra: el pago se procesa en Mercado Pago." if e["mp"] else "Confirma tu lugar escribiendo por WhatsApp; la entrada es libre.")
@@ -225,8 +248,6 @@ def event_page(e):
     lineup = "".join(f"<span class='chip'>{html.escape(x)}</span>" for x in e["lineup"])
     extra = f'<p class="small" style="margin-top:14px;opacity:.8;font-size:14px">{e["extra"]}</p>' if e["extra"] else ""
     portrait = ""
-    if e["slug"] == "musica-viva-2027":
-        portrait = '<section class="wrap rv"><div class="portrait"><img src="/assets/site/eleazar.jpg" alt="Eleazar Soto, saxofón" loading="lazy" width="900" height="900"><div><p class="kicker">Saxofón</p><h2>Eleazar Soto</h2><p>Saxofonista, compositor y educador musical en Ajijic, con más de 25 años de enseñanza.</p></div></div></section>'
     org_map = {
       "musica-viva-2027": ('/assets/kit/lagosuena_emblema.png', 'El Lago Suena · Sede: La Puerta Azul'),
       "sebastian-dominguez-2027": ('/assets/kit/4to_sentido.png', 'Sede: 4to Sentido Restaurant'),
@@ -281,11 +302,18 @@ def home():
   <p style="margin-top:18px">Cuatro noches de jazz junto al Lago de Chapala: una master class, tres conciertos y una sola semana de música viva.</p>
   <div style="margin-top:26px"><a class="btn" href="#programa">Ver programa →</a> <a class="btn ghost" href="/producciones/" style="margin-left:10px">Rezzonante Producciones</a></div>
  </div>
- <div class="hero-img"><img src="/assets/kit/azul_hero_completo.webp" alt="Ilustración Música Viva 2027" width="1400" height="809" fetchpriority="high"></div>
+ <div class="hero-img">{kit("azul_hero_completo.svg", "Ilustración Encuentro 2027")}</div>
 </div></section>
 <div class="marquee"><div>Master Class <span>✦</span> Música Viva <span>✦</span> The Sunset Set <span>✦</span> Sebastián Domínguez Quartet <span>✦</span> Recording Session <span>✦</span></div></div>
 <section class="wrap rv" aria-label="Cifras"><div class="stats">
 <div><b>135+</b><span>conciertos producidos</span></div><div><b>25+</b><span>años enseñando música</span></div><div><b>7</b><span>países en el escenario</span></div><div><b>8</b><span>temporadas de El Lago Suena</span></div></div></section>
+<section class="wrap rv" style="padding:clamp(40px,6vw,70px) 0 10px"><p class="kicker">Lineup</p><h2>Quiénes tocan</h2>
+<div class="team">
+ <figure><img src="/assets/photos/gilberto-rios.jpg" alt="Gilberto Ríos tocando el contrabajo" loading="lazy" width="800" height="533"><figcaption><b>Gilberto Ríos</b><span>Contrabajo</span></figcaption></figure>
+ <figure><img src="/assets/photos/pablo-loaiza.jpg" alt="Pablo Loaiza en la batería" loading="lazy" width="800" height="533"><figcaption><b>Pablo Loaiza</b><span>Batería</span></figcaption></figure>
+ <figure><img src="/assets/photos/sebastian-dominguez.jpg" alt="Sebastián Domínguez con su guitarra" loading="lazy" width="800" height="622"><figcaption><b>Sebastián Domínguez</b><span>Guitarra</span></figcaption></figure>
+ <figure><img src="/assets/photos/eleazar-soto.jpg" alt="Eleazar Soto con su saxofón" loading="lazy" width="800" height="800"><figcaption><b>Eleazar Soto</b><span>Saxofón</span></figcaption></figure>
+</div></section>
 <section id="programa" class="wrap rv" style="padding:clamp(48px,7vw,90px) 0 20px"><p class="kicker">Programa</p><h2>Cuatro días</h2>
 <div class="tline">
  <div><b>Martes 19 de enero</b>Master Class «Armonía Modal» con Sebastián Domínguez · 4:00–6:00 pm · entrada libre</div>
@@ -301,10 +329,10 @@ def home():
 </div></section>
 <section class="wrap rv" style="padding:30px 0 10px"><p class="kicker">Cuatro momentos</p><h2>Un disco por noche</h2>
 <div class="logos">
- <div class="logo-card"><div class="lg"><img src="/assets/kit/azul_disco_dia.webp" alt="19 de enero · día" loading="lazy" width="400" height="400"></div><p>19 ene · Master Class · día</p></div>
- <div class="logo-card"><div class="lg"><img src="/assets/kit/azul_disco_tarde.webp" alt="20 de enero · tarde" loading="lazy" width="400" height="400"></div><p>20 ene · Música Viva · tarde</p></div>
- <div class="logo-card"><div class="lg"><img src="/assets/kit/color_disco_tarde.webp" alt="21 de enero · atardecer" loading="lazy" width="400" height="400"></div><p>21 ene · The Sunset Set · atardecer</p></div>
- <div class="logo-card"><div class="lg"><img src="/assets/kit/color_disco_noche.webp" alt="22 de enero · noche" loading="lazy" width="400" height="400"></div><p>22 ene · Sebastián Domínguez · noche</p></div>
+ <div class="logo-card"><div class="lg">{kit("azul_disco_dia.svg","19 de enero · día")}</div><p>19 ene · Master Class · día</p></div>
+ <div class="logo-card"><div class="lg">{kit("azul_disco_tarde.svg","20 de enero · tarde")}</div><p>20 ene · Música Viva · tarde</p></div>
+ <div class="logo-card"><div class="lg">{kit("color_disco_tarde.svg","21 de enero · atardecer")}</div><p>21 ene · The Sunset Set · atardecer</p></div>
+ <div class="logo-card"><div class="lg">{kit("color_disco_noche.svg","22 de enero · noche")}</div><p>22 ene · Sebastián Domínguez · noche</p></div>
 </div></section>
 <section class="wrap rv" style="padding:30px 0 60px"><p class="kicker">Rezzonante</p><h2>Proyectos</h2>
 <div class="logos">
