@@ -1713,6 +1713,76 @@ def estudio_page(lang):
     desc = "Clases, talleres y producción de audio en Ajijic, con más de 25 años de enseñanza musical." if es else "Classes, workshops and audio production in Ajijic, with more than 25 years of music teaching."
     return page(title, "encuentro", estudio_body(lang), extra=PROD_CSS, desc=desc, lang=lang, cur=("/estudio/" if es else "/en/estudio/"))
 
+LETRA_CSS = """.lc-hero{padding:clamp(44px,8vw,96px) 0 24px;text-align:left}
+.lc-hero img.lc-logo{width:min(380px,70vw);height:auto;display:block;margin-bottom:26px}
+.lc-hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.04;max-width:20ch}
+.lc-hero .lead{font-size:clamp(18px,2vw,22px);max-width:52ch;margin-top:18px;opacity:.92}
+.lc-cta{display:inline-block;margin-top:26px;padding:16px 26px;border-radius:999px;background:#2FD3B5;color:#063B36;font-weight:700;text-decoration:none}
+.lc-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:40px 0 10px}
+.lc-stats>div{padding:22px;border-radius:18px;background:#0B5049;color:#F4F1E4}
+.lc-stats b{display:block;font-family:Georgia,serif;font-weight:400;font-size:clamp(36px,4.6vw,54px);line-height:1;color:#7FEBD8}
+.lc-stats span{font-size:14px;opacity:.9}
+.lc-date{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin:34px 0;padding:26px;border-radius:20px;background:#0B5049;color:#F4F1E4}
+.lc-date .dt{font-family:Georgia,serif;font-size:52px;line-height:1;color:#7FEBD8}
+.lc-date h3{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 6px}
+.lc-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.lc-card{padding:26px;border-radius:20px;background:#0B5049;color:#F4F1E4}.lc-card h3{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:0 0 10px}
+.lc-card ul{padding-left:18px;margin:10px 0 0}.lc-card li{margin:8px 0}
+.lc-close{margin-top:40px;padding:34px;border-radius:24px;background:#2FD3B5;color:#063B36;text-align:left}
+.lc-close h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(28px,3.4vw,40px);margin:0 0 12px}
+.lc-close a{color:#063B36;font-weight:700}
+@media (max-width:760px){.lc-two,.lc-date{grid-template-columns:1fr}}
+"""
+
+def letra_body(lang="es"):
+    return """
+<main class="wrap lc">
+ <section class="lc-hero">
+  <img class="lc-logo" src="/assets/kit/letra_ch_color.png" alt="Letra CH">
+  <p class="kicker">Letra CH · San Juan Cosalá, Jalisco</p>
+  <h1>Una noche de jazz en Letra CH, frente al Lago de Chapala.</h1>
+  <p class="lead">The Sunset Set: cena y concierto el jueves 21 de enero de 2027, dentro del 4º Encuentro Internacional de Músicos de Jazz · Ajijic 2027.</p>
+  <a class="lc-cta" href="https://wa.me/523351221400?text=Hola%2C%20quiero%20platicar%20sobre%20The%20Sunset%20Set%20en%20Letra%20CH">Platiquemos por WhatsApp</a>
+ </section>
+ <div class="lc-stats">
+  <div><b>139</b><span>conciertos producidos desde 2017</span></div>
+  <div><b>16</b><span>países representados en el escenario</span></div>
+  <div><b>250+</b><span>asistentes por función en 2018</span></div>
+  <div><b>4</b><span>noches en el Encuentro, una por sede</span></div>
+ </div>
+ <section class="lc-date">
+  <div class="dt">21</div>
+  <div><h3>The Sunset Set en Letra CH</h3><p>Jueves 21 de enero de 2027 · Cena 5:00 pm · Concierto 6:00 pm · Asientos limitados · $700 MXN por persona, con cena y concierto.</p></div>
+ </section>
+ <div class="lc-two">
+  <div class="lc-card">
+   <h3>Lo que trae el Encuentro a Letra CH</h3>
+   <ul>
+    <li>Un público que viaja a la Ribera para escuchar jazz de calidad.</li>
+    <li>Llenar la sala en una noche de atardecer, con cena incluida.</li>
+    <li>Difusión dirigida: grupos de extranjeros en Facebook, Instagram, WhatsApp y correo.</li>
+   </ul>
+  </div>
+  <div class="lc-card">
+   <h3>Lo que hacemos nosotros</h3>
+   <ul>
+    <li>Producción artística completa: músicos, montaje y programa.</li>
+    <li>Venta de boletos en su sede y en línea, con reservas por WhatsApp.</li>
+    <li>Su logotipo y su nombre presentes en todo el material del evento.</li>
+   </ul>
+  </div>
+ </div>
+ <section class="lc-close">
+  <h2>Hagamos esta noche juntos.</h2>
+  <p>Platiquemos sobre fechas, cupo y la forma de trabajar juntos. Escríbenos y lo vemos en persona.</p>
+  <p><a href="https://wa.me/523351221400">WhatsApp +52 33 5122 1400</a> · <a href="mailto:rezzonante@gmail.com">rezzonante@gmail.com</a></p>
+ </section>
+</main>"""
+
+def letra_page():
+    return page("Letra CH × The Sunset Set · Rezzonante", "sunset", letra_body("es"), extra=LETRA_CSS,
+                desc="Propuesta para Letra CH: The Sunset Set, 21 de enero de 2027, en San Juan Cosalá.", lang="es", cur="/letra-ch/")
+
 def write(path, text):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     open(path, "w", encoding="utf-8").write(text)
@@ -1721,6 +1791,7 @@ write("producciones/index.html", prod_page("es"))
 write("estudio/index.html", estudio_page("es"))
 write("en/estudio/index.html", estudio_page("en"))
 write("en/producciones/index.html", prod_page("en"))
+write("letra-ch/index.html", letra_page())
 write("index.html", home_bios(replace_allies(home(), "es"), "es"))
 write("en/index.html", home_bios(replace_allies(home_en(), "en"), "en"))
 for e in EVENTS:
