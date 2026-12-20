@@ -1526,7 +1526,8 @@ def buy_allies(slug, lang):
     org = {"musica-viva-2027": 0, "master-class-2027": 0, "sunset-set-2027": 1, "sebastian-dominguez-2027": 2}[slug]
     sede = ALLIES_CARDS[lang][org]
     lab = ("Sede: " if lang == "es" else "Venue: ") + sede[1]
-    venue = f'<div class="logos" style="margin-top:18px"><div class="logo-card"><div class="lg"><img src="{sede[0]}" alt="{html.escape(sede[1])}" loading="lazy"></div><p>{html.escape(lab)}</p></div></div>'
+    imgstyle = ' style="max-width:150px;opacity:.8"' if slug == "sunset-set-2027" else ''
+    venue = f'<div class="logos" style="margin-top:18px"><div class="logo-card"><div class="lg"><img src="{sede[0]}" alt="{html.escape(sede[1])}" loading="lazy"{imgstyle}></div><p>{html.escape(lab)}</p></div></div>'
     return venue
 
 def home_bios(text, lang):
@@ -1545,8 +1546,11 @@ def finish_page(text, slug, lang):
     if sb:
         text = text.replace('<div class="bp-meta">', sb + '<div class="bp-meta">', 1)
     if slug == "sunset-set-2027":
-        logo = '<img src="/assets/kit/letra_ch_color.png" alt="Letra CH" style="width:min(320px,80%);height:auto;display:block;margin:0 0 22px">'
-        text = text.replace('<p class="bp-eyebrow">', logo + '<p class="bp-eyebrow">', 1)
+        word = ('<p class="lc-word" style="margin:0 0 20px;line-height:1;color:#2FD3B5">'
+                '<span style="font-family:Georgia,serif;font-style:italic;font-size:clamp(44px,7vw,76px)">letra</span> '
+                '<span style="font-family:Georgia,serif;font-weight:700;letter-spacing:.14em;font-size:clamp(34px,5vw,56px);color:#F4F1E4">CH</span>'
+                '<span style="display:block;margin-top:8px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;opacity:.85;color:#F4F1E4">Cosalá · Jalisco</span></p>')
+        text = text.replace('<p class="bp-eyebrow">', word + '<p class="bp-eyebrow">', 1)
         text = text.replace('<p class="bp-desc">', '<p class="bp-desc" style="font-size:18px">', 1)
     if '<div class="bp-foot">' in text:
         text = text.replace('<div class="bp-foot">', buy_allies(slug, lang) + '<div class="bp-foot">', 1)
