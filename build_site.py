@@ -212,6 +212,12 @@ FLY_CSS = """
 .fly-logo{position:absolute;z-index:3;left:4%;bottom:4%;width:30%;height:auto;max-height:24%;object-fit:contain}
 .fly-sebas{max-width:520px;aspect-ratio:3/4;overflow:hidden}
 .site-back.fly-sebas{max-width:none;position:fixed;margin:0}
+.fly-sun-back{top:56px;height:calc(100vh - 56px);aspect-ratio:auto;width:min(62vw,980px);right:0}
+.fly-sun-back{background:none}
+.fly-sun-back .ly{height:auto}
+.fly-sun-back .ly-02,.fly-sun-back .ly-03,.fly-sun-back .ly-04{animation:sebglow 7s ease-in-out infinite alternate}
+.fly-sun-back .ly-05,.fly-sun-back .ly-06,.fly-sun-back .ly-07{animation:sebflot 10s ease-in-out infinite alternate}
+.fly-sun-back .ly-03{animation-duration:14s}
 .fly-sebas .ly{position:absolute;display:block;pointer-events:none}
 .fly-sebas .ly-03,.fly-sebas .ly-04,.fly-sebas .ly-05,.fly-sebas .ly-06,.fly-sebas .ly-07,.fly-sebas .ly-08{animation:sebflot 9s ease-in-out infinite alternate}
 .fly-sebas .ly-04{animation-duration:11s}.fly-sebas .ly-05{animation-duration:13s}.fly-sebas .ly-06{animation-duration:15s}
@@ -397,22 +403,18 @@ def event_page(e):
     if e["slug"] == "sunset-set-2027":
         back = '<img class="site-back-img" src="/assets/kit/sunset/back.webp" alt="" aria-hidden="true" loading="lazy">'
     if e["slug"] == "sunset-set-2027":
-        img = ('<div class="hero-img"><div class="fly fly-photo" role="img" aria-label="Eleazar Soto con saxofón">'
-               '<img class="ph" src="/assets/photos/eleazar-color.jpg" alt="Eleazar Soto con saxofón" loading="lazy">'
-               '<div class="badge"><div>JUEVES<b>21</b>ENERO</div></div></div></div>')
-        _parts = [
-          ("color_disco_tarde", "28%", "14%", "50%"),
-          ("color_saxofon", "42%", "6%", "22%"),
-          ("color_contrabajo", "4%", "22%", "24%"),
-          ("color_guitarra", "80%", "28%", "18%"),
-          ("color_bateria", "40%", "66%", "20%"),
-          ("color_partitura_A7", "2%", "80%", "16%"),
-          ("color_partitura_Db7_Fm11", "74%", "4%", "24%"),
+        # Lienzo del cartel 1200x1600: posición x, y, ancho, alto de cada elemento suelto
+        _sun = [
+          ("02", 173, -73, 1014, 907), ("03", 398, 98, 564, 564),
+          ("04", 319, 19, 722, 722), ("05", 0, 640, 1200, 72), ("06", 0, 690, 1200, 52),
+          ("07", 0, 715, 1200, 324), ("08", 10, 640, 360, 262), ("09", 15, 780, 287, 183),
         ]
-        back = ('<div class="site-parts" aria-hidden="true">' + "".join(
-            f'<img class="pt pt-{n[6:]}" src="/assets/kit/sunset/parts/{n}.webp" alt="" loading="lazy" style="left:{l};top:{t};width:{w}">'
-            for n,l,t,w in _parts) + '</div>')
-        back += ''
+        parts = []
+        for k, x, y, w, h in _sun:
+            parts.append(f'<img class="ly ly-{k}" src="/assets/kit/sunset/elements/{k}.webp" alt="" aria-hidden="true" loading="lazy" style="left:{x/12:.3f}%;top:{y/16:.3f}%;width:{w/12:.3f}%;height:{h/16:.3f}%">')
+        back = '<div class="site-back fly-sebas fly-sun-back" aria-hidden="true">' + "".join(parts) + '</div>'
+        img = ('<div class="hero-img"><img class="sb-photo" src="/assets/kit/sunset/elements/13.webp" '
+               'alt="Eleazar Soto con saxofón" loading="lazy"></div>')
     if e["slug"] == "sebastian-dominguez-2027":
         import json as _j
         _pos = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets/kit/sebastian/_posiciones.json"), encoding="utf-8"))
