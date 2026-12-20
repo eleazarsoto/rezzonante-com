@@ -1013,8 +1013,8 @@ EN_EVENT = {
 }
 
 VENUE_BLOCK = {
-  "es": "El Sebastián Domínguez Quartet toca jazz para escuchar de principio a fin, mientras cae el atardecer en San Antonio Tlayacapan. La cena acompaña el concierto en 4to Sentido. Chulavista 89.",
-  "en": "Live jazz at sunset in San Antonio Tlayacapan, in the Lakeside area. The Sebastián Domínguez Quartet plays music to listen to from start to finish, as the sun goes down. Dinner is served at 4to Sentido, Chulavista 89, so you can enjoy the concert from your table.",
+  "es": "Mientras el sol se despide sobre San Antonio Tlayacapan, el Sebastián Domínguez Quartet convierte la tarde en una conversación de jazz. Cada frase se despliega con calma, del primer acorde a la última nota. La cena acompaña el concierto en 4to Sentido, Chulavista 89.",
+  "en": "As the sun sinks over San Antonio Tlayacapan, the Sebastián Domínguez Quartet turns the evening into a conversation in jazz. Every phrase unfolds slowly, from the first chord to the last note, while dinner is served at 4to Sentido, Chulavista 89. Come for the music, stay for the sunset.",
 }
 
 def venue_block(slug, lang):
