@@ -43,7 +43,11 @@ p{font-size:clamp(16px,1.6vw,18px);max-width:62ch}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid currentColor}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .chip{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
-.hero{position:relative;padding:clamp(40px,8vw,96px) 0 clamp(40px,6vw,72px);overflow:hidden}
+.hero{position:relative;z-index:1;padding:clamp(40px,8vw,96px) 0 clamp(40px,6vw,72px);overflow:hidden}
+.site-back{position:fixed;z-index:0;top:0;right:0;height:100vh;aspect-ratio:3/4;pointer-events:none;overflow:hidden}
+.site-back::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--bg) 18%,rgba(0,0,0,0) 62%)}
+.site-back-img{position:fixed;z-index:0;right:-6%;bottom:-3%;width:min(56vw,860px);height:auto;opacity:.55;pointer-events:none}
+@media (max-width:820px){.site-back{height:auto;width:100vw;top:auto;bottom:0;right:auto;left:0;aspect-ratio:3/4;opacity:.35}.site-back::after{background:linear-gradient(to bottom,var(--bg) 0,rgba(0,0,0,0) 60%)}}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
 .hero-img{border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(0,0,0,.45);animation:float 7s ease-in-out infinite}
 .hero-img img{width:100%;height:auto;transform:scale(1.04);transition:transform 1.2s ease}
@@ -191,6 +195,7 @@ FLY_CSS = """
 .fly-noche .badge{left:4%;top:4%}
 .fly-logo{position:absolute;z-index:3;left:4%;bottom:4%;width:30%;height:auto;max-height:24%;object-fit:contain}
 .fly-sebas{max-width:520px;aspect-ratio:3/4;overflow:hidden}
+.site-back.fly-sebas{max-width:none;position:fixed;margin:0}
 .fly-sebas .ly{position:absolute;display:block;pointer-events:none}
 .fly-sebas .ly-03,.fly-sebas .ly-04,.fly-sebas .ly-05,.fly-sebas .ly-06,.fly-sebas .ly-07,.fly-sebas .ly-08{animation:sebflot 9s ease-in-out infinite alternate}
 .fly-sebas .ly-04{animation-duration:11s}.fly-sebas .ly-05{animation-duration:13s}.fly-sebas .ly-06{animation-duration:15s}
@@ -372,6 +377,9 @@ def event_page(e):
     t = e["theme"]
     scene_key = {"musica-viva-2027":"encuentro","sunset-set-2027":"sunset","sebastian-dominguez-2027":"noche","master-class-2027":"master"}[e["slug"]]
     img = f'<div class="hero-img hero-scene">{scene(scene_key)}</div>'
+    back = ""
+    if e["slug"] == "sunset-set-2027":
+        back = '<img class="site-back-img" src="/assets/kit/sunset/back.webp" alt="" aria-hidden="true" loading="lazy">'
     if e["slug"] == "sunset-set-2027":
         img = ('<div class="hero-img"><div class="fly fly-sun" role="img" aria-label="The Sunset Set · Eleazar Soto Quartet">'
                '<div class="sun" aria-hidden="true"></div>'
@@ -388,10 +396,11 @@ def event_page(e):
         sx1, sy1, sx2, sy2 = _pos["13_sello_fecha_circulo"]
         seal = (f'<div class="seal" style="left:{sx1/12:.3f}%;top:{sy1/16:.3f}%;width:{(sx2-sx1)/12:.3f}%;height:{(sy2-sy1)/16:.3f}%">'
                 '<span>VIERNES</span><b>22</b><span>ENERO</span></div>')
-        img = ('<div class="hero-img"><div class="fly fly-sebas" role="img" aria-label="Sebastián Domínguez Quartet · 22 de enero · 4to Sentido">'
-               + "".join(parts) + seal +
-               '<img class="fly-logo" src="/assets/kit/sebastian/logo_4to_Sentido_lila.png" alt="4to Sentido Restaurant" loading="lazy">'
-               '</div></div>')
+        back = ('<div class="site-back fly-sebas" aria-hidden="true">'
+                + "".join(parts) + seal +
+                '<img class="fly-logo" src="/assets/kit/sebastian/logo_4to_Sentido_lila.png" alt="" loading="lazy">'
+                '</div>')
+        img = ''
     href = e["mp"] or WA_FLYER
     cta_label = e["cta"]
     e.setdefault("faq_buy", "Usa el botón de compra: el pago se procesa en Mercado Pago." if e["mp"] else "Confirma tu lugar escribiendo por WhatsApp; la entrada es libre.")
@@ -441,6 +450,7 @@ def event_page(e):
           "image":["https://rezzonante.com/assets/rz-wordmark.png"]}
     if e["mp"]:
         ev["offers"]={"@type":"Offer","url":e["mp"],"price":e["price_num"],"priceCurrency":"MXN","availability":"https://schema.org/InStock","validFrom":"2026-12-19"}
+    body = back + body
     return page(e["t"], t, body, bar, desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev)
 
 def home():
