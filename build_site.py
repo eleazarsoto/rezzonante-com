@@ -1472,7 +1472,7 @@ def artist_block(slug, lang):
         parts.append(f'<h3>{html.escape(bio["name"])} · {html.escape(bio["role"])}</h3><p>{html.escape(bio["intro"])}</p><ul>{lis}</ul>')
     return f'<section class="bp-artist"><h2>{title}</h2>' + "".join(parts) + '</section>\n'
 
-TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}#quienes{position:relative;z-index:3;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}#programa{position:relative}.prog-art{position:absolute;right:-48px;top:50%;transform:translateY(-18%);width:40%;z-index:0;opacity:.9}.prog-art .scene-box{width:100%}#programa>*:not(.prog-art){position:relative;z-index:1}#programa .tline{max-width:54%}#programa .prog-link{max-width:100%;padding-bottom:40px}#programa .prog-link div{padding:0 0 4px 10px}#programa .prog-go{display:block;margin:0;padding-left:10px}.ticket{display:flex;flex-direction:column}.ticket figcaption{flex:1;display:flex;flex-direction:column;align-items:center}.ticket figcaption b{height:2.6em;display:flex;align-items:center;justify-content:center}.ticket figcaption .btn{margin-top:auto}@media (max-width:900px){#programa .tline{max-width:100%}.prog-art{opacity:.22;width:70%;right:-30%;top:auto;bottom:0;transform:none}}"
+TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}#quienes{position:relative;z-index:3;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}#programa{position:relative}.prog-art{position:absolute;right:-48px;top:50%;transform:translateY(-18%);width:40%;z-index:0;opacity:.9}.prog-art .scene-box{width:100%}#programa>*:not(.prog-art){position:relative;z-index:1}#programa .tline{max-width:54%}#programa .prog-link{max-width:100%;padding-bottom:40px}#programa .prog-link div{padding:0 0 4px 10px}#programa .prog-go{display:block;margin:0;padding-left:10px}.logos .logo-card .lg{height:130px;display:flex;align-items:center;justify-content:center;padding:0 16px}.logos .logo-card .lg img{max-width:82%;max-height:100px;width:auto;height:auto;object-fit:contain}.ticket{display:flex;flex-direction:column}.ticket figcaption{flex:1;display:flex;flex-direction:column;align-items:center}.ticket figcaption b{height:2.6em;display:flex;align-items:center;justify-content:center}.ticket figcaption .btn{margin-top:auto}@media (max-width:900px){#programa .tline{max-width:100%}.prog-art{opacity:.22;width:70%;right:-30%;top:auto;bottom:0;transform:none}}"
 
 SYNOPSIS = {
  "master-class-2027": {"es": "Una clase abierta para músicos y estudiantes de la Ribera de Chapala sobre cómo construir un pensamiento libre en la composición y la interpretación.",
@@ -1550,11 +1550,11 @@ def allies_html(lang):
     cards = []
     for src, name, label in ALLIES_CARDS[lang]:
         if src:
-            lg = f'<img src="{src}" alt="{html.escape(name)}" loading="lazy">'
+            tile = ' style="background:#2A143F;border-radius:12px;padding:10px 14px"' if "4to_Sentido" in src else ""
+            lg = f'<img src="{src}" alt="{html.escape(name)}" loading="lazy"{tile}>'
         else:
             lg = f'<span style="font-family:Georgia,serif;font-size:26px;line-height:1.1">{html.escape(name)}</span>'
-        bgs = ' style="background:#2A143F;border-radius:14px"' if "4to_Sentido" in src else ""
-        cards.append(f'<div class="logo-card"><div class="lg"{bgs}>{lg}</div><p>{html.escape(label)}</p></div>')
+        cards.append(f'<div class="logo-card"><div class="lg">{lg}</div><p>{html.escape(label)}</p></div>')
     return '<div class="logos">' + "".join(cards) + '</div>'
 
 def replace_allies(text, lang):
