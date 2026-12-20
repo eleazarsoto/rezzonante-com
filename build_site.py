@@ -670,40 +670,21 @@ SUNSET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxdOR6bWRlT0Df_Ryzn1W
 
 def sunset_menu_html(wa_base):
     dishes="".join(
-        f'<label class="bp-dish"><input type="radio" name="platillo" value="{html.escape(n)}" required><span><b>{html.escape(n)}</b><small>{html.escape(d)}</small></span></label>'
+        f'<label class="bp-dish"><input type="radio" name="platillo" value="{html.escape(n)}"><span><b>{html.escape(n)}</b><small>{html.escape(d)}</small></span></label>'
         for n,d in SUNSET_MENU)
     return ('<form class="bp-menu" id="bpMenu" novalidate>'
-            '<fieldset><legend>Elige tu platillo de cena · todos incluyen ensalada de la casa</legend>'+dishes+'</fieldset>'
-            '<fieldset class="bp-tipo"><legend>¿Cómo compraste tu boleto?</legend>'
-            '<label class="bp-dish"><input type="radio" name="tipo" value="Digital" checked><span><b>Digital</b><small>Pagué con Mercado Pago o transferencia.</small></span></label>'
-            '<label class="bp-dish"><input type="radio" name="tipo" value="Físico"><span><b>Boleto físico</b><small>Tengo un boleto impreso. Escribe su folio abajo.</small></span></label>'
-            '</fieldset>'
-            '<label class="bp-field" id="bpFolioWrap" hidden>Folio del boleto físico<input name="folio" maxlength="30" autocomplete="off"></label>'
-            '<label class="bp-field">Nombre completo (como en tu boleto)<input name="nombre" autocomplete="name" maxlength="80" required></label>'
+            '<fieldset><legend>1. Toca el platillo que quieres</legend>'+dishes+'</fieldset>'
             '<p class="bp-err" id="bpErr" role="alert" hidden></p>'
-            '<button class="bp-btn" type="submit" id="bpSend">Enviar mi elección</button>'
-            '<p class="bp-help" id="bpOk" role="status" hidden></p>'
+            '<button class="bp-btn" type="button" id="bpSend">2. Pedir mi platillo por WhatsApp</button>'
+            '<p class="bp-help">Se abrirá WhatsApp con tu platillo ya escrito. Solo pulsa enviar. Te pediremos tu nombre y, si tienes boleto impreso, su folio.</p>'
             '</form>'
             '<script>(function(){var f=document.getElementById("bpMenu");if(!f)return;'
-            'var ENDPOINT="'+SUNSET_ENDPOINT+'",WA="'+wa_base+'",EVENTO="The Sunset Set (21 de enero)";'
-            'var wrap=document.getElementById("bpFolioWrap"),err=document.getElementById("bpErr"),ok=document.getElementById("bpOk"),btn=document.getElementById("bpSend");'
-            'function tipo(){return f.tipo.value;}'
-            'Array.prototype.forEach.call(f.tipo,function(r){r.addEventListener("change",function(){var fis=tipo()==="Físico";wrap.hidden=!fis;if(!fis)f.folio.value="";});});'
-            'f.addEventListener("submit",function(ev){ev.preventDefault();err.hidden=true;ok.hidden=true;'
-            'var d=f.platillo.value,n=f.nombre.value.trim(),t=tipo(),folio=f.folio.value.trim();'
-            'if(!d){err.textContent="Elige un platillo.";err.hidden=false;return;}'
-            'if(!n){err.textContent="Escribe tu nombre como aparece en tu boleto.";err.hidden=false;return;}'
-            'if(t==="Físico"&&!folio){err.textContent="Escribe el folio de tu boleto físico.";err.hidden=false;return;}'
-            'var txt="Hola, soy "+n+(t==="Físico"?" (boleto físico, folio "+folio+")":"")+". Compré mi boleto para The Sunset Set (jueves 21 de enero). Mi platillo es: "+d+", con ensalada de la casa.";'
-            'var wa=WA+"?text="+encodeURIComponent(txt);'
-            'window.open(wa,"_blank");'
-            'if(!ENDPOINT){ok.textContent="Abrimos WhatsApp con tu elección. Envía el mensaje para confirmarla.";ok.hidden=false;return;}'
-            'btn.disabled=true;btn.textContent="Enviando…";'
-            'var q=new URLSearchParams({evento:EVENTO,nombre:n,platillo:d,tipo:t,folio:t==="Físico"?folio:""});'
-            'var im=new Image();var done=false;function fin(){if(done)return;done=true;'
-            'ok.textContent="Abrimos WhatsApp con tu elección. Envía el mensaje para confirmarla.";ok.hidden=false;f.reset();wrap.hidden=true;btn.textContent="Enviar mi elección";btn.disabled=false;}'
-            'im.onload=fin;im.onerror=fin;im.src=ENDPOINT+"?"+q.toString();setTimeout(fin,4000);'
-            '});})();</script>')
+            'var WA="'+wa_base+'",err=document.getElementById("bpErr"),btn=document.getElementById("bpSend");'
+            'btn.addEventListener("click",function(){err.hidden=true;'
+            'var r=f.querySelector("input[name=platillo]:checked");'
+            'if(!r){err.textContent="Primero toca el platillo que quieres.";err.hidden=false;return;}'
+            'var txt="Hola, quiero mi boleto para The Sunset Set (jueves 21 de enero). Mi platillo es: "+r.value+".";'
+            'window.location.href=WA+"?text="+encodeURIComponent(txt);});})();</script>')
 
 def buy_page(e):
     P = POSTER[e["slug"]]
