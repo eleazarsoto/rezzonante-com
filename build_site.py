@@ -843,7 +843,7 @@ def buy_page(e):
  </div>
 </div></main>
 """
-        return page(e["t"], t, body, "", desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS)
+        return page(e["t"], t, body, "", desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
 
     price_title = "Boleto" if e["slug"] != "musica-viva-2027" else "Entrada"
     if P["program"]:
@@ -901,7 +901,138 @@ def buy_page(e):
  </div>
 </div></main>
 """
-    return page(e["t"], t, body, "", desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS)
+    return page(e["t"], t, body, "", desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
+
+EN_EVENT = {
+ "musica-viva-2027": dict(
+   kicker="La Puerta Azul · 4th Encounter · Ajijic 2027", sub="Sebastián Domínguez · Pablo Loaiza · Gilberto Ríos · Eleazar Soto",
+   tag="Original music · One night only · Never repeated",
+   facts=[("Wednesday, January 20 · 6:00 pm", "La Puerta Azul · Boulevard de Jin Xi 46, Ajijic")],
+   price_title="Admission", price="$250", price_note="MXN · admission",
+   buy_note="Tickets at Mia's Boutique and online", faq_buy="Buy online with Mercado Pago or at Mia's Boutique.",
+   program=[], start_line="Start 6:00 pm", cta="Buy tickets",
+   wa_en="Welcome to Música Viva 2027!", wa_phrase="Música Viva 2027"),
+ "sunset-set-2027": dict(
+   kicker="Letra CH presents · Música Viva 2027", sub="Eleazar Soto Quartet",
+   tag="One night · One sunset · Never repeated",
+   facts=[("Thursday, January 21", "Dinner 5:00 pm · Concert 6:00 pm"), ("Letra CH · Cosalá, Ajijic", "Limited seating")],
+   price_title="Ticket", price="$700", price_note="MXN · includes dinner and concert",
+   buy_note="Tickets at La Letra CH and online · Limited seating",
+   faq_buy="Buy online with Mercado Pago or at La Letra CH. Reserve your table at 33 51 22 14 00.",
+   program=[("Gala dinner", "5:00 pm", "Dinner included with your ticket."), ("Live concert", "6:00 pm", "Eleazar Soto Quartet, live, one night only.")],
+   start_line="", cta="Buy tickets", wa_en="Welcome to The Sunset Set!", wa_phrase="The Sunset Set (Thursday, January 21)"),
+ "sebastian-dominguez-2027": dict(
+   kicker="Música Viva · 4th Encounter · Ajijic 2027", sub="Quartet",
+   tag="One night only · Never repeated",
+   facts=[("Friday, January 22", "Dinner 5:00 pm · Concert 6:00 pm"), ("4to Sentido Restaurant", "Chulavista 89, San Antonio Tlayacapan")],
+   price_title="Ticket", price="$700", price_note="MXN · dinner and concert · drinks not included, bar payment on site",
+   buy_note="Reservations and tickets at 4to Sentido · 33 51 22 14 00",
+   faq_buy="Buy online with Mercado Pago or reserve at 4to Sentido at 33 51 22 14 00.",
+   program=[("Dinner", "5:00 pm", "Dinner included with your ticket."), ("Concert", "6:00 pm", "Sebastián Domínguez Quartet, live.")],
+   start_line="", cta="Buy tickets", wa_en="Welcome to Friday 22 · Sebastián Domínguez Quartet!", wa_phrase="4to Sentido, Friday, January 22"),
+ "master-class-2027": dict(
+   kicker="La Puerta Azul · 4th Encounter · Ajijic 2027", sub="Armonía Modal · Sebastián Domínguez",
+   tag="Tools for building free thinking in composition and interpretation.",
+   facts=[("Tuesday, January 19", "4:00 pm – 6:00 pm"), ("La Puerta Azul", "Boulevard de Jin Xi 46, Ajijic")],
+   price_title="Admission", price="Free", price_note="free admission · limited spots",
+   buy_note="Confirm your spot on WhatsApp", faq_buy="Confirm your spot by WhatsApp at 33 51 22 14 00.",
+   program=[], start_line="", cta="Confirm my spot", wa_en="Welcome to the Armonía Modal Master Class!", wa_phrase="the Armonía Modal Master Class"),
+}
+
+def buy_page_en(e):
+    P = POSTER[e["slug"]]
+    E = EN_EVENT[e["slug"]]
+    import urllib.parse as _up
+    t = e["theme"]
+    href = e["mp"] or WA_FLYER
+    meta_rows = "".join(f'<div class="bp-row"><span>{html.escape(a)}</span><span>{html.escape(b)}</span></div>' for a, b in E["facts"])
+    ev = {"@context":"https://schema.org","@type":"MusicEvent","name": e["t"], "startDate": e["start"], "endDate": e["end"],
+          "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+          "location":{"@type":"Place","name":e["venue"],"address":{"@type":"PostalAddress","streetAddress":e["street"],"addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"}},
+          "organizer":{"@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/en/"}}
+    if e["mp"]:
+        ev["offers"]={"@type":"Offer","url":e["mp"],"price":e["price_num"],"priceCurrency":"MXN","availability":"https://schema.org/InStock","validFrom":"2026-12-19"}
+    back = '<div class="bp-foot">A production of Rezzonante Producciones · 4th International Jazz Musicians Meeting 2027<br><a href="mailto:rezzonante@gmail.com">rezzonante@gmail.com</a> · <a href="' + P["phone_href"] + '">' + html.escape(P["phone"]) + '</a><br><a class="bp-back" href="/en/">← Back to the Encounter · January 19–22, 2027</a></div>'
+    wa_base = P["phone_href"]
+
+    if P.get("free"):
+        wa_text = E["wa_en"] + " Hi, I'd like to confirm my spot at " + E["wa_phrase"] + " (January 19, La Puerta Azul)."
+        wa_href = wa_base + "?text=" + _up.quote(wa_text)
+        wa_es = P.get("tag_wa", "¡Bienvenido!") + " Hola, quiero confirmar mi lugar en la " + P["h1"] + " (19 de enero, La Puerta Azul)."
+        wa_href_es = wa_base + "?text=" + _up.quote(wa_es)
+        ev["@type"] = "EducationEvent"
+        body = f"""
+<main class="bp"><div class="bp-in">
+ <p class="bp-eyebrow">{html.escape(E["kicker"])}</p>
+ <h1>{html.escape(P["h1"])}<br>{html.escape(E["sub"])}</h1>
+ <div class="bp-meta">{meta_rows}</div>
+ <hr>
+ <h2>Schedule</h2>
+ <div class="bp-row"><span>Start</span><span>4:00 pm</span></div>
+ <div class="bp-row"><span>End</span><span>6:00 pm</span></div>
+ <hr>
+ <h2>Admission</h2>
+ <div class="bp-prices"><div class="bp-price on"><small>Admission</small><strong>{html.escape(E["price"])}</strong><em>{html.escape(E["price_note"])}</em></div></div>
+ <hr>
+ <div class="bp-step"><span class="bp-num">1</span><h2>Confirm your spot</h2></div>
+ <a class="bp-btn" href="{wa_href}">Confirm on WhatsApp</a>
+ <p class="bp-hint"><a href="{wa_href_es}">Confirmar por WhatsApp en español</a></p>
+ <p class="bp-help">{html.escape(E["tag"])}</p>
+ {back}
+</div></main>
+"""
+        return page(e["t"], t, body, "", desc=E["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
+
+    price_title = E["price_title"]
+    if E["program"]:
+        horario = "".join(f'<div class="bp-row"><span>{html.escape(n)}</span><span>{html.escape(h)}</span></div>' for n, h, _ in E["program"])
+    else:
+        horario = f'<div class="bp-row"><span>Start</span><span>6:00 pm</span></div>'
+    if e["slug"] == "sunset-set-2027":
+        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Choose your dish</h2></div>'
+                      + sunset_menu_html("https://wa.me/523351221400"))
+    elif e["slug"] == "sebastian-dominguez-2027":
+        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Choose your dish and your table</h2></div>'
+                      + sebas_menu_html("https://wa.me/523351221400"))
+    else:
+        _wa_en = f"{E['wa_en']} Hi, I already paid my ticket for {E['wa_phrase']}. My name is: "
+        _wa_es = f"{P.get('tag_wa', '¡Bienvenido!')} Hola, ya pagué mi boleto para {P['h1']} {P['sub']}. Mi nombre es: "
+        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Confirm on WhatsApp</h2></div>'
+                      '<p class="bp-help">Tap the button, write your name and send your payment receipt. Your ticket is then confirmed.</p>'
+                      f'<a class="bp-btn" href="{P["phone_href"]}?text={_up.quote(_wa_en)}">Confirm my ticket on WhatsApp</a> '
+                      f'<a class="bp-btn" href="{P["phone_href"]}?text={_up.quote(_wa_es)}">Confirmar mi boleto por WhatsApp</a>')
+    body = f"""
+<main class="bp"><div class="bp-in">
+ <p class="bp-eyebrow">{html.escape(E["kicker"])}</p>
+ <h1>{html.escape(P["h1"])}<br>{html.escape(E["sub"])}</h1>
+ <div class="bp-meta">{meta_rows}</div>
+ <hr>
+ <h2>Schedule</h2>
+ {horario}
+ <hr>
+ <h2>Tickets</h2>
+ <div class="bp-prices">
+  <div class="bp-price on"><small>{price_title}</small><strong>{html.escape(E["price"])}</strong><em>{html.escape(E["price_note"])}</em></div>
+  <div class="bp-price"><small>Purchase</small><strong>Mercado Pago</strong><em>{html.escape(E["buy_note"])}</em></div>
+ </div>
+ <hr>
+ <div class="bp-step"><span class="bp-num">1</span><h2>Pay for your ticket</h2></div>
+ <a class="bp-btn" href="{href}">{html.escape(E["cta"])}</a>
+ <p class="bp-hint">Secure payment with Mercado Pago</p>
+ <p class="bp-bank-title">— or transfer manually with these details —</p>
+ <div class="bp-bank">
+  <div class="bp-row"><span>Bank</span><span>Mercado Pago W</span></div>
+  <div class="bp-row"><span>CLABE</span><span>722969010055966236</span></div>
+  <div class="bp-row"><span>Beneficiary</span><span>Jesus Eleazar Soto Luna</span></div>
+  <div class="bp-row"><span>Concept</span><span>{html.escape(P["h1"])}</span></div>
+ </div>
+ <p class="bp-help">{html.escape(E["faq_buy"])}</p>
+ <hr>
+ {step2_html}
+ {back}
+</div></main>
+"""
+    return page(e["t"], t, body, "", desc=E["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
 
 def event_page(e):
     if e["slug"] in POSTER:
@@ -1108,4 +1239,7 @@ write("index.html", home())
 write("en/index.html", home_en())
 for e in EVENTS:
     write(f"{e['slug']}/index.html", event_page(e))
+for e in EVENTS:
+    if e["slug"] in EN_EVENT:
+        write(f"en/{e['slug']}/index.html", buy_page_en(e))
 print("ok")
