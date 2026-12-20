@@ -427,6 +427,7 @@ body>.pz-stage.pz-stage{position:fixed;inset:0;z-index:0;pointer-events:none;ove
 .sun-vis .pz-photo-card{right:-4%;bottom:6%;width:40%}
 .pz-photo-card{position:absolute;right:0;bottom:2%;width:44%;margin:0;z-index:3;border:1px solid var(--acc);background:var(--bg);box-shadow:0 26px 50px -22px rgba(0,0,0,.6)}
 .pz-photo-card img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.pz-photo-color img{aspect-ratio:600/1000;object-fit:contain;background:#0D3B33}
 .pz-seal{position:absolute;right:0;top:2%;z-index:3;width:min(34%,168px);aspect-ratio:1;border-radius:50%;border:2px solid var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--nav);color:var(--ink);font-weight:700;letter-spacing:.18em;font-size:12px;line-height:1.15;text-align:center}
 .pz-seal b{font-family:Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,60px);letter-spacing:0;line-height:1;color:var(--acc)}
 .pz-logo{position:absolute;left:-2%;bottom:-3%;z-index:3;width:min(44%,240px);background:#FFF3E0;border-radius:16px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
@@ -505,7 +506,7 @@ def poster_page(e):
         _layers = [("02",173,-73,1014,907),("03",398,98,564,564),("04",319,19,722,722),("05",0,640,1200,72),("06",0,690,1200,52),("08",10,640,360,262),("09",15,780,287,183)]
         _lay = "".join(f'<img class="ly ly-{k}" src="/assets/kit/sunset/elements/{k}.webp" alt="" aria-hidden="true" loading="lazy" style="position:absolute;left:{x/12:.3f}%;top:{y/16:.3f}%;width:{w/12:.3f}%;height:{h/16:.3f}%">' for k,x,y,w,h in _layers)
         sun = ('<div class="pz-scene" aria-hidden="true"><div class="pz-refl" aria-hidden="true"></div>' + _lay + '</div>'
-               '<figure class="pz-photo-card"><img src="/assets/photos/eleazar-sunset-color.jpg" alt="Eleazar Soto con saxofón" loading="lazy"></figure>')
+               '<figure class="pz-photo-card pz-photo-color"><img src="/assets/photos/eleazar-color.jpg" alt="Eleazar Soto con saxofón" loading="lazy"></figure>')
     seal = ""
     if P["seal"]:
         d, n, m = P["seal"]
