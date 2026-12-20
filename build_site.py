@@ -476,7 +476,7 @@ POSTER = {
   ),
   "sebastian-dominguez-2027": dict(
     stage="sebas", plain=True, kicker="Música Viva · 4º Encuentro · Ajijic 2027",
-    h1="Sebastián Domínguez", sub="Quartet",
+    h1="Sebastián Domínguez", sub="Quartet", tag_wa="SEBAS",
     tag="One night only · Never repeated",
     facts=[("Viernes 22 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("4to Sentido Restaurant", "Chulavista 89, San Antonio Tlayacapan")],
     price="$700", price_note="MXN · cena y concierto · bebidas no incluidas, barra de pago en el lugar",
@@ -491,7 +491,7 @@ POSTER = {
 }
 POSTER["musica-viva-2027"] = dict(
     stage="none", plain=True, kicker="La Puerta Azul · 4º Encuentro · Ajijic 2027",
-    h1="Música Viva", sub="Sebastián Domínguez · Pablo Loaiza · Gilberto Ríos · Eleazar Soto",
+    h1="Música Viva", tag_wa="MUSICA", sub="Sebastián Domínguez · Pablo Loaiza · Gilberto Ríos · Eleazar Soto",
     tag="Música original · Una sola noche · Irrepetible",
     facts=[("Miércoles 20 de enero · 6:00 pm", "La Puerta Azul · Boulevard de Jin Xi 46, Ajijic")],
     price="$250", price_note="MXN · entrada",
@@ -502,7 +502,7 @@ POSTER["musica-viva-2027"] = dict(
 )
 POSTER["master-class-2027"] = dict(
     stage="none", plain=True, free=True, kicker="La Puerta Azul · 4º Encuentro · Ajijic 2027",
-    h1="Master Class", sub="Armonía Modal · Sebastián Domínguez",
+    h1="Master Class", tag_wa="MASTER", sub="Armonía Modal · Sebastián Domínguez",
     tag="Herramientas para la construcción de un pensamiento libre en la composición e interpretación.",
     facts=[("Martes 19 de enero", "4:00 pm – 6:00 pm"), ("La Puerta Azul", "Boulevard de Jin Xi 46, Ajijic")],
     price="Gratis", price_note="entrada libre · cupo limitado",
@@ -683,7 +683,7 @@ def sunset_menu_html(wa_base):
             'btn.addEventListener("click",function(){err.hidden=true;'
             'var r=f.querySelector("input[name=platillo]:checked");'
             'if(!r){err.textContent="Primero toca el platillo que quieres.";err.hidden=false;return;}'
-            'var txt="Hola, quiero mi boleto para The Sunset Set (jueves 21 de enero). Mi platillo es: "+r.value+".";'
+            'var txt="[SUNSET] Hola, quiero mi boleto para The Sunset Set (jueves 21 de enero). Mi platillo es: "+r.value+".";'
             'window.location.href=WA+"?text="+encodeURIComponent(txt);});})();</script>')
 
 SEBAS_MENU = [
@@ -711,7 +711,7 @@ def sebas_menu_html(wa_base):
             'var r=f.querySelector("input[name=platillo]:checked");var n=parseInt(f.personas.value,10);'
             'if(!r){err.textContent="Primero elige tu platillo.";err.hidden=false;return;}'
             'if(!n||n<1){err.textContent="Escribe cuántas personas son.";err.hidden=false;return;}'
-            'var txt="Hola, quiero confirmar mi lugar en el Viernes 22 · Sebastián Domínguez Quartet (4to Sentido). Somos "+n+" persona(s). Mi platillo es: "+r.value+". Quiero elegir mesa.";'
+            'var txt="[SEBAS] Hola, quiero confirmar mi lugar en el Viernes 22 · Sebastián Domínguez Quartet (4to Sentido). Somos "+n+" persona(s). Mi platillo es: "+r.value+". Quiero elegir mesa.";'
             'window.location.href=WA+"?text="+encodeURIComponent(txt);});})();</script>')
 
 def buy_page(e):
@@ -727,7 +727,7 @@ def buy_page(e):
         ev["offers"]={"@type":"Offer","url":e["mp"],"price":e["price_num"],"priceCurrency":"MXN","availability":"https://schema.org/InStock","validFrom":"2026-12-19"}
 
     if P.get("free"):
-        wa_text = "Hola, quiero confirmar mi lugar en la " + P["h1"] + " (19 de enero, La Puerta Azul)."
+        wa_text = "[" + P.get("tag_wa", "EVENTO") + "] Hola, quiero confirmar mi lugar en la " + P["h1"] + " (19 de enero, La Puerta Azul)."
         wa_href = P["phone_href"] + "?text=" + __import__("urllib.parse").parse.quote(wa_text)
         ev["@type"] = "EducationEvent"
         body = f"""
@@ -771,7 +771,7 @@ def buy_page(e):
                       + sebas_menu_html("https://wa.me/523351221400"))
     else:
         import urllib.parse as _up
-        _wa_txt = f"Hola, ya pagué mi boleto para {P['h1']} {P['sub']}. Mi nombre es: "
+        _wa_txt = f"[{P.get('tag_wa', 'EVENTO')}] Hola, ya pagué mi boleto para {P['h1']} {P['sub']}. Mi nombre es: "
         _wa_href = P["phone_href"] + "?text=" + _up.quote(_wa_txt)
         step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Confirma por WhatsApp</h2></div>'
                       '<p class="bp-help">Pulsa el botón, escribe tu nombre y envía tu comprobante. Así queda confirmado tu boleto.</p>'
