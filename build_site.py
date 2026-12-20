@@ -182,7 +182,7 @@ SCRIPT = """<script>document.documentElement.classList.add('js');
      ticking=false; }); },{passive:true});
 })();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>"""
+document.querySelectorAll('.rv,.ticket,.logo-card,.prog-link,.ed-card,.ed-row,.box,.ed-stats>div,.bp-sin,.bp-art,.team figure,.tline>a').forEach(el=>io.observe(el));</script>"""
 
 THEMES = {
  "encuentro": dict(bg="#FAF8F2", ink="#262B80", acc="#353B94", accTxt="#FAF8F2", nav="#262B80", navtxt="#FAF8F2", card="#FFFFFF", line="#D9DBEA"),
@@ -195,6 +195,29 @@ THEMES = {
  # Master Class: papel crema + ciruela y rosa (paleta del kit)
  "master": dict(bg="#F4EDE0", ink="#3A2A4A", acc="#9C4A66", accTxt="#FFFFFF", nav="#3A2A4A", navtxt="#F4EDE0", card="#FFFFFF", line="#DCCFD6"),
 }
+
+MOTION_CSS = """
+.js .ticket,.js .logo-card,.js .prog-link,.js .ed-card,.js .ed-row,.js .box,.js .ed-stats>div,.js .bp-sin,.js .bp-art,.js .team figure,.js .tline>a{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .ticket.in,.js .logo-card.in,.js .prog-link.in,.js .ed-card.in,.js .ed-row.in,.js .box.in,.js .ed-stats>div.in,.js .bp-sin.in,.js .bp-art.in,.js .team figure.in,.js .tline>a.in{opacity:1;transform:none}
+.js .tickets>.ticket:nth-child(2),.js .logos>.logo-card:nth-child(2),.js .ed-trio>.ed-card:nth-child(2),.js .ed-stats>div:nth-child(2){transition-delay:.1s}
+.js .tickets>.ticket:nth-child(3),.js .logos>.logo-card:nth-child(3),.js .ed-trio>.ed-card:nth-child(3),.js .ed-stats>div:nth-child(3){transition-delay:.2s}
+.js .tickets>.ticket:nth-child(4),.js .logos>.logo-card:nth-child(4),.js .ed-stats>div:nth-child(4){transition-delay:.3s}
+.js .logos>.logo-card:nth-child(n+5){transition-delay:.12s}
+@keyframes rzRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rzFade{from{opacity:0}to{opacity:1}}
+.js .hero h1,.js .bp h1,.js .ed-hero h1{animation:rzRise 1s cubic-bezier(.2,.7,.2,1) both}
+.js .kicker,.js .bp-eyebrow{animation:rzFade .9s ease .05s both}
+.js .hero .hero-copy>p:not(.kicker),.js .bp-desc{animation:rzRise 1s cubic-bezier(.2,.7,.2,1) .15s both}
+.js .prog-link:hover .prog-go,.js .logo-card:hover .lg img{transform:translateY(-2px)}
+.js .logo-card .lg img{transition:transform .5s ease}
+.js .logo-card:hover .lg img{transform:scale(1.04)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -16px rgba(0,0,0,.5)}
+.btn:active{transform:translateY(0)}
+.js .team figure img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.js .team figure:hover img{transform:scale(1.04)}
+.js .ticket figure img,.js .ticket .qr img{transition:transform .5s ease}
+.js .ticket:hover .qr img{transform:scale(1.03)}
+"""
 
 FLY_CSS = """
 .fly{position:relative;width:100%;max-width:560px;aspect-ratio:4/5;margin-left:auto;isolation:isolate}
@@ -401,7 +424,7 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 <meta name="theme-color" content="{T['nav']}">
 <link rel="preconnect" href="https://mpago.la">
 {ld}
-<style>{vars_(T)}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}{FLY_CSS}{extra}</style></head><body>
+<style>{vars_(T)}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}{FLY_CSS}{MOTION_CSS}{extra}</style></head><body>
 <a class="skip" href="#contenido">{"Skip to content" if lang=="en" else "Saltar al contenido"}</a>
 {nav(lang, cur)}
 <main id="contenido">{body}</main>
