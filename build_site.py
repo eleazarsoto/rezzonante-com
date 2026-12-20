@@ -1380,14 +1380,47 @@ ARTIST_BIO = {
  }
 }
 
+EXTRA_BIO = {
+ ("musica-viva-2027", "es2"): [dict(name="Gilberto Ríos", role="Contrabajo y bajo eléctrico",
+    intro="Bajista y compositor mexicano, activo en la escena del jazz, el jazz flamenco y la fusión, con presencia en la Ribera de Chapala y Ajijic.",
+    items=["Publicó El Paisajista, con la voz de Tzintzuni Varela como invitada; en el álbum participan también Carlos Iván de León, Juanpi Medeles, Eleazar Soto y Emilia Gálvez.",
+           "Discografía adicional: Pequeña Canción Afro y Dista un pensamiento, con su Gil Ríos 4tet.",
+           "Trabaja como compositor y arreglista, con un sonido que combina el jazz contemporáneo con influencias del flamenco."])],
+ ("musica-viva-2027", "es"): [dict(name="Eleazar Soto", role="Saxofón · compositor",
+    intro="Saxofonista, compositor y músico de jazz y música improvisada. Toca saxofón, piano y guitarra. Vive en Ajijic desde 2014.",
+    items=["Inició sus estudios formales de música a los 18 años en la Escuela de Música de la Universidad Autónoma de Nuevo León, donde tomó el saxofón por primera vez.",
+           "Tras quince años en Monterrey, se instaló en Ajijic en 2014, donde tocó en numerosos espacios de la comunidad.",
+           "Ha tocado con Cosimo Boni, Michele Tino, Lucas Martínez y Sebastián Domínguez, y se ha presentado en México y Costa Rica, incluidos el Festival de Jazz de Querétaro y el Jalisco Jazz Festival.",
+           "Fue residente artístico y curador musical de La Cochera Cultural hasta 2025.",
+           "Desde 2017 impulsa Rezzonante Producciones, con más de 140 producciones internacionales, incluido El Lago Suena."])],
+ ("musica-viva-2027", "en"): [dict(name="Eleazar Soto", role="Saxophone · composer",
+    intro="Saxophonist, composer and musician in jazz and improvised music. Plays saxophone, piano and guitar. Based in Ajijic since 2014.",
+    items=["Began formal music studies at age 18 at the School of Music of the Universidad Autónoma de Nuevo León, where he first picked up the saxophone.",
+           "After fifteen years in Monterrey, he settled in Ajijic in 2014, where he played in many community venues.",
+           "Has played with Cosimo Boni, Michele Tino, Lucas Martínez and Sebastián Domínguez, and has performed in Mexico and Costa Rica, including the Querétaro Jazz Festival and the Jalisco Jazz Festival.",
+           "Was artistic resident and music curator at La Cochera Cultural until 2025.",
+           "Since 2017 he has driven Rezzonante Producciones, with more than 140 international productions, including El Lago Suena."])],
+ ("musica-viva-2027", "en2"): [dict(name="Gilberto Ríos", role="Double bass and electric bass",
+    intro="Mexican bassist and composer working in jazz, flamenco jazz and fusion, with a presence on the Chapala Lakeshore and in Ajijic.",
+    items=["Released El Paisajista, featuring vocals by Tzintzuni Varela; the album also includes Carlos Iván de León, Juanpi Medeles, Eleazar Soto and Emilia Gálvez.",
+           "Further recordings: Pequeña Canción Afro and Dista un pensamiento, with his Gil Ríos 4tet.",
+           "Works as a composer and arranger, with a sound that blends contemporary jazz with flamenco influences."])],
+}
+
 def artist_block(slug, lang):
+    bios = []
     b = ARTIST_BIO.get(slug, {}).get(lang)
-    if not b:
+    if b:
+        bios.append(b)
+    bios += EXTRA_BIO.get((slug, lang), []) + EXTRA_BIO.get((slug, lang + "2"), [])
+    if not bios:
         return ""
-    lis = "".join(f"<li>{html.escape(i)}</li>" for i in b["items"])
-    title = "Semblanza y trayectoria" if lang == "es" else "Biography and career"
-    return (f'<section class="bp-artist"><h2>{title}</h2><h3>{html.escape(b["name"])} · {html.escape(b["role"])}</h3>'
-            f'<p>{html.escape(b["intro"])}</p><ul>{lis}</ul></section>\n')
+    title = "Semblanzas y trayectoria" if (lang == "es" and len(bios) > 1) else ("Semblanza y trayectoria" if lang == "es" else ("Biographies and career" if len(bios) > 1 else "Biography and career"))
+    parts = []
+    for bio in bios:
+        lis = "".join(f"<li>{html.escape(i)}</li>" for i in bio["items"])
+        parts.append(f'<h3>{html.escape(bio["name"])} · {html.escape(bio["role"])}</h3><p>{html.escape(bio["intro"])}</p><ul>{lis}</ul>')
+    return f'<section class="bp-artist"><h2>{title}</h2>' + "".join(parts) + '</section>\n'
 
 def finish_page(text, slug, lang):
     text = soldout_page(text, slug, lang)
