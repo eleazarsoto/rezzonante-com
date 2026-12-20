@@ -1466,32 +1466,26 @@ ARTIST_BIO = {
  "musica-viva-2027": {
   "es": dict(name="Pablo Loaiza", role="Batería",
     intro="Baterista, compositor y docente costarricense, radicado en la Ciudad de México.",
-    items=["Lidera el Pablo Loaiza Trío y Cuarteto, y forma parte de Los Pablos.",
-           "Grabó Película Imaginaria, su cuarto álbum personal."]),
+    items=["Lidera el Pablo Loaiza Trío y Cuarteto."]),
   "en": dict(name="Pablo Loaiza", role="Drums",
     intro="Drummer, composer and educator from Costa Rica, based in Mexico City.",
-    items=["Leads the Pablo Loaiza Trio and Quartet, and belongs to Los Pablos.",
-           "Recorded Película Imaginaria, his fourth personal album."]),
+    items=["Leads the Pablo Loaiza Trio and Quartet."]),
  }
 }
 
 EXTRA_BIO = {
  ("musica-viva-2027", "es2"): [dict(name="Gilberto Ríos", role="Contrabajo y bajo eléctrico",
     intro="Bajista y compositor de la Ribera de Chapala, activo en jazz, jazz flamenco y fusión.",
-    items=["Publicó el álbum El Paisajista, grabado en Loft Studio, Ajijic.",
-           "Lidera el Gil Ríos 4tet."])],
+    items=["Publicó el álbum El Paisajista, grabado en Loft Studio, Ajijic."])],
  ("musica-viva-2027", "es"): [dict(name="Eleazar Soto", role="Saxofón · compositor",
     intro="Saxofonista, compositor y productor en la Ribera de Chapala desde 2014.",
-    items=["Ha tocado con Cosimo Boni, Michele Tino, Lucas Martínez y Sebastián Domínguez.",
-           "Desde 2017 impulsa Rezzonante Producciones, incluido El Lago Suena."])],
+    items=["Desde 2017 impulsa Rezzonante Producciones, incluido El Lago Suena."])],
  ("musica-viva-2027", "en2"): [dict(name="Gilberto Ríos", role="Double bass and electric bass",
     intro="Bassist and composer from the Chapala Lakeshore, working in jazz, flamenco jazz and fusion.",
-    items=["Released the album El Paisajista, recorded at Loft Studio in Ajijic.",
-           "Leads the Gil Rios 4tet."])],
+    items=["Released the album El Paisajista, recorded at Loft Studio in Ajijic."])],
  ("musica-viva-2027", "en"): [dict(name="Eleazar Soto", role="Saxophone · composer",
     intro="Saxophonist, composer and producer on the Chapala Lakeshore since 2014.",
-    items=["Has played with Cosimo Boni, Michele Tino, Lucas Martínez and Sebastián Domínguez.",
-           "Since 2017 he has driven Rezzonante Producciones, including El Lago Suena."])],
+    items=["Since 2017 he has driven Rezzonante Producciones, including El Lago Suena."])],
 
 }
 
@@ -1509,7 +1503,7 @@ def artist_block(slug, lang):
     parts = []
     for bio in bios:
         lis = "".join(f"<li>{html.escape(i)}</li>" for i in bio["items"])
-        parts.append(f'<h3>{html.escape(bio["name"])} · {html.escape(bio["role"])}</h3><p>{html.escape(bio["intro"])}</p><ul>{lis}</ul>')
+        parts.append(f'<div class="bio-item" style="margin:0 0 30px;padding:0 0 26px;border-bottom:1px solid rgba(255,255,255,.18)"><h3>{html.escape(bio["name"])} · {html.escape(bio["role"])}</h3><p>{html.escape(bio["intro"])}</p><ul>{lis}</ul></div>')
     return f'<section class="bp-artist"><h2>{title}</h2>' + "".join(parts) + '</section>\n'
 
 TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}#quienes{position:relative;z-index:3;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}#programa{position:relative}.prog-art{position:absolute;right:-48px;top:50%;transform:translateY(-18%);width:40%;z-index:0;opacity:.9}.prog-art .scene-box{width:100%}#programa>*:not(.prog-art){position:relative;z-index:1}#programa .tline{max-width:54%}#programa .prog-link{max-width:100%;padding-bottom:40px}#programa .prog-link div{padding:0 0 4px 10px}#programa .prog-go{display:block;margin:0;padding-left:10px}.logos .logo-card .lg{height:130px;display:flex;align-items:center;justify-content:center;padding:0 16px}.logos .logo-card .lg img{max-width:82%;max-height:100px;width:auto;height:auto;object-fit:contain}.logos .logo-card .lg img{filter:brightness(0)}.ticket{display:flex;flex-direction:column}.ticket figcaption{flex:1;display:flex;flex-direction:column;align-items:center}.ticket figcaption b{height:2.6em;display:flex;align-items:center;justify-content:center}.ticket figcaption .btn{margin-top:auto}@media (max-width:900px){#programa .tline{max-width:100%}.prog-art{opacity:.22;width:70%;right:-30%;top:auto;bottom:0;transform:none}}"
