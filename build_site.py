@@ -355,15 +355,15 @@ def _lang_switch_href(lang, path):
 
 ACT_MENU_ES = ('<details class="act-menu"><summary>Actividades</summary><div>'
     '<a href="/master-class-2027/">Master Class</a>'
-    '<a href="/musica-viva-2027/">Música Viva</a>'
-    '<a href="/sunset-set-2027/">The Sunset Set</a>'
-    '<a href="/sebastian-dominguez-2027/">Sebastián Domínguez</a>'
+    '<a href="/musica-viva-2027/">Concierto Música Viva</a>'
+    '<a href="/sunset-set-2027/">Concierto The Sunset Set</a>'
+    '<a href="/sebastian-dominguez-2027/">Concierto Sebastián Domínguez</a>'
     '</div></details>')
 ACT_MENU_EN = ('<details class="act-menu"><summary>Activities</summary><div>'
     '<a href="/en/master-class-2027/">Master Class</a>'
-    '<a href="/en/musica-viva-2027/">Música Viva</a>'
-    '<a href="/en/sunset-set-2027/">The Sunset Set</a>'
-    '<a href="/en/sebastian-dominguez-2027/">Sebastián Domínguez</a>'
+    '<a href="/en/musica-viva-2027/">Concert Música Viva</a>'
+    '<a href="/en/sunset-set-2027/">Concert The Sunset Set</a>'
+    '<a href="/en/sebastian-dominguez-2027/">Concert Sebastián Domínguez</a>'
     '</div></details>')
 
 def nav(lang="es", cur=""):
