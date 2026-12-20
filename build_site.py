@@ -1589,6 +1589,14 @@ def finish_page(text, slug, lang):
     if slug == "sebastian-dominguez-2027":
         vb = f'<section class="bp-sin"><p class="kicker">{"El lugar" if lang == "es" else "The venue"}</p><p>{html.escape(VENUE_BLOCK[lang])}</p></section>'
     below = (sb or "") + vb
+    if slug == "musica-viva-2027" and '<main class="bp">' in text:
+        if lang == "es": text = text.replace('<p class="bp-eyebrow">La Puerta Azul · 4º Encuentro · Ajijic 2027</p>', '<p class="bp-eyebrow" style="font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Concierto · La Puerta Azul · 4º Encuentro · Ajijic 2027</p>', 1)
+        if lang == "en":
+            text = text.replace('<p class="bp-eyebrow">La Puerta Azul · 4th Encounter · Ajijic 2027</p>', '<p class="bp-eyebrow" style="font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Concert · La Puerta Azul · 4th Encounter · Ajijic 2027</p>', 1)
+            text = text.replace('<h1>Música Viva<br>', '<h1>Concert: Música Viva<br><span style="display:block;font-size:.5em;line-height:1.3;margin-top:12px;opacity:.85">', 1)
+        else:
+            text = text.replace('<h1>Música Viva<br>', '<h1>Concierto Música Viva<br><span style="display:block;font-size:.5em;line-height:1.3;margin-top:12px;opacity:.85">', 1)
+        text = text.replace('Eleazar Soto</h1>', 'Eleazar Soto</span></h1>', 1)
     if slug == "sebastian-dominguez-2027" and '<main class="bp">' in text:
         text = text.replace('<main class="bp">', TABLE_CSS + '<style>.bp .bp-desc{font-size:20px;line-height:1.65}.bp .bp-row span{font-size:17px}.bp .bp-help,.bp .bp-hint{font-size:16px;opacity:1}.bp .bp-foot{font-size:15px;opacity:.95}.bp h2{font-size:28px}.bp .bp-field,.bp legend{font-size:17px}.bp .bp-price strong{font-size:44px}</style><main class="bp">', 1)
         text = text.replace('Elige tu platillo y tu mesa', 'Elige tu mesa').replace('Choose your dish and table', 'Choose your table')
