@@ -813,10 +813,11 @@ ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
  'if(C.pay&&!pay){err.textContent=C.errPay;err.hidden=false;return;}'
  'var folio=fo(C.code);'
  'var q=new URLSearchParams({evento:C.ev,folio:folio,nombre:nombre,personas:String(pers),platillo:dish?dish.value:"",mesa:mesa,pago:pay?pay.value:"",idioma:C.idioma,estado:"Pendiente de confirmar"});'
- 'var img=new Image();img.src=END+"?"+q.toString();'
+ 'var sent=false;var go=function(){if(!sent){sent=true;window.location.href=C.wa+"?text="+encodeURIComponent(msg);}};'
+ 'fetch(END+"?"+q.toString(),{mode:"no-cors",keepalive:true}).then(go,go);'
  'btn.disabled=true;btn.textContent=C.sending;'
  'var msg=C.head.replace("{n}",String(pers))+C.name+nombre+". "+C.folio+folio+". "+(C.dish&&dish?C.dishTxt+dish.value+". ":"")+(mesa?C.table+mesa+". ":"")+(C.pay&&pay?C.payTxt+pay.value+". ":"")+C.tail;'
- 'setTimeout(function(){window.location.href=C.wa+"?text="+encodeURIComponent(msg);},1500);'
+ 'setTimeout(go,4000);'
  '});});})();')
 
 def order_script():

@@ -49,7 +49,10 @@ function guardar(d) {
 
     var ss = SpreadsheetApp.openById(HOJA_ID);
     var sh = ss.getSheetByName(pestana) || ss.insertSheet(pestana);
-    if (sh.getLastRow() === 0) sh.appendRow(ENCABEZADOS);
+    // Si la fila 1 no tiene los encabezados nuevos (hoja creada con el formato anterior), los reescribe
+    if (sh.getLastRow() === 0 || String(sh.getRange(1, 2).getValue()) !== "Folio") {
+      sh.getRange(1, 1, 1, ENCABEZADOS.length).setValues([ENCABEZADOS]);
+    }
 
     // Evita duplicar un folio que llegue dos veces
     var ids = sh.getRange(1, 2, Math.max(sh.getLastRow(), 1), 1).getValues();
