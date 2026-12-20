@@ -415,14 +415,14 @@ body>.pz-stage.pz-stage{position:fixed;inset:0;z-index:0;pointer-events:none;ove
 .pz-cta .btn.ghost{margin-left:0}
 .pz-note{font-size:14px;opacity:.85;margin-top:16px;line-height:1.5}
 .pz-visual{position:relative;justify-self:center;width:min(100%,500px);aspect-ratio:3/4}
-.pz-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;-webkit-mask-image:radial-gradient(ellipse 58% 60% at 50% 42%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 58% 60% at 50% 42%,#000 60%,transparent 100%)}
+.pz-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;-webkit-mask-image:radial-gradient(ellipse 50% 54% at 50% 42%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 54% at 50% 42%,#000 58%,transparent 100%)}
 .pz-sun{position:absolute;left:12%;top:6%;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#FFE7A6 0,#F6B267 55%,#E9785A 100%);box-shadow:0 0 110px 18px rgba(243,198,119,.30);z-index:1;animation:pzglow 7s ease-in-out infinite alternate}
 .pz-seal{position:absolute;right:0;top:2%;z-index:3;width:min(34%,168px);aspect-ratio:1;border-radius:50%;border:2px solid var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--nav);color:var(--ink);font-weight:700;letter-spacing:.18em;font-size:12px;line-height:1.15;text-align:center}
 .pz-seal b{font-family:Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,60px);letter-spacing:0;line-height:1;color:var(--acc)}
 .pz-logo{position:absolute;left:-2%;bottom:-3%;z-index:3;width:min(44%,240px);background:#FFF3E0;border-radius:16px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
 .pz-logo img{width:100%;height:auto;display:block}
 .pz-sec{position:relative;z-index:2;max-width:1100px;margin:0 auto;padding:clamp(44px,6vw,84px) clamp(20px,5vw,72px)}
-.pz-panel{background:color-mix(in srgb,var(--bg) 88%,transparent);border-top:1px solid var(--line);max-width:none;padding:0}
+.pz-panel{position:relative;z-index:2;background:var(--bg);border-top:1px solid var(--line);max-width:none;padding:0}
 .pz-wrap{max-width:1100px;margin:0 auto;padding:clamp(44px,6vw,84px) clamp(20px,5vw,72px)}
 .pz-sec h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,52px);margin:10px 0 0;color:var(--ink)}
 .pz-program{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:28px}
@@ -478,7 +478,7 @@ POSTER = {
 }
 POSTER_MEMBERS = {
   "sebastian-dominguez-2027": [("Sebastián Domínguez", "Guitarra · líder del quartet"), ("Pablo Loaiza", "Batería"), ("Gilberto Ríos", "Bajo"), ("Eleazar Soto", "Saxofón")],
-  "sunset-set-2027": [("Eleazar Soto", "Saxofón · Quartet"), ("Cena de gala", "Jueves 21 · 5:00 pm"), ("Concierto", "Jueves 21 · 6:00 pm")],
+  "sunset-set-2027": [("Eleazar Soto", "Saxofón · Quartet")],
 }
 
 def poster_page(e):
@@ -489,7 +489,7 @@ def poster_page(e):
                  '<div class="pz-canvas" style="position:absolute;right:0;bottom:0;height:100%;aspect-ratio:3/4">'
                  + "".join(
                      f'<img class="ly ly-{k}" src="/assets/kit/sunset/elements/{k}.webp" alt="" aria-hidden="true" loading="lazy" style="position:absolute;left:{x/12:.3f}%;top:{y/16:.3f}%;width:{w/12:.3f}%;height:{h/16:.3f}%">'
-                     for k, x, y, w, h in [("02",173,-73,1014,907),("04",319,19,722,722),("05",0,640,1200,72),("06",0,690,1200,52),("07",0,715,1200,324),("08",10,640,360,262),("09",15,780,287,183)])
+                     for k, x, y, w, h in [("05",0,640,1200,72),("06",0,690,1200,52),("07",0,715,1200,324)])
                  + '</div></div>')
     else:
         stage = ('<div class="pz-stage" aria-hidden="true">'
