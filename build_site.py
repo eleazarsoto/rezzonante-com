@@ -1658,6 +1658,8 @@ def home_bios(text, lang):
 
 
 def finish_page(text, slug, lang):
+    if slug == "master-class-2027":
+        text = re.sub(r'<p class="bp-help">(Compra solo en rezzonante\.com|Buy only at rezzonante\.com)[^<]*</p>\n?', '', text)
     text = soldout_page(text, slug, lang)
     sb = synopsis_block(slug, lang)
     vb = ""
