@@ -1280,6 +1280,8 @@ TICKET_INFO = {
  "en": {"musica-viva-2027": ("Música Viva", "Jan 20 · $250 MXN"), "sunset-set-2027": ("The Sunset Set", "Jan 21 · $700 MXN"),
         "sebastian-dominguez-2027": ("Sebastián Domínguez Quartet", "Jan 22 · $700 MXN"), "master-class-2027": ("Master Class · Armonía Modal", "Jan 19 · Free")},
 }
+TICKET_DESC = {"es": {"master-class-2027": "Una clase para músicos sobre pensar con libertad la composición y la interpretación.", "musica-viva-2027": "Un concierto de música original, creada y tocada aquí, en La Puerta Azul.", "sunset-set-2027": "Jazz al atardecer, con cena y concierto frente al lago, en Letra CH.", "sebastian-dominguez-2027": "Cena de tres tiempos y concierto del Sebastián Domínguez Quartet en 4to Sentido."}, "en": {"master-class-2027": "An open class on thinking freely about composition, improvisation and performance for musicians.", "musica-viva-2027": "A concert of original music, created and performed here at La Puerta Azul.", "sunset-set-2027": "Jazz at sunset, with dinner and concert facing Lake Chapala, at Letra CH.", "sebastian-dominguez-2027": "A three-course dinner and concert with the Sebastián Domínguez Quartet at 4to Sentido."}}
+
 def tickets_html(lang):
     T = TICKET_T[lang]; base = "/en" if lang == "en" else ""
     cards = []
@@ -1288,7 +1290,7 @@ def tickets_html(lang):
         name, when = TICKET_INFO[lang][slug]
         cta = T["cta_free"] if slug == "master-class-2027" else T["cta"]
         cards.append(f'<figure class="ticket"><a class="qr" href="{base}/{slug}/"><img src="{qr}" alt="{T["alt"]} {html.escape(name)}" loading="lazy" width="200" height="200"></a>'
-                     f'<figcaption><b>{html.escape(name)}</b><span>{when}</span><span style="display:block;margin:8px 0 12px;opacity:.9;font-size:15px;line-height:1.5">{html.escape(BP_DESC[lang][slug])}</span><a class="btn" href="{base}/{slug}/">{cta}</a></figcaption></figure>')
+                     f'<figcaption><b>{html.escape(name)}</b><span>{when}</span><span style="display:block;margin:8px 0 12px;opacity:.9;font-size:15px;line-height:1.5;min-height:6.5em">{html.escape(TICKET_DESC[lang][slug])}</span><a class="btn" href="{base}/{slug}/">{cta}</a></figcaption></figure>')
     return (f'<section class="wrap rv" id="boletos" style="padding-top:30px;padding-bottom:30px"><p class="kicker">{T["kicker"]}</p><h2>{T["h2"]}</h2>'
             f'<p>{T["p"]}</p><div class="tickets">' + "".join(cards) + '</div></section>')
 
