@@ -21,6 +21,7 @@ WA_FLYER = "https://wa.me/523351221400"   # WhatsApp de boletos y reservas (ver 
 WA_STUDIO = "https://wa.me/523351221400"  # Estudio
 
 BASE = """
+.lang-sw{display:inline-flex;gap:4px;margin-left:14px;vertical-align:middle}.lang-sw a{padding:3px 9px;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:12px;letter-spacing:.06em;opacity:.8}.lang-sw a.on{opacity:1;background:rgba(255,255,255,.18)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;overflow-x:hidden}
@@ -345,18 +346,40 @@ def scene(key, cls="scene"):
 def vars_(t):
     return ":root{" + ";".join(f"--{k}:{v}" for k, v in t.items()) + "}"
 
-def nav():
-    return """<header class="nav"><a class="brand" href="/">4º Encuentro · Ajijic 2027</a>
-<nav><a href="/#programa">Programa</a><a href="/producciones/">Producciones</a><a href="/estudio/">Estudio</a><a href="/#contacto">Contacto</a></nav></header>"""
+def _lang_switch_href(lang, path):
+    # path: ruta en español, p.ej. "/producciones/" -> equivalente en inglés "/en/producciones/"
+    if lang == "en":
+        return path.replace("/en/", "/", 1) if path.startswith("/en/") else path
+    return "/en" + path if path.startswith("/") else path
 
-def footer():
+def nav(lang="es", cur=""):
+    if lang == "en":
+        links = ('<a href="/en/#programa">Program</a><a href="/en/producciones/">Productions</a>'
+                 '<a href="/en/estudio/">Studio</a><a href="/en/#contacto">Contact</a>')
+        brand = "4th Encounter · Ajijic 2027"; ahref = "/en/"
+        es_link = cur or "/"; en_link = "/en/" + cur.lstrip("/") if cur else "/en/"
+    else:
+        links = ('<a href="/#programa">Programa</a><a href="/producciones/">Producciones</a>'
+                 '<a href="/estudio/">Estudio</a><a href="/#contacto">Contacto</a>')
+        brand = "4º Encuentro · Ajijic 2027"; ahref = "/"
+        es_link = cur or "/"; en_link = "/en/" + cur.lstrip("/") if cur else "/en/"
+    sw = (f'<div class="lang-sw" role="group" aria-label="Idioma / Language">'
+          f'<a href="{es_link}" hreflang="es"{" class=on" if lang=="es" else ""}>ES</a>'
+          f'<a href="{en_link}" hreflang="en"{" class=on" if lang=="en" else ""}>EN</a></div>')
+    return f"""<header class="nav"><a class="brand" href="{ahref}">{brand}</a>
+<nav>{links}{sw}</nav></header>"""
+
+def footer(lang="es"):
+    if lang == "en":
+        return f"""<footer id="contacto">4TH INTERNATIONAL JAZZ MUSICIANS MEETING · AJIJIC, JALISCO<br>
+Organized by Rezzonante Producciones · <a href="{WA_STUDIO}">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com · <a href="https://www.instagram.com/rezzonante">Instagram</a> · <a href="https://www.facebook.com/rezzonantemusic">Facebook</a></footer>"""
     return f"""<footer id="contacto">4º ENCUENTRO INTERNACIONAL DE MÚSICOS DE JAZZ · AJIJIC, JALISCO<br>
 Organiza Rezzonante Producciones · <a href="{WA_STUDIO}">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com · <a href="https://www.instagram.com/rezzonante">Instagram</a> · <a href="https://www.facebook.com/rezzonantemusic">Facebook</a></footer>"""
 
-def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png", jsonld=None, extra=""):
+def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png", jsonld=None, extra="", lang="es", cur="/"):
     T = THEMES[theme]
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
-    return f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · Rezzonante</title>
 <meta name="description" content="{html.escape(desc)}">
@@ -365,11 +388,11 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 <link rel="preconnect" href="https://mpago.la">
 {ld}
 <style>{vars_(T)}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}{FLY_CSS}{extra}</style></head><body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
-{nav()}
+<a class="skip" href="#contenido">{"Skip to content" if lang=="en" else "Saltar al contenido"}</a>
+{nav(lang, cur)}
 <main id="contenido">{body}</main>
 {buybar}
-{footer()}
+{footer(lang)}
 {SCRIPT}
 </body></html>"""
 
@@ -1024,11 +1047,65 @@ def home():
     body = ('<div class="pz-stage" aria-hidden="true"><img class="pz-bg" src="/assets/kit/azul_hero_completo.webp" alt="" style="object-fit:contain;object-position:right center;opacity:.35"></div>\n' + body)
     return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body, extra=PZ_CSS, desc="Cuatro noches de jazz en Ajijic, Jalisco, del 19 al 22 de enero de 2027.", jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
 
+def home_en():
+    body = f"""
+<section class="hero" aria-labelledby="t-home"><div class="wrap hero-grid">
+ <div class="hero-copy">
+  <p class="kicker">Ajijic · Jalisco · January 19 – 22, 2027</p>
+  <h1 id="t-home" style="margin-top:14px">International Jazz Musicians Meeting</h1>
+  <p style="margin-top:18px">Four nights of jazz by Lake Chapala: a master class, three concerts and one week of live music.</p>
+  <div style="margin-top:26px"><a class="btn" href="#programa">See the program →</a> <a class="btn ghost" href="/en/producciones/" style="margin-left:0">Productions</a></div>
+ </div>
+ <div class="hero-img hero-scene">{scene("encuentro")}</div>
+</div></section>
+<div class="marquee"><div>Master Class <span>✦</span> Música Viva <span>✦</span> The Sunset Set <span>✦</span> Sebastián Domínguez Quartet <span>✦</span> Recording Session <span>✦</span></div></div>
+<section class="wrap rv" aria-label="Figures"><div class="stats">
+<div><b>139</b><span>concerts produced</span></div><div><b>25+</b><span>years teaching music</span></div><div><b>16</b><span>countries on stage</span></div><div><b>6</b><span>seasons of El Lago Suena</span></div></div></section>
+<section id="quienes" class="wrap rv" style="padding-top:clamp(40px,6vw,70px);padding-bottom:10px"><p class="kicker">Lineup</p><h2>Who plays</h2>
+<div class="team">
+ <figure><img src="/assets/photos/gilberto-rios.jpg" alt="Gilberto Ríos playing the double bass" loading="lazy" width="800" height="533"><figcaption><b>Gilberto Ríos</b><span>Double bass</span></figcaption></figure>
+ <figure><img src="/assets/photos/pablo-loaiza.jpg" alt="Pablo Loaiza on drums" loading="lazy" width="800" height="533"><figcaption><b>Pablo Loaiza</b><span>Drums</span></figcaption></figure>
+ <figure><img src="/assets/photos/sebastian-dominguez.jpg" alt="Sebastián Domínguez with his guitar" loading="lazy" width="800" height="622"><figcaption><b>Sebastián Domínguez</b><span>Guitar</span></figcaption></figure>
+ <figure><img src="/assets/photos/eleazar-soto.jpg" alt="Eleazar Soto with his saxophone" loading="lazy" width="800" height="800"><figcaption><b>Eleazar Soto</b><span>Saxophone</span></figcaption></figure>
+</div></section>
+<section id="programa" class="wrap rv" style="padding-top:clamp(48px,7vw,90px);padding-bottom:20px"><p class="kicker">Program</p><h2>Four days</h2>
+<div class="tline">
+ <div><b>Tuesday, January 19</b>Master Class «Armonía Modal» with Sebastián Domínguez · 4:00–6:00 pm · free entry</div>
+ <div><b>Wednesday, January 20</b>Música Viva · 6:00 pm · La Puerta Azul</div>
+ <div><b>Thursday, January 21</b>The Sunset Set · dinner 5:00 pm · concert 6:00 pm · Letra CH, Cosalá</div>
+ <div><b>Friday, January 22</b>Sebastián Domínguez Quartet · dinner 5:00 pm · concert 6:00 pm · 4to Sentido</div>
+</div></section>
+<section class="wrap" style="padding-top:20px;padding-bottom:40px"><div class="split">
+ <a class="box rv" href="/en/master-class-2027/" style="text-decoration:none"><p class="kicker">Free · Jan 19</p><h3>Master Class</h3><p class="meta">Armonía Modal · La Puerta Azul</p></a>
+ <a class="box rv" href="/en/musica-viva-2027/" style="text-decoration:none"><p class="kicker">Jan 20 · $250 MXN</p><h3>Música Viva</h3><p class="meta">Sebastián, Pablo, Gilberto and Eleazar</p></a>
+ <a class="box rv" href="/en/sunset-set-2027/" style="text-decoration:none"><p class="kicker">Jan 21 · $700 MXN</p><h3>The Sunset Set</h3><p class="meta">Gala dinner · Letra CH, Cosalá</p></a>
+ <a class="box rv" href="/en/sebastian-dominguez-2027/" style="text-decoration:none"><p class="kicker">Jan 22 · $700 MXN</p><h3>Sebastián Domínguez</h3><p class="meta">Quartet · 4to Sentido</p></a>
+</div></section>
+<section class="wrap rv" style="padding-top:30px;padding-bottom:10px"><p class="kicker">Four moments</p><h2>One record per night</h2>
+<div class="logos">
+ <div class="logo-card disc"><div class="lg">{kit("azul_disco_dia.svg","January 19 · day")}</div><p>Jan 19 · Master Class · day</p></div>
+ <div class="logo-card disc"><div class="lg">{kit("azul_disco_tarde.svg","January 20 · afternoon")}</div><p>Jan 20 · Música Viva · afternoon</p></div>
+ <div class="logo-card disc"><div class="lg">{kit("color_disco_tarde.svg","January 21 · sunset")}</div><p>Jan 21 · The Sunset Set · sunset</p></div>
+ <div class="logo-card disc"><div class="lg">{kit("color_disco_noche.svg","January 22 · night")}</div><p>Jan 22 · Sebastián Domínguez · night</p></div>
+</div></section>
+<section class="wrap rv" style="padding-top:30px;padding-bottom:60px"><p class="kicker">Partners and projects</p><h2>Who supports us</h2>
+<div class="logos">
+ <a class="logo-card" href="/en/producciones/"><div class="lg"><img src="/assets/site/ciclo-jazz-2026.png" alt="International Jazz Cycle El Lago Suena 2026" loading="lazy"></div><p>History · El Lago Suena 2026</p></a>
+ <a class="logo-card" href="/en/producciones/"><div class="lg"><img src="/assets/site/juntos-lago-suene.png" alt="Together we make the lake sound" loading="lazy"></div><p>Together we make the lake sound</p></a>
+ <a class="logo-card" href="/en/producciones/"><div class="lg"><img src="/assets/site/speakeasy.png" alt="Lakeside Speakeasy" loading="lazy"></div><p>Lakeside Speakeasy</p></a>
+</div></section>
+"""
+    body = ('<div class="pz-stage" aria-hidden="true"><img class="pz-bg" src="/assets/kit/azul_hero_completo.webp" alt="" style="object-fit:contain;object-position:right center;opacity:.35"></div>\n' + body)
+    return page("International Jazz Musicians Meeting 2027", "encuentro", body, extra=PZ_CSS,
+                desc="Four nights of jazz in Ajijic, Jalisco, January 19 to 22, 2027.", lang="en", cur="/",
+                jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/en/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
+
 def write(path, text):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     open(path, "w", encoding="utf-8").write(text)
 
 write("index.html", home())
+write("en/index.html", home_en())
 for e in EVENTS:
     write(f"{e['slug']}/index.html", event_page(e))
 print("ok")
