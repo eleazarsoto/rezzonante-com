@@ -1660,6 +1660,16 @@ def home_bios(text, lang):
 def finish_page(text, slug, lang):
     if slug == "master-class-2027":
         text = re.sub(r'<p class="bp-help">(Compra solo en rezzonante\.com|Buy only at rezzonante\.com)[^<]*</p>\n?', '', text)
+    BP_HELP = {
+        ("sunset-set-2027", "es"): "Compra solo en rezzonante.com o boletos físicos en Letra CH, San Juan Cosalá.",
+        ("sunset-set-2027", "en"): "Buy only at rezzonante.com or physical tickets at Letra CH, San Juan Cosalá.",
+        ("sebastian-dominguez-2027", "es"): "Compra solo en rezzonante.com o boletos físicos en 4to Sentido, Tlayacapan.",
+        ("sebastian-dominguez-2027", "en"): "Buy only at rezzonante.com or physical tickets at 4to Sentido, Tlayacapan.",
+        ("musica-viva-2027", "es"): "Compra solo en rezzonante.com o boletos físicos en Mías Boutique.",
+        ("musica-viva-2027", "en"): "Buy only at rezzonante.com or physical tickets at Mías Boutique.",
+    }
+    if (slug, lang) in BP_HELP:
+        text = re.sub(r'<p class="bp-help">(Compra solo en rezzonante\.com|Buy only at rezzonante\.com)[^<]*</p>', '<p class="bp-help">' + BP_HELP[(slug, lang)] + '</p>', text)
     text = soldout_page(text, slug, lang)
     sb = synopsis_block(slug, lang)
     vb = ""
