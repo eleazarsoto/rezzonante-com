@@ -1385,7 +1385,7 @@ ARTIST_BIO = {
 EXTRA_BIO = {
  ("musica-viva-2027", "es2"): [dict(name="Gilberto Ríos", role="Contrabajo y bajo eléctrico",
     intro="Bajista y compositor mexicano, activo en la escena del jazz, el jazz flamenco y la fusión, con presencia en la Ribera de Chapala y Ajijic.",
-    items=["Publicó El Paisajista, con la voz de Tzintzuni Varela como invitada; en el álbum participan también Carlos Iván de León, Juanpi Medeles, Eleazar Soto y Emilia Gálvez.",
+    items=["Publicó El Paisajista (28 de abril de 2025), grabado en Loft Studio, Ajijic. En el álbum tocan Tzintzuni Varela (voz y electrónica), Eleazar Soto (saxofón), Christian Jiménez (teclado) y Guillermo Núñez (batería); Gilberto toca el bajo eléctrico, la electrónica y compone.",
            "Discografía adicional: Pequeña Canción Afro y Dista un pensamiento, con su Gil Ríos 4tet.",
            "Trabaja como compositor y arreglista, con un sonido que combina el jazz contemporáneo con influencias del flamenco."])],
  ("musica-viva-2027", "es"): [dict(name="Eleazar Soto", role="Saxofón · compositor",
@@ -1404,7 +1404,7 @@ EXTRA_BIO = {
            "Since 2017 he has driven Rezzonante Producciones, with more than 140 international productions, including El Lago Suena."])],
  ("musica-viva-2027", "en2"): [dict(name="Gilberto Ríos", role="Double bass and electric bass",
     intro="Mexican bassist and composer working in jazz, flamenco jazz and fusion, with a presence on the Chapala Lakeshore and in Ajijic.",
-    items=["Released El Paisajista, featuring vocals by Tzintzuni Varela; the album also includes Carlos Iván de León, Juanpi Medeles, Eleazar Soto and Emilia Gálvez.",
+    items=["Released El Paisajista (April 28, 2025), recorded at Loft Studio in Ajijic. Tzintzuni Varela sings and plays electronics, Eleazar Soto plays saxophone, Christian Jiménez plays keyboards and Guillermo Núñez plays drums; Gilberto plays electric bass and electronics and composed the material.",
            "Further recordings: Pequeña Canción Afro and Dista un pensamiento, with his Gil Ríos 4tet.",
            "Works as a composer and arranger, with a sound that blends contemporary jazz with flamenco influences."])],
 }
@@ -1451,8 +1451,8 @@ HOME_INTRO = {
     ("Pablo Loaiza", "en"): "Drummer, composer and educator from Costa Rica, based in Mexico City. He leads the Pablo Loaiza Trio and Quartet, and is a member of Los Pablos, an original jazz trio with Pablo Castro (piano) and Pablo Flores (double bass). He appears on El Instante Azul (2026), a collective album recorded at Rezzonante Estudio. As a leader he released Unicornios Violeta (2024), with Emilio Reyna (piano), Aarón Cruz (double bass), Todd Clouser (guitar and vocals), Santiago Arias (bandoneón) and Jahaziel Arrocha (tenor saxophone).",
     ("Eleazar Soto", "es"): "Saxofonista, compositor y músico de jazz y música improvisada, que vive en Ajijic desde 2014. Ha tocado con Cosimo Boni, Michele Tino, Lucas Martínez y Sebastián Domínguez, y se ha presentado en México y Costa Rica, incluidos el Festival de Jazz de Querétaro y el Jalisco Jazz Festival. Participa en El Instante Azul (2026) y en El Paisajista de Gilberto Ríos.",
     ("Eleazar Soto", "en"): "Saxophonist, composer and musician in jazz and improvised music, based in Ajijic since 2014. He has played with Cosimo Boni, Michele Tino, Lucas Martínez and Sebastián Domínguez, and has performed in Mexico and Costa Rica, including the Querétaro Jazz Festival and the Jalisco Jazz Festival. He appears on El Instante Azul (2026) and on Gilberto Ríos's El Paisajista.",
-    ("Gilberto Ríos", "es"): "Bajista y compositor mexicano de la Ribera de Chapala, activo en el jazz, el jazz flamenco y la fusión. Publicó El Paisajista, con la voz de Tzintzuni Varela como invitada; en el álbum participan también Carlos Iván de León, Juanpi Medeles, Eleazar Soto y Emilia Gálvez. Participa en El Instante Azul (2026). En su Bandcamp figuran también la pieza «Pequeña Canción Afro», con Tzintzuni Varela, y «Dista un pensamiento», con su cuarteto.",
-    ("Gilberto Ríos", "en"): "Mexican bassist and composer from the Chapala Lakeshore, working in jazz, flamenco jazz and fusion. He released El Paisajista, featuring vocals by Tzintzuni Varela; the album also includes Carlos Iván de León, Juanpi Medeles, Eleazar Soto and Emilia Gálvez. He appears on El Instante Azul (2026). His Bandcamp also lists the track «Pequeña Canción Afro» with Tzintzuni Varela, and «Dista un pensamiento» with his quartet.",
+    ("Gilberto Ríos", "es"): "Bajista y compositor mexicano de la Ribera de Chapala, activo en el jazz, el jazz flamenco y la fusión. Publicó El Paisajista (28 de abril de 2025), grabado en Loft Studio, Ajijic. En el álbum tocan Tzintzuni Varela (voz y electrónica), Eleazar Soto (saxofón), Christian Jiménez (teclado) y Guillermo Núñez (batería); Gilberto toca el bajo eléctrico, la electrónica y compone. Participa en El Instante Azul (2026). En su Bandcamp figuran también la pieza «Pequeña Canción Afro», con Tzintzuni Varela, y «Dista un pensamiento», con su cuarteto.",
+    ("Gilberto Ríos", "en"): "Mexican bassist and composer from the Chapala Lakeshore, working in jazz, flamenco jazz and fusion. He released El Paisajista (April 28, 2025), recorded at Loft Studio in Ajijic. Tzintzuni Varela sings and plays electronics, Eleazar Soto plays saxophone, Christian Jiménez plays keyboards and Guillermo Núñez plays drums; Gilberto plays electric bass and electronics and composed the material. He appears on El Instante Azul (2026). His Bandcamp also lists the track «Pequeña Canción Afro» with Tzintzuni Varela, and «Dista un pensamiento» with his quartet.",
 }
 
 def _intro_for(name, lang):
