@@ -735,8 +735,8 @@ def menus_html(kind, wa_base):
     ES_T = MENU_T
     labels = {"es": "Español", "en": "English"}
     switch = ('<div class="bp-lang" role="group" aria-label="Idioma / Language">'
-              '<button type="button" data-set="es" class="on">Español</button>'
-              '<button type="button" data-set="en">English</button></div>')
+              '<button type="button" data-set="en" class="on">English</button>'
+              '<button type="button" data-set="es">Español</button></div>')
     blocks = _menu_block(kind, "es", wa_base) + _menu_block(kind, "en", wa_base)
     txt = {
         "sunset": {
@@ -760,7 +760,7 @@ def menus_html(kind, wa_base):
               'function show(l){Array.prototype.forEach.call(document.querySelectorAll("form.bp-menu"),function(f){f.hidden=f.getAttribute("data-lang")!==l;});'
               'Array.prototype.forEach.call(sw,function(b){b.classList.toggle("on",b.getAttribute("data-set")===l);});}'
               'Array.prototype.forEach.call(sw,function(b){b.addEventListener("click",function(){show(b.getAttribute("data-set"));});});'
-              'var l=(navigator.language||"es").toLowerCase().indexOf("en")===0?"en":"es";show(l);'
+              'show("en");'
               'Array.prototype.forEach.call(document.querySelectorAll("form.bp-menu"),function(f){'
               'var lg=f.getAttribute("data-lang"),btn=f.querySelector("button.bp-btn"),err=f.querySelector(".bp-err");'
               'btn.addEventListener("click",function(){err.hidden=true;'
