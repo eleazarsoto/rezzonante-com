@@ -904,20 +904,23 @@ TABLE_CSS = ("<style>.tmap{width:100%;max-width:440px;display:block;margin:10px 
              ".tmap .tb.on circle{fill:currentColor;fill-opacity:.9}.tmap .tb.on text{fill:var(--tb-on,#2A143F)}"
              ".tb-sel{margin:4px 0 0;font-weight:600}</style>")
 
-def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, free=False, hidden=False, waitlist=False):
+def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, free=False, hidden=False, waitlist=False, perdish=False):
     U = UI_TXT[lang]; O = ORDER_TXT[slug][lang]
     head = (f"Hola, quiero anotarme en la lista de espera de {WAIT_TITLE[slug]}. Somos {{n}} persona(s). " if lang == "es"
             else f"Hi, I would like to join the waitlist for {WAIT_TITLE[slug]}. We are {{n}} person(s). ") if waitlist else O["head"]
     cfg = dict(code=EVENT_CODE[slug], ev=slug, idioma=lang, dish=bool(dishes_html), pay=pay,
                estado=("Lista de espera" if waitlist else "Pendiente de confirmar"),
-               wa="https://wa.me/523351221400", head=head, tail=("" if waitlist else O["tail"]), name=U["name_lbl"], folio=U["folio_lbl"],
+               wa="https://wa.me/523351221400", head=head, tail=("" if waitlist else O["tail"]), name=U["name_lbl"], folio=U["folio_lbl"], perdish=bool(perdish and dishes_html),
                dishTxt=U["dish_lbl"], table=(("Mesa elegida: " if lang == "es" else "Chosen table: ") if slug == "sebastian-dominguez-2027" else U["table_lbl"]), payTxt=U["pay_lbl"], sending=U["sending"],
                errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"])
     cfg_attr = html.escape(json.dumps(cfg, ensure_ascii=False), quote=True)
     parts = [f'<fieldset><label class="bp-field">{U["name"]}<input name="nombre" type="text" maxlength="80" autocomplete="name"></label></fieldset>']
     if people:
         parts.append(f'<fieldset><label class="bp-field">{U["people"]}<input name="personas" type="number" min="1" max="20" value="1" inputmode="numeric"></label></fieldset>')
-    if dishes_html:
+    if perdish and dishes_html:
+        persona = "Persona" if lang == "es" else "Guest"
+        parts.append(f'<div class="bp-perdish" data-persona="{persona}" data-dish-label="{html.escape(U["dish"])}"><template class="bp-dtpl">{dishes_html}</template><div class="bp-slots"></div></div>')
+    elif dishes_html:
         parts.append(f'<fieldset><legend>{U["dish"]}</legend>{dishes_html}</fieldset>')
     if table and slug == "sebastian-dominguez-2027":
         parts.append(table_map_html(lang))
@@ -942,16 +945,17 @@ ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
  'var nombre=f.querySelector("input[name=nombre]").value.trim();'
  'var pe=f.querySelector("input[name=personas]");var pers=pe?parseInt(pe.value,10):1;if(!pers||pers<1)pers=1;if(pers>20)pers=20;'
  'var dish=f.querySelector("input[name=platillo]:checked");var pay=f.querySelector("input[name=pago]:checked");'
+ 'var dishVal=dish?dish.value:"";if(C.perdish){var parts=[],miss=false;for(var i=1;i<=pers;i++){var c=f.querySelector("input[name=platillo_"+i+"]:checked");if(!c){miss=true;break;}parts.push(i+") "+c.value);}if(miss){err.textContent=C.errDish;err.hidden=false;return;}dishVal=parts.join("; ");}'
  'var mesaEl=f.querySelector("input[name=mesa]");var mesa=mesaEl?mesaEl.value.trim():"";'
  'if(!nombre){err.textContent=C.errName;err.hidden=false;return;}'
- 'if(C.dish&&!dish){err.textContent=C.errDish;err.hidden=false;return;}'
+ 'if(C.dish&&!C.perdish&&!dish){err.textContent=C.errDish;err.hidden=false;return;}'
  'if(C.pay&&!pay){err.textContent=C.errPay;err.hidden=false;return;}'
  'var folio=fo(C.code);'
- 'var UP=new URLSearchParams(window.location.search);var origen=(UP.get("utm_source")||"directo")+(UP.get("utm_campaign")?"/"+UP.get("utm_campaign"):"");var q=new URLSearchParams({evento:C.ev,folio:folio,nombre:nombre,personas:String(pers),platillo:dish?dish.value:"",mesa:mesa,pago:pay?pay.value:"",idioma:C.idioma,estado:C.estado,origen:origen});'
+ 'var UP=new URLSearchParams(window.location.search);var origen=(UP.get("utm_source")||"directo")+(UP.get("utm_campaign")?"/"+UP.get("utm_campaign"):"");var q=new URLSearchParams({evento:C.ev,folio:folio,nombre:nombre,personas:String(pers),platillo:dishVal,mesa:mesa,pago:pay?pay.value:"",idioma:C.idioma,estado:C.estado,origen:origen});'
  'var sent=false;var go=function(){if(!sent){sent=true;window.location.href=C.wa+"?text="+encodeURIComponent(msg);}};'
  'fetch(END+"?"+q.toString(),{mode:"no-cors",keepalive:true}).then(go,go);'
  'btn.disabled=true;btn.textContent=C.sending;'
- 'var msg=C.head.replace("{n}",String(pers))+C.name+nombre+". "+C.folio+folio+". "+(C.dish&&dish?C.dishTxt+dish.value+". ":"")+(mesa?C.table+mesa+". ":"")+(C.pay&&pay?C.payTxt+pay.value+". ":"")+C.tail;'
+ 'var msg=C.head.replace("{n}",String(pers))+C.name+nombre+". "+C.folio+folio+". "+(C.dish&&dishVal?C.dishTxt+dishVal+". ":"")+(mesa?C.table+mesa+" ("+pers+" persona(s)). ":"")+(C.pay&&pay?C.payTxt+pay.value+". ":"")+C.tail;'
  'setTimeout(go,4000);'
  '});});})();')
 
@@ -962,8 +966,16 @@ TABLE_JS = ('(function(){function pick(t){var f=t.closest("form");if(!f)return;v
  'document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".tb");if(t)pick(t);});'
  'document.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var t=e.target.closest&&e.target.closest(".tb");if(t){e.preventDefault();pick(t);}});})();')
 
+PERDISH_JS = ('(function(){function sync(f){var pe=f.querySelector("input[name=personas]");var box=f.querySelector(".bp-perdish");if(!pe||!box)return;'
+ 'var n=parseInt(pe.value,10);if(!n||n<1)n=1;if(n>20)n=20;var slots=box.querySelector(".bp-slots");var tpl=box.querySelector("template.bp-dtpl").innerHTML;'
+ 'var cur=slots.children.length;'
+ 'for(var i=cur+1;i<=n;i++){var fs=document.createElement("fieldset");fs.innerHTML="<legend>"+box.getAttribute("data-persona")+" "+i+" · "+box.getAttribute("data-dish-label")+"</legend>"+tpl.split(\'name="platillo"\').join(\'name="platillo_\'+i+\'"\');slots.appendChild(fs);}'
+ 'while(slots.children.length>n){slots.removeChild(slots.lastElementChild);}}'
+ 'Array.prototype.forEach.call(document.querySelectorAll("form.bp-reg"),function(f){var pe=f.querySelector("input[name=personas]");if(!pe||!f.querySelector(".bp-perdish"))return;'
+ 'sync(f);pe.addEventListener("input",function(){sync(f);});pe.addEventListener("change",function(){sync(f);});});})();')
+
 def order_script():
-    return '<script>' + ORDER_JS + '</script><script>' + TABLE_JS + '</script>'
+    return '<script>' + ORDER_JS + '</script><script>' + TABLE_JS + '</script><script>' + PERDISH_JS + '</script>'
 
 def reg_form_html(slug, lang, **kw):
     return order_form(slug, lang, **kw) + order_script()
@@ -973,7 +985,7 @@ def menus_html(kind, wa_base):
     switch = ('<div class="bp-lang" role="group" aria-label="Idioma / Language">'
               '<button type="button" data-set="en" class="on">English</button>'
               '<button type="button" data-set="es">Español</button></div>')
-    forms = "".join(order_form(slug, l, dishes_html=("" if kind == "sebas" else _dishes(kind, l)), table=(kind == "sebas"), people=(kind == "sebas"), hidden=(l != "en")) for l in ("es", "en"))
+    forms = "".join(order_form(slug, l, dishes_html=("" if kind == "sebas" else _dishes(kind, l)), table=(kind == "sebas"), people=True, perdish=(kind == "sunset"), hidden=(l != "en")) for l in ("es", "en"))
     show = ('<script>(function(){var sw=document.querySelectorAll(".bp-lang button");'
             'function show(l){Array.prototype.forEach.call(document.querySelectorAll("form.bp-menu"),function(f){f.hidden=f.getAttribute("data-lang")!==l;});'
             'Array.prototype.forEach.call(sw,function(b){b.classList.toggle("on",b.getAttribute("data-set")===l);});}'
