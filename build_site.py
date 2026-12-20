@@ -417,9 +417,14 @@ body>.pz-stage.pz-stage{position:fixed;inset:0;z-index:0;pointer-events:none;ove
 .pz-visual{position:relative;justify-self:center;width:min(100%,500px);aspect-ratio:3/4}
 .pz-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;-webkit-mask-image:radial-gradient(ellipse 50% 54% at 50% 42%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 54% at 50% 42%,#000 58%,transparent 100%)}
 .pz-sun{position:absolute;left:12%;top:6%;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#FFE7A6 0,#F6B267 55%,#E9785A 100%);box-shadow:0 0 110px 18px rgba(243,198,119,.30);z-index:1;animation:pzglow 7s ease-in-out infinite alternate}
-.pz-art{position:relative;display:block;width:100%;height:auto;z-index:1}
+.pz-scene{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:999px 999px 16px 16px;border:1px solid var(--acc);background:linear-gradient(180deg,#14524A 0%,#0D3B33 62%,#082A25 100%);z-index:1}
+.pz-scene .ly{display:block;pointer-events:none}
+.pz-scene .ly-07{-webkit-mask-image:radial-gradient(ellipse 55% 60% at 50% 30%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 55% 60% at 50% 30%,#000 55%,transparent 100%)}
+.pz-scene .ly-02{animation:sebglow 7s ease-in-out infinite alternate}
+.pz-scene .ly-03{animation:sebglow 9s ease-in-out infinite alternate}
+@keyframes sebglow{from{opacity:.85}to{opacity:1}}
 .sun-vis .pz-logo{top:-2%;left:-2%;bottom:auto;width:min(34%,190px)}
-.sun-vis .pz-photo-card{right:-1%;bottom:-2%;width:38%}
+.sun-vis .pz-photo-card{right:-4%;bottom:6%;width:40%}
 .pz-photo-card{position:absolute;right:0;bottom:2%;width:44%;margin:0;z-index:3;border:1px solid var(--acc);background:var(--bg);box-shadow:0 26px 50px -22px rgba(0,0,0,.6)}
 .pz-photo-card img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .pz-seal{position:absolute;right:0;top:2%;z-index:3;width:min(34%,168px);aspect-ratio:1;border-radius:50%;border:2px solid var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--nav);color:var(--ink);font-weight:700;letter-spacing:.18em;font-size:12px;line-height:1.15;text-align:center}
@@ -497,7 +502,9 @@ def poster_page(e):
                  '</div>')
     sun = ""
     if P["sun"]:
-        sun = ('<img class="pz-art" src="/assets/kit/sunset/back.webp" alt="Ilustración de la noche: saxofón, contrabajo, guitarra y montañas" loading="lazy">'
+        _layers = [("02",173,-73,1014,907),("03",398,98,564,564),("04",319,19,722,722),("05",0,640,1200,72),("06",0,690,1200,52),("07",0,715,1200,324),("08",10,640,360,262),("09",15,780,287,183)]
+        _lay = "".join(f'<img class="ly ly-{k}" src="/assets/kit/sunset/elements/{k}.webp" alt="" aria-hidden="true" loading="lazy" style="position:absolute;left:{x/12:.3f}%;top:{y/16:.3f}%;width:{w/12:.3f}%;height:{h/16:.3f}%">' for k,x,y,w,h in _layers)
+        sun = ('<div class="pz-scene" aria-hidden="true"><div style="position:absolute;left:0;right:0;top:62%;bottom:0;background:linear-gradient(180deg,#1E6F62 0%,#0D3B33 100%);z-index:0"></div>' + _lay + '</div>'
                '<figure class="pz-photo-card"><img src="/assets/photos/eleazar-sunset-color.jpg" alt="Eleazar Soto con saxofón" loading="lazy"></figure>')
     seal = ""
     if P["seal"]:
@@ -526,7 +533,7 @@ def poster_page(e):
   </div>
   <p class="pz-note pz-in d4">{html.escape(P["buy_note"])}</p>
  </div>
- <div class="pz-visual pz-in d2{' sun-vis' if P['sun'] else ''}" style="{'aspect-ratio:auto;width:min(100%,600px)' if P['sun'] else ''}">
+ <div class="pz-visual pz-in d2{' sun-vis' if P['sun'] else ''}" style="{'aspect-ratio:auto;width:min(100%,480px)' if P['sun'] else ''}">
   {sun if P["sun"] else '<img class="pz-photo" src="' + P["photo"] + '" alt="' + html.escape(P["photo_alt"]) + '">'}
   {seal}
   {logo}
