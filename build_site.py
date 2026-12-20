@@ -57,7 +57,7 @@ body>*:not(.site-back):not(.site-back-img){position:relative;z-index:1}
 .fly-photo .badge{position:absolute;z-index:4;right:4%;top:4%;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:700;letter-spacing:.14em;line-height:1.05;background:var(--acc);color:var(--accTxt);font-size:13px}
 .fly-photo .badge b{display:block;font-size:44px;letter-spacing:0;line-height:1}
 @media (max-width:820px){.site-parts{display:none}.sb-photo{max-width:100%}}
-.site-back-img{position:fixed;z-index:0;right:-6%;bottom:-3%;width:min(56vw,860px);height:auto;opacity:.55;pointer-events:none}
+.site-back-img{position:fixed;z-index:0;right:-6%;bottom:-3%;width:min(56vw,860px);height:auto;opacity:.3;pointer-events:none}
 @media (max-width:820px){.site-back{height:auto;width:100vw;top:auto;bottom:0;right:auto;left:0;aspect-ratio:3/4;opacity:.16}.site-back::after{background:linear-gradient(to bottom,var(--bg) 0,rgba(0,0,0,0) 60%)}.site-back-img{display:none}}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
 .hero-img{border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(0,0,0,.45);animation:float 7s ease-in-out infinite}
@@ -67,10 +67,10 @@ body>*:not(.site-back):not(.site-back-img){position:relative;z-index:1}
 .marquee div{display:inline-block;padding-left:100%;animation:marq 26s linear infinite}
 .marquee span{margin:0 26px}
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:34px}
-.box{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);background:var(--card);transition:transform .35s ease,box-shadow .35s ease}
+.box{color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);background:var(--card);transition:transform .35s ease,box-shadow .35s ease}
 .box:hover{transform:translateY(-6px);box-shadow:0 22px 40px -26px rgba(0,0,0,.45)}
 .box h3{font-size:26px;font-style:italic;margin:8px 0 10px}
-.meta{font-size:15px;line-height:1.65}
+.meta{font-size:15px;line-height:1.65;opacity:.92}
 .tline{position:relative;margin-top:30px;padding-left:28px;border-left:2px solid var(--acc)}
 .tline div{position:relative;padding:0 0 26px 10px}
 .tline div::before{content:"";position:absolute;left:-37px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px var(--bg)}
@@ -79,7 +79,7 @@ body>*:not(.site-back):not(.site-back-img){position:relative;z-index:1}
 .buybar .btn{padding:12px 20px;font-size:14px}
 footer{background:var(--nav);color:var(--navtxt);font-size:14px;padding:34px clamp(18px,4vw,40px);text-align:center;margin-top:60px}
 footer a{color:var(--navtxt)}
-.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+.js .rv{opacity:0;transform:translateY(12px);transition:opacity .35s ease,transform .35s ease}
 .js .rv.in{opacity:1;transform:none}
 @keyframes marq{to{transform:translate(-100%,0)}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -153,7 +153,7 @@ LOGO_CSS = """
 .team figure:hover img{transform:scale(1.04)}
 .team figcaption{padding:14px 16px 18px;display:flex;flex-direction:column;gap:2px}
 .team figcaption b{font-family:Georgia,serif;font-weight:400;font-size:20px}
-.team figcaption span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.team figcaption span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
 @media (max-width:820px){.portrait{grid-template-columns:1fr}}
 """
 
