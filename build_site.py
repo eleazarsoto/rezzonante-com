@@ -666,7 +666,7 @@ SUNSET_MENU = [
 # Endpoint de Google Apps Script (ver apps-script/Code.gs). Pegar aquí la URL
 # de "Implementar > Aplicación web" cuando esté publicada. Mientras esté vacía,
 # el formulario solo abre WhatsApp.
-SUNSET_ENDPOINT = ""
+SUNSET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxdOR6bWRlT0Df_Ryzn1WHjpMwtsl0wobeWnFFM0jiabOW9zLB1DI7eF1_HsYFVChjI/exec"
 
 def sunset_menu_html(wa_base):
     dishes="".join(
