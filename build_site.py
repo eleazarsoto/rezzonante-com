@@ -698,8 +698,8 @@ def sunset_menu_html(wa_base):
             'var wa=WA+"?text="+encodeURIComponent(txt);'
             'if(!ENDPOINT){window.open(wa,"_blank");return;}'
             'btn.disabled=true;btn.textContent="Enviando…";'
-            'fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},'
-            'body:JSON.stringify({evento:EVENTO,nombre:n,platillo:d,tipo:t,folio:t==="Físico"?folio:""})})'
+            'var q=new URLSearchParams({evento:EVENTO,nombre:n,platillo:d,tipo:t,folio:t==="Físico"?folio:""});'
+            'fetch(ENDPOINT+"?"+q.toString(),{mode:"no-cors",cache:"no-store"})'
             '.then(function(){ok.textContent="¡Listo! Tu elección quedó registrada. Si quieres, envía también tu comprobante por WhatsApp.";ok.hidden=false;f.reset();wrap.hidden=true;btn.textContent="Enviar mi elección";btn.disabled=false;})'
             '.catch(function(){err.textContent="No pudimos registrar tu elección. Intenta de nuevo o escríbenos por WhatsApp.";err.hidden=false;btn.textContent="Enviar mi elección";btn.disabled=false;});'
             '});})();</script>')
