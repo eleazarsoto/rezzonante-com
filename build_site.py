@@ -1458,6 +1458,7 @@ HOME_INTRO = {
 }
 
 def prog_art(body):
+    body = re.sub(r'<section class="wrap rv" aria-label="Cifras">.*?</section>\n?', '', body, flags=re.S)
     m = re.search(r'<section id="programa"[^>]*>', body)
     if m:
         body = body[:m.end()] + '<div class="prog-art" aria-hidden="true"><img src="/assets/kit/azul_hero_completo.webp" alt=""></div>' + body[m.end():]
