@@ -24,12 +24,8 @@
     setLinks(l);
     try{localStorage.setItem("rz-lang",l)}catch(e){}
   }
-  var saved=null; try{saved=localStorage.getItem("rz-lang")}catch(e){}
-  var nav=(navigator.language||"es").toLowerCase();
-  setLang(saved || (nav.indexOf("es")===0 ? "es" : "en"));
-  document.getElementById("langBtn").addEventListener("click",function(){
-    setLang(root.getAttribute("data-lang")==="es"?"en":"es");
-  });
+  /* El idioma lo decide la ruta: /en/... es inglés; el resto, español. El botón es un enlace a la versión gemela. */
+  setLang(/^\/en(\/|$)/.test(location.pathname) ? "en" : "es");
 
   /* loto de 16 pétalos */
   var petal=document.getElementById("petal");
