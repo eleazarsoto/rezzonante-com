@@ -620,6 +620,7 @@ def poster_page(e):
 
 
 BUY_CSS = """
+.bp .bp-desc{font-size:18px;line-height:1.6;margin:18px 0 6px;max-width:60ch}
 .bp{background:var(--bg);color:var(--ink);min-height:100vh;padding:clamp(96px,12vh,120px) clamp(20px,5vw,40px) 72px}
 .bp-in{max-width:590px;margin:0 auto}
 .bp .bp-eyebrow{font-size:15px;color:var(--acc);margin:0}
@@ -802,10 +803,26 @@ def sunset_menu_html(wa_base):
 def sebas_menu_html(wa_base):
     return menus_html("sebas", wa_base)
 
+BP_DESC = {
+ "es": {
+  "master-class-2027": "Herramientas para la construcción de un pensamiento libre en la composición e interpretación.",
+  "musica-viva-2027": "Un concierto estelar con la música de los participantes del Encuentro: música original, producida en el Lago de Chapala, en la residencia La Puerta Azul.",
+  "sunset-set-2027": "Lo más bello, sofisticado y fino del jazz: su tradición y su esencia, sobre un escenario bañado por el atardecer de San Juan Cosalá, con la vista del Lago de Chapala. Disfruta la cena concierto.",
+  "sebastian-dominguez-2027": "Jazz para saborear, en un escenario cálido de San Antonio Tlayacapan. Cena y concierto con el Sebastián Domínguez Quartet en 4to Sentido, una sola noche.",
+ },
+ "en": {
+  "master-class-2027": "Tools for building free thinking in composition and interpretation.",
+  "musica-viva-2027": "A stellar concert with the music of the Encounter's participants: original music, produced at Lake Chapala, at the La Puerta Azul residency.",
+  "sunset-set-2027": "The most beautiful, refined and sophisticated side of jazz: its tradition and its essence, on a stage washed in the sunset of San Juan Cosalá, with a view of Lake Chapala. Enjoy dinner and concert.",
+  "sebastian-dominguez-2027": "Jazz to savor, in a warm room in San Antonio Tlayacapan. Dinner and concert with the Sebastián Domínguez Quartet at 4to Sentido, one night only.",
+ },
+}
+
 def buy_page(e):
     P = POSTER[e["slug"]]
     href = e["mp"] or WA_FLYER
     t = e["theme"]
+    DESC = BP_DESC["es"][e["slug"]]
     meta_rows = "".join(f'<div class="bp-row"><span>{html.escape(a)}</span><span>{html.escape(b)}</span></div>' for a, b in P["facts"])
     ev = {"@context":"https://schema.org","@type":"MusicEvent","name": e["t"], "startDate": e["start"], "endDate": e["end"],
           "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
@@ -822,6 +839,7 @@ def buy_page(e):
 <main class="bp"><div class="bp-in">
  <p class="bp-eyebrow">{html.escape(P["kicker"])}</p>
  <h1>{html.escape(P["h1"])}<br>{html.escape(P["sub"])}</h1>
+ <p class="bp-desc">{html.escape(DESC)}</p>
  <div class="bp-meta">{meta_rows}</div>
  <hr>
  <h2>Horario</h2>
@@ -871,6 +889,7 @@ def buy_page(e):
 <main class="bp"><div class="bp-in">
  <p class="bp-eyebrow">{html.escape(P["kicker"])}</p>
  <h1>{html.escape(P["h1"])}<br>{html.escape(P["sub"])}</h1>
+ <p class="bp-desc">{html.escape(DESC)}</p>
  <div class="bp-meta">{meta_rows}</div>
  <hr>
  <h2>Horario</h2>
@@ -946,6 +965,7 @@ def buy_page_en(e):
     import urllib.parse as _up
     t = e["theme"]
     href = e["mp"] or WA_FLYER
+    DESC = BP_DESC["en"][e["slug"]]
     meta_rows = "".join(f'<div class="bp-row"><span>{html.escape(a)}</span><span>{html.escape(b)}</span></div>' for a, b in E["facts"])
     ev = {"@context":"https://schema.org","@type":"MusicEvent","name": e["t"], "startDate": e["start"], "endDate": e["end"],
           "eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
@@ -966,6 +986,7 @@ def buy_page_en(e):
 <main class="bp"><div class="bp-in">
  <p class="bp-eyebrow">{html.escape(E["kicker"])}</p>
  <h1>{html.escape(P["h1"])}<br>{html.escape(E["sub"])}</h1>
+ <p class="bp-desc">{html.escape(DESC)}</p>
  <div class="bp-meta">{meta_rows}</div>
  <hr>
  <h2>Schedule</h2>
@@ -1006,6 +1027,7 @@ def buy_page_en(e):
 <main class="bp"><div class="bp-in">
  <p class="bp-eyebrow">{html.escape(E["kicker"])}</p>
  <h1>{html.escape(P["h1"])}<br>{html.escape(E["sub"])}</h1>
+ <p class="bp-desc">{html.escape(DESC)}</p>
  <div class="bp-meta">{meta_rows}</div>
  <hr>
  <h2>Schedule</h2>
