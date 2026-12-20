@@ -37,7 +37,7 @@ p{font-size:clamp(16px,1.6vw,18px);max-width:62ch}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .nav{position:sticky;top:0;z-index:50;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px clamp(18px,4vw,40px);background:var(--nav);color:var(--navtxt);backdrop-filter:blur(8px)}
 .nav .brand{font-family:Georgia,serif;font-style:italic;font-size:20px;color:var(--navtxt);text-decoration:none}
-.nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.act-menu{position:relative}.act-menu summary{cursor:pointer;list-style:none}.act-menu summary::-webkit-details-marker{display:none}.act-menu summary::after{content:" ▾";font-size:11px}.act-menu>div{position:absolute;top:calc(100% + 10px);left:-8px;display:grid;gap:10px;min-width:240px;padding:14px 16px;background:var(--nav);color:var(--navtx);border-radius:12px;box-shadow:0 18px 36px -18px rgba(0,0,0,.5);z-index:60}.act-menu>div a{white-space:nowrap}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.prog-link{display:block;color:inherit;text-decoration:none}.prog-link:hover{opacity:.8}.act-menu{position:relative}.act-menu summary{cursor:pointer;list-style:none}.act-menu summary::-webkit-details-marker{display:none}.act-menu summary::after{content:" ▾";font-size:11px}.act-menu>div{position:absolute;top:calc(100% + 10px);left:-8px;display:grid;gap:10px;min-width:240px;padding:14px 16px;background:var(--nav);color:var(--navtx);border-radius:12px;box-shadow:0 18px 36px -18px rgba(0,0,0,.5);z-index:60}.act-menu>div a{white-space:nowrap}
 .nav a{text-decoration:none;opacity:.85}
 .nav a:hover{opacity:1;text-decoration:underline}
 .btn{min-height:44px;display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--accTxt);font-weight:700;text-decoration:none;padding:16px 28px;border-radius:999px;font-size:15px;letter-spacing:.02em;transition:transform .25s ease,box-shadow .25s ease,background .25s}
@@ -1278,10 +1278,10 @@ def home():
 </div></section>
 <section id="programa" class="wrap rv" style="padding-top:clamp(48px,7vw,90px);padding-bottom:20px"><p class="kicker">Programa</p><h2>Cuatro días</h2>
 <div class="tline">
- <div><b>Martes 19 de enero</b>Master Class «Armonía Modal» con Sebastián Domínguez · 4:00–6:00 pm · entrada libre</div>
- <div><b>Miércoles 20 de enero</b>Música Viva · 6:00 pm · La Puerta Azul</div>
- <div><b>Jueves 21 de enero</b>The Sunset Set · cena 5:00 pm · concierto 6:00 pm · Letra CH, Cosalá</div>
- <div><b>Viernes 22 de enero</b>Sebastián Domínguez Quartet · cena 5:00 pm · concierto 6:00 pm · 4to Sentido</div>
+ <a class="prog-link" href="/master-class-2027/"><div><b>Martes 19 de enero</b>Master Class «Armonía Modal» con Sebastián Domínguez · 4:00–6:00 pm · entrada libre</div></a>
+ <a class="prog-link" href="/musica-viva-2027/"><div><b>Miércoles 20 de enero</b>Música Viva · 6:00 pm · La Puerta Azul</div></a>
+ <a class="prog-link" href="/sunset-set-2027/"><div><b>Jueves 21 de enero</b>The Sunset Set · cena 5:00 pm · concierto 6:00 pm · Letra CH, Cosalá</div></a>
+ <a class="prog-link" href="/sebastian-dominguez-2027/"><div><b>Viernes 22 de enero</b>Sebastián Domínguez Quartet · cena 5:00 pm · concierto 6:00 pm · 4to Sentido</div></a>
 </div></section>
 {tickets_html("es")}
 <section class="wrap rv" style="padding-top:30px;padding-bottom:10px"><p class="kicker">Cuatro momentos</p><h2>Un disco por noche</h2>
@@ -1325,10 +1325,10 @@ def home_en():
 </div></section>
 <section id="programa" class="wrap rv" style="padding-top:clamp(48px,7vw,90px);padding-bottom:20px"><p class="kicker">Program</p><h2>Four days</h2>
 <div class="tline">
- <div><b>Tuesday, January 19</b>Master Class «Armonía Modal» with Sebastián Domínguez · 4:00–6:00 pm · free entry</div>
- <div><b>Wednesday, January 20</b>Música Viva · 6:00 pm · La Puerta Azul</div>
- <div><b>Thursday, January 21</b>The Sunset Set · dinner 5:00 pm · concert 6:00 pm · Letra CH, Cosalá</div>
- <div><b>Friday, January 22</b>Sebastián Domínguez Quartet · dinner 5:00 pm · concert 6:00 pm · 4to Sentido</div>
+ <a class="prog-link" href="/en/master-class-2027/"><div><b>Tuesday, January 19Master Class «Armonía Modal» with Sebastián Domínguez · 4:00–6:00 pm · free entry</div></a>
+ <a class="prog-link" href="/en/musica-viva-2027/"><div><b>Wednesday, January 20Música Viva · 6:00 pm · La Puerta Azul</div></a>
+ <a class="prog-link" href="/en/sunset-set-2027/"><div><b>Thursday, January 21The Sunset Set · dinner 5:00 pm · concert 6:00 pm · Letra CH, Cosalá</div></a>
+ <a class="prog-link" href="/en/sebastian-dominguez-2027/"><div><b>Friday, January 22Sebastián Domínguez Quartet · dinner 5:00 pm · concert 6:00 pm · 4to Sentido</div></a>
 </div></section>
 {tickets_html("en")}
 <section class="wrap rv" style="padding-top:30px;padding-bottom:10px"><p class="kicker">Four moments</p><h2>One record per night</h2>
