@@ -31,6 +31,7 @@ p{font-size:clamp(16px,1.6vw,18px);max-width:62ch}
 .chip{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
 .hero{position:relative;z-index:1;padding:clamp(40px,8vw,96px) 0 clamp(40px,6vw,72px);overflow:hidden}
 body>*:not(.site-back):not(.site-back-img){position:relative;z-index:1}
+section,footer,main{position:relative;z-index:2}
 .site-back{position:fixed;z-index:0;top:0;right:0;height:100vh;aspect-ratio:3/4;pointer-events:none;overflow:hidden;opacity:.22}
 .site-back::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--bg) 18%,rgba(0,0,0,0) 62%)}
 .site-parts{position:fixed;z-index:0;top:56px;right:0;width:min(62vw,980px);height:calc(100vh - 56px);pointer-events:none}
