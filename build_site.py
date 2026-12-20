@@ -1465,55 +1465,44 @@ ARTIST_BIO = {
  },
  "musica-viva-2027": {
   "es": dict(name="Pablo Loaiza", role="Batería",
-    intro="Baterista, compositor y docente costarricense, radicado en la Ciudad de México. Activo en la escena del jazz y la música improvisada, con presencia en México, Costa Rica y la Ribera de Chapala.",
-    items=["Estudió en la Universidad Nacional de Costa Rica (UNA), con licenciatura en percusión clásica y educación musical. Se dedica de lleno al jazz desde 2015.",
-           "Ha tocado con músicos como Eddie Moore, Josh Quinlan, Itamar Borochov, Kenneth Dahl Knudsen, Yotam Silverstein, Leslie Smith y Tom Kessler.",
-           "Combina conciertos y giras en foros como El Sótano, Amón Solar y Jazzatlán Capital, con presentaciones en Ajijic y clases de batería.",
-           "Lidera el Pablo Loaiza Trío y Cuarteto, y forma parte de Los Pablos, trío de jazz original con Pablo Castro (piano) y Pablo Flores (contrabajo).",
-           "Grabaciones: Película Imaginaria (su cuarto álbum personal) y Bestias catalogadas, seis composiciones grabadas en vivo sin overdubs."]),
+    intro="Baterista, compositor y docente costarricense, radicado en la Ciudad de México.",
+    items=["Lidera el Pablo Loaiza Trío y Cuarteto, y forma parte de Los Pablos.",
+           "Grabó Película Imaginaria, su cuarto álbum personal."]),
   "en": dict(name="Pablo Loaiza", role="Drums",
-    intro="Drummer, composer and educator from Costa Rica, based in Mexico City. Active in the jazz and improvised music scene, with a presence in Mexico, Costa Rica and the Chapala Lakeshore.",
-    items=["Studied at the Universidad Nacional de Costa Rica (UNA), with a degree in classical percussion and music education. He has devoted himself fully to jazz since 2015.",
-           "Has played with musicians such as Eddie Moore, Josh Quinlan, Itamar Borochov, Kenneth Dahl Knudsen, Yotam Silverstein, Leslie Smith and Tom Kessler.",
-           "Combines concerts and tours at venues such as El Sótano, Amón Solar and Jazzatlán Capital, with performances in Ajijic and drum lessons.",
-           "Leads the Pablo Loaiza Trio and Quartet, and is a member of Los Pablos, an original jazz trio with Pablo Castro (piano) and Pablo Flores (double bass).",
-           "Recordings: Película Imaginaria (his fourth personal album) and Bestias catalogadas, six compositions recorded live without overdubs."]),
+    intro="Drummer, composer and educator from Costa Rica, based in Mexico City.",
+    items=["Leads the Pablo Loaiza Trio and Quartet, and belongs to Los Pablos.",
+           "Recorded Película Imaginaria, his fourth personal album."]),
  }
 }
 
 EXTRA_BIO = {
  ("musica-viva-2027", "es2"): [dict(name="Gilberto Ríos", role="Contrabajo y bajo eléctrico",
-    intro="Bajista y compositor mexicano, activo en la escena del jazz, el jazz flamenco y la fusión, con presencia en la Ribera de Chapala y Ajijic.",
-    items=["Publicó El Paisajista (28 de abril de 2025), grabado en Loft Studio, Ajijic. En el álbum tocan Tzintzuni Varela (voz y electrónica), Eleazar Soto (saxofón), Christian Jiménez (teclado) y Guillermo Núñez (batería); Gilberto toca el bajo eléctrico, la electrónica y compone.",
-           "Discografía adicional: Pequeña Canción Afro y Dista un pensamiento, con su Gil Ríos 4tet.",
-           "Trabaja como compositor y arreglista, con un sonido que combina el jazz contemporáneo con influencias del flamenco."])],
+    intro="Bajista y compositor de la Ribera de Chapala, activo en jazz, jazz flamenco y fusión.",
+    items=["Publicó el álbum El Paisajista, grabado en Loft Studio, Ajijic.",
+           "Lidera el Gil Ríos 4tet."])],
  ("musica-viva-2027", "es"): [dict(name="Eleazar Soto", role="Saxofón · compositor",
-    intro="Saxofonista, compositor y músico de jazz y música improvisada. Toca saxofón, piano y guitarra. Vive en Ajijic desde 2014.",
-    items=["Inició sus estudios formales de música a los 18 años en la Escuela de Música de la Universidad Autónoma de Nuevo León, donde tomó el saxofón por primera vez.",
-           "Tras quince años en Monterrey, se instaló en Ajijic en 2014, donde tocó en numerosos espacios de la comunidad.",
-           "Ha tocado con Cosimo Boni, Michele Tino, Lucas Martínez y Sebastián Domínguez, y se ha presentado en México y Costa Rica, incluidos el Festival de Jazz de Querétaro y el Jalisco Jazz Festival.",
-           "Fue residente artístico y curador musical de La Cochera Cultural hasta 2025.",
-           "Desde 2017 impulsa Rezzonante Producciones, con más de 140 producciones internacionales, incluido El Lago Suena."])],
- ("musica-viva-2027", "en"): [dict(name="Eleazar Soto", role="Saxophone · composer",
-    intro="Saxophonist, composer and musician in jazz and improvised music. Plays saxophone, piano and guitar. Based in Ajijic since 2014.",
-    items=["Began formal music studies at age 18 at the School of Music of the Universidad Autónoma de Nuevo León, where he first picked up the saxophone.",
-           "After fifteen years in Monterrey, he settled in Ajijic in 2014, where he played in many community venues.",
-           "Has played with Cosimo Boni, Michele Tino, Lucas Martínez and Sebastián Domínguez, and has performed in Mexico and Costa Rica, including the Querétaro Jazz Festival and the Jalisco Jazz Festival.",
-           "Was artistic resident and music curator at La Cochera Cultural until 2025.",
-           "Since 2017 he has driven Rezzonante Producciones, with more than 140 international productions, including El Lago Suena."])],
+    intro="Saxofonista, compositor y productor en la Ribera de Chapala desde 2014.",
+    items=["Ha tocado con Cosimo Boni, Michele Tino, Lucas Martínez y Sebastián Domínguez.",
+           "Desde 2017 impulsa Rezzonante Producciones, incluido El Lago Suena."])],
  ("musica-viva-2027", "en2"): [dict(name="Gilberto Ríos", role="Double bass and electric bass",
-    intro="Mexican bassist and composer working in jazz, flamenco jazz and fusion, with a presence on the Chapala Lakeshore and in Ajijic.",
-    items=["Released El Paisajista (April 28, 2025), recorded at Loft Studio in Ajijic. Tzintzuni Varela sings and plays electronics, Eleazar Soto plays saxophone, Christian Jiménez plays keyboards and Guillermo Núñez plays drums; Gilberto plays electric bass and electronics and composed the material.",
-           "Further recordings: Pequeña Canción Afro and Dista un pensamiento, with his Gil Ríos 4tet.",
-           "Works as a composer and arranger, with a sound that blends contemporary jazz with flamenco influences."])],
+    intro="Bassist and composer from the Chapala Lakeshore, working in jazz, flamenco jazz and fusion.",
+    items=["Released the album El Paisajista, recorded at Loft Studio in Ajijic.",
+           "Leads the Gil Rios 4tet."])],
+ ("musica-viva-2027", "en"): [dict(name="Eleazar Soto", role="Saxophone · composer",
+    intro="Saxophonist, composer and producer on the Chapala Lakeshore since 2014.",
+    items=["Has played with Cosimo Boni, Michele Tino, Lucas Martínez and Sebastián Domínguez.",
+           "Since 2017 he has driven Rezzonante Producciones, including El Lago Suena."])],
+
 }
 
 def artist_block(slug, lang):
     bios = []
+    if slug == "musica-viva-2027":
+        bios.append(ARTIST_BIO["sebastian-dominguez-2027"][lang])
     b = ARTIST_BIO.get(slug, {}).get(lang)
     if b:
         bios.append(b)
-    bios += EXTRA_BIO.get((slug, lang), []) + EXTRA_BIO.get((slug, lang + "2"), [])
+    bios += EXTRA_BIO.get((slug, lang + "2"), []) + EXTRA_BIO.get((slug, lang), [])
     if not bios:
         return ""
     title = "Semblanzas y trayectoria" if (lang == "es" and len(bios) > 1) else ("Semblanza y trayectoria" if lang == "es" else ("Biographies and career" if len(bios) > 1 else "Biography and career"))
