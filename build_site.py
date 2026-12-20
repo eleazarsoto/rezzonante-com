@@ -1590,8 +1590,14 @@ def finish_page(text, slug, lang):
     if slug == "sebastian-dominguez-2027" and '<main class="bp">' in text:
         text = text.replace('<main class="bp">', TABLE_CSS + '<style>.bp .bp-desc{font-size:20px;line-height:1.65}.bp .bp-row span{font-size:17px}.bp .bp-help,.bp .bp-hint{font-size:16px;opacity:1}.bp .bp-foot{font-size:15px;opacity:.95}.bp h2{font-size:28px}.bp .bp-field,.bp legend{font-size:17px}.bp .bp-price strong{font-size:44px}</style><main class="bp">', 1)
         text = text.replace('Elige tu platillo y tu mesa', 'Elige tu mesa').replace('Choose your dish and table', 'Choose your table')
-        text = text.replace('<p class="bp-eyebrow">Música Viva · 4º Encuentro · Ajijic 2027</p>', '<p class="bp-eyebrow">4to Sentido Restaurant · 4º Encuentro · Ajijic 2027</p>', 1)
-        text = text.replace('<p class="bp-eyebrow">Música Viva · 4th Encounter · Ajijic 2027</p>', '<p class="bp-eyebrow">4to Sentido Restaurant · 4th Encounter · Ajijic 2027</p>', 1)
+        seal = ('<p class="lc-word" style="margin:0 0 20px;line-height:1;color:#E6CCFA">'
+                '<span style="font-family:Georgia,serif;font-style:italic;font-size:clamp(44px,7vw,76px)">4to</span> '
+                '<span style="font-family:Georgia,serif;font-weight:700;letter-spacing:.14em;font-size:clamp(34px,5vw,56px);color:#F3E8FB">SENTIDO</span>'
+                '<span style="display:block;margin-top:8px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;opacity:.85;color:#F3E8FB">' + ("Restaurant · San Antonio Tlayacapan" if lang == "es" else "Restaurant · San Antonio Tlayacapan") + '</span></p>')
+        text = text.replace('<p class="bp-eyebrow">Música Viva · 4º Encuentro · Ajijic 2027</p>', seal + '<p class="bp-eyebrow">4º Encuentro · Ajijic 2027</p>', 1)
+        text = text.replace('<p class="bp-eyebrow">Música Viva · 4th Encounter · Ajijic 2027</p>', seal + '<p class="bp-eyebrow">4th Encounter · Ajijic 2027</p>', 1)
+        text = text.replace('<p class="bp-eyebrow">4to Sentido Restaurant · 4º Encuentro · Ajijic 2027</p>', seal + '<p class="bp-eyebrow">4º Encuentro · Ajijic 2027</p>', 1)
+        text = text.replace('<p class="bp-eyebrow">4to Sentido Restaurant · 4th Encounter · Ajijic 2027</p>', seal + '<p class="bp-eyebrow">4th Encounter · Ajijic 2027</p>', 1)
     if slug == "sunset-set-2027":
         word = ('<p class="lc-word" style="margin:0 0 20px;line-height:1;color:#2FD3B5">'
                 '<span style="font-family:Georgia,serif;font-style:italic;font-size:clamp(44px,7vw,76px)">letra</span> '
