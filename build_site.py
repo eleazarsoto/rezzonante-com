@@ -182,7 +182,7 @@ SCRIPT = """<script>document.documentElement.classList.add('js');
      ticking=false; }); },{passive:true});
 })();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv,.ticket,.logo-card,.prog-link,.ed-card,.ed-row,.box,.ed-stats>div,.bp-sin,.bp-art,.team figure,.tline>a').forEach(el=>io.observe(el));</script>"""
+document.querySelectorAll('.rv,.ticket,.logo-card,.prog-link,.ed-card,.ed-row,.box,.ed-stats>div,.bp-sin,.bp-art,.team figure,.tline>a,h2,.kicker').forEach(el=>io.observe(el));</script>"""
 
 THEMES = {
  "encuentro": dict(bg="#FAF8F2", ink="#262B80", acc="#353B94", accTxt="#FAF8F2", nav="#262B80", navtxt="#FAF8F2", card="#FFFFFF", line="#D9DBEA"),
@@ -214,6 +214,16 @@ MOTION_CSS = """
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -16px rgba(0,0,0,.5)}
 .btn:active{transform:translateY(0)}
 .js .team figure img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.js h2{opacity:0;transform:translateY(16px);letter-spacing:.03em;transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),letter-spacing 1.4s cubic-bezier(.2,.7,.2,1)}
+.js h2.in{opacity:1;transform:none;letter-spacing:normal}
+h2{position:relative}
+h2::after{content:"";display:block;width:0;height:2px;margin-top:14px;background:var(--acc);border-radius:2px;transition:width 1.1s cubic-bezier(.2,.7,.2,1) .35s}
+h2.in::after{width:56px}
+.js .kicker{position:relative;display:inline-block}
+.js .kicker::before{content:"";display:inline-block;vertical-align:middle;width:0;height:1px;margin-right:0;background:var(--acc);transition:width .8s cubic-bezier(.2,.7,.2,1) .1s}
+.js .kicker.in::before{width:28px;margin-right:10px}
+.js .hero h1,.js .bp h1,.js .ed-hero h1{animation:rzTitle 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rzTitle{0%{opacity:0;transform:translateY(22px);letter-spacing:.06em;filter:blur(6px)}60%{filter:blur(0)}100%{opacity:1;transform:none;letter-spacing:normal;filter:none}}
 .js .team figure:hover img{transform:scale(1.04)}
 .js .ticket figure img,.js .ticket .qr img{transition:transform .5s ease}
 .js .ticket:hover .qr img{transform:scale(1.03)}
