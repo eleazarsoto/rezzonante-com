@@ -956,6 +956,13 @@ def buy_page(e):
  <hr>
  <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Elige y paga tu boleto</h2></div>
  <a class="bp-btn" href="{href}">{html.escape(e["cta"])}</a>
+ <p class="bp-bank-title">— o transfiere manualmente con estos datos —</p>
+ <div class="bp-bank">
+  <div class="bp-row"><span>Banco</span><span>Mercado Pago W</span></div>
+  <div class="bp-row"><span>CLABE</span><span>722969010055966236</span></div>
+  <div class="bp-row"><span>Beneficiario</span><span>Jesus Eleazar Soto Luna</span></div>
+  <div class="bp-row"><span>Concepto</span><span>{html.escape(P["h1"])}</span></div>
+ </div>
  <p class="bp-help">{html.escape(P["faq_buy"])}</p>
 <p class="bp-policy"><b>Cambios y reembolsos:</b> Boletos no reembolsables. Puedes cambiar el nombre del asistente avisando con 48 horas de anticipación.</p>
  <hr>
@@ -1084,6 +1091,13 @@ def buy_page_en(e):
  <hr>
  <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Choose and pay for your ticket</h2></div>
  <a class="bp-btn" href="{href}">{html.escape(E["cta"])}</a>
+ <p class="bp-bank-title">— or transfer manually with these details —</p>
+ <div class="bp-bank">
+  <div class="bp-row"><span>Bank</span><span>Mercado Pago W</span></div>
+  <div class="bp-row"><span>CLABE</span><span>722969010055966236</span></div>
+  <div class="bp-row"><span>Beneficiary</span><span>Jesus Eleazar Soto Luna</span></div>
+  <div class="bp-row"><span>Concept</span><span>{html.escape(P["h1"])}</span></div>
+ </div>
  <p class="bp-help">{html.escape(E["faq_buy"])}</p>
 <p class="bp-policy"><b>Changes and refunds:</b> Tickets are non-refundable. You may change the attendee's name by notifying us at least 48 hours in advance.</p>
  <hr>
