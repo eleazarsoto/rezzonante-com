@@ -79,6 +79,19 @@ ART_CSS_PLACEHOLDER
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 """
 
+LOGO_CSS = """
+.logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px}
+.logo-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transition:transform .35s ease,box-shadow .35s ease;text-decoration:none}
+.logo-card:hover{transform:translateY(-6px);box-shadow:0 22px 40px -26px rgba(0,0,0,.45)}
+.logo-card .lg{display:flex;align-items:center;justify-content:center;min-height:120px}
+.logo-card img{max-height:150px;width:auto;max-width:100%;object-fit:contain}
+.logo-card p{font-size:14px;color:var(--ink);opacity:.85}
+.portrait{display:grid;grid-template-columns:minmax(200px,.8fr) 1.2fr;gap:clamp(20px,4vw,40px);align-items:center;margin-top:34px}
+.portrait img{width:100%;border-radius:18px;aspect-ratio:1/1;object-fit:cover;filter:grayscale(.15) contrast(1.05);transition:transform 1s ease}
+.portrait:hover img{transform:scale(1.03)}
+@media (max-width:820px){.portrait{grid-template-columns:1fr}}
+"""
+
 SCRIPT = """<script>document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>"""
@@ -168,7 +181,7 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 <meta name="theme-color" content="{THEMES[theme]['nav']}">
 <link rel="preconnect" href="https://mpago.la">
 {ld}
-<style>{vars_(THEMES[theme])}{BASE}{ART_CSS}</style></head><body>
+<style>{vars_(THEMES[theme])}{BASE}{ART_CSS}{LOGO_CSS}</style></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 {nav()}
 <main id="contenido">{body}</main>
@@ -210,6 +223,17 @@ def event_page(e):
     bar = f'<div class="buybar"><span class="serif">{html.escape(e["t"])}</span><a class="btn" href="{href}">{cta_label}</a></div>'
     lineup = "".join(f"<span class='chip'>{html.escape(x)}</span>" for x in e["lineup"])
     extra = f'<p class="small" style="margin-top:14px;opacity:.8;font-size:14px">{e["extra"]}</p>' if e["extra"] else ""
+    portrait = ""
+    if e["slug"] == "musica-viva-2027":
+        portrait = '<section class="wrap rv"><div class="portrait"><img src="/assets/site/eleazar.jpg" alt="Eleazar Soto, saxofón" loading="lazy" width="900" height="900"><div><p class="kicker">Saxofón</p><h2>Eleazar Soto</h2><p>Saxofonista, compositor y educador musical en Ajijic, con más de 25 años de enseñanza.</p></div></div></section>'
+    org_map = {
+      "musica-viva-2027": ('/assets/site/juntos-lago-suene.png', 'El Lago Suena · Ciclo Internacional de Jazz'),
+      "sebastian-dominguez-2027": ('/assets/site/juntos-lago-suene.png', 'El Lago Suena · Ciclo Internacional de Jazz'),
+      "sunset-set-2027": ('/assets/site/speakeasy.png', 'Lakeside Speakeasy'),
+      "master-class-2027": ('/assets/site/rz-studio.png', 'Rezzonante Estudio'),
+    }
+    src, label = org_map[e["slug"]]
+    org = f'<a class="logo-card" href="/producciones/"><div class="lg"><img src="{src}" alt="{html.escape(label)}" loading="lazy"></div><p>{html.escape(label)}</p></a>'
     body = f"""
 <section class="hero"><div class="wrap hero-grid">
  <div class="hero-copy">
@@ -223,6 +247,8 @@ def event_page(e):
 </div></section>
 <div class="marquee"><div>{" <span>✦</span> ".join(html.escape(x) for x in e["lineup"])} <span>✦</span> {html.escape(e["t"])}</div></div>
 <section class="wrap rv" style="padding:clamp(40px,6vw,80px) 0"><p class="kicker">Lineup</p><h2>Quiénes tocan</h2><div class="chips">{lineup}</div></section>
+{portrait}
+<section class="wrap rv" style="padding-bottom:20px"><p class="kicker">Organiza</p><div class="logos" style="margin-top:14px">{org}</div></section>
 <section class="wrap rv" style="padding-bottom:20px"><p class="kicker">Preguntas frecuentes</p><h2>Antes de llegar</h2>
 <div class="faq">
 <details><summary>¿Cómo compro boletos?</summary><p>{e["faq_buy"]}</p></details>
@@ -271,6 +297,13 @@ def home():
  <a class="box rv" href="/musica-viva-2027/" style="text-decoration:none"><p class="kicker">20 ene · $250 MXN</p><h3>Música Viva</h3><p class="meta">Sebastián, Pablo, Gilberto y Eleazar</p></a>
  <a class="box rv" href="/sunset-set-2027/" style="text-decoration:none"><p class="kicker">21 ene · $700 MXN</p><h3>The Sunset Set</h3><p class="meta">Cena de gala · Letra CH, Cosalá</p></a>
  <a class="box rv" href="/sebastian-dominguez-2027/" style="text-decoration:none"><p class="kicker">22 ene · $700 MXN</p><h3>Sebastián Domínguez</h3><p class="meta">Quartet · 4to Sentido</p></a>
+</div></section>
+<section class="wrap rv" style="padding:30px 0 60px"><p class="kicker">Rezzonante</p><h2>Proyectos</h2>
+<div class="logos">
+ <a class="logo-card" href="/producciones/"><div class="lg"><img src="/assets/site/ciclo-jazz-2026.png" alt="Ciclo Internacional de Jazz El Lago Suena 2026" loading="lazy"></div><p>Historia · El Lago Suena 2026</p></a>
+ <a class="logo-card" href="/producciones/"><div class="lg"><img src="/assets/site/juntos-lago-suene.png" alt="Juntos hacemos que el Lago suene" loading="lazy"></div><p>Juntos hacemos que el Lago suene</p></a>
+ <a class="logo-card" href="/producciones/"><div class="lg"><img src="/assets/site/speakeasy.png" alt="Lakeside Speakeasy" loading="lazy"></div><p>Lakeside Speakeasy</p></a>
+ <a class="logo-card" href="/estudio/"><div class="lg"><img src="/assets/site/rz-studio.png" alt="Rezzonante Studio" loading="lazy"></div><p>Rezzonante Estudio · clases</p></a>
 </div></section>
 """
     return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body, desc="Cuatro noches de jazz en Ajijic, Jalisco, del 19 al 22 de enero de 2027.", jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
