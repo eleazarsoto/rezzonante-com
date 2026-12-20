@@ -622,6 +622,7 @@ def poster_page(e):
 
 BUY_CSS = """
 .bp .bp-policy{font-size:15px;line-height:1.5;margin:14px 0 0;max-width:60ch;opacity:.85}
+.bp .bp-artist{margin:28px 0}.bp .bp-artist ul{padding-left:20px;line-height:1.6}
 .bp .bp-desc{font-size:18px;line-height:1.6;margin:18px 0 6px;max-width:60ch}
 .bp{background:var(--bg);color:var(--ink);min-height:100vh;padding:clamp(96px,12vh,120px) clamp(20px,5vw,40px) 72px}
 .bp-in{max-width:590px;margin:0 auto}
@@ -1344,6 +1345,41 @@ def soldout_page(text, slug, lang):
     text = text.replace('>Comprar boletos</a>', f'>{label}</a>').replace('>Confirm my spot</a>', f'>{label}</a>').replace('>Buy tickets</a>', f'>{label}</a>')
     return text
 
+ARTIST_BIO = {
+ "sebastian-dominguez-2027": {
+  "es": dict(name="Sebastián Domínguez", role="Guitarra · líder del quartet",
+    intro="Guitarrista de jazz, compositor y docente originario de la Ciudad de México. Su trabajo se centra en la armonía modal y en el jazz contemporáneo.",
+    items=["Estudió guitarra de jazz en la Escola Superior de Música de Catalunya (ESMUC), en Barcelona, a donde se trasladó en 2010.",
+           "Ha tocado en clubes y festivales de México y el extranjero, en ciudades como Barcelona, Madrid, São Paulo y Panamá, y en espacios como Zinco Jazz Club, el Festival Internacional de Jazz de Hidalgo, JazzMx 2025 y el Festival Jazz Ajijic.",
+           "En 2015 recibió la beca Jóvenes Creadores del FONCA (INBAL) en composición.",
+           "Imparte clases y talleres, como en el Seminario JazzUV 2026.",
+           "Como líder grabó Retornos (2020) y Síntesis (2025). También ha colaborado en Deingo con DUMA Quartet (2015), Ríos con Luz Varela (2022), Live at Milano Jazz Club con DUMA Quartet (2024) y El instante azul (2026). Es autor del Libro de Armonía Modal (2025)."]),
+  "en": dict(name="Sebastián Domínguez", role="Guitar · quartet leader",
+    intro="Jazz guitarist, composer and educator from Mexico City. His work focuses on modal harmony and contemporary jazz.",
+    items=["Studied jazz guitar at the Escola Superior de Música de Catalunya (ESMUC) in Barcelona, where he moved in 2010.",
+           "Has played clubs and festivals in Mexico and abroad, in cities such as Barcelona, Madrid, São Paulo and Panama, and at venues such as Zinco Jazz Club, the Hidalgo International Jazz Festival, JazzMx 2025 and the Jazz Ajijic Festival.",
+           "In 2015 he received the Jóvenes Creadores composition grant from FONCA (INBAL).",
+           "Teaches classes and workshops, such as at the JazzUV Seminar 2026.",
+           "As a leader he recorded Retornos (2020) and Síntesis (2025). He has also collaborated on Deingo with DUMA Quartet (2015), Ríos with Luz Varela (2022), Live at Milano Jazz Club with DUMA Quartet (2024) and El instante azul (2026). He is the author of the Libro de Armonía Modal (2025)."]),
+ }
+}
+
+def artist_block(slug, lang):
+    b = ARTIST_BIO.get(slug, {}).get(lang)
+    if not b:
+        return ""
+    lis = "".join(f"<li>{html.escape(i)}</li>" for i in b["items"])
+    title = "Semblanza y trayectoria" if lang == "es" else "Biography and career"
+    return (f'<section class="bp-artist"><h2>{title}</h2><h3>{html.escape(b["name"])} · {html.escape(b["role"])}</h3>'
+            f'<p>{html.escape(b["intro"])}</p><ul>{lis}</ul></section>\n')
+
+def finish_page(text, slug, lang):
+    text = soldout_page(text, slug, lang)
+    blk = artist_block(slug, lang)
+    if blk:
+        text = text.replace('<div class="bp-foot">', blk + '<div class="bp-foot">', 1)
+    return text
+
 def write(path, text):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     open(path, "w", encoding="utf-8").write(text)
@@ -1351,8 +1387,8 @@ def write(path, text):
 write("index.html", home())
 write("en/index.html", home_en())
 for e in EVENTS:
-    write(f"{e['slug']}/index.html", soldout_page(event_page(e), e["slug"], "es"))
+    write(f"{e['slug']}/index.html", finish_page(event_page(e), e["slug"], "es"))
 for e in EVENTS:
     if e["slug"] in EN_EVENT:
-        write(f"en/{e['slug']}/index.html", soldout_page(buy_page_en(e), e["slug"], "en"))
+        write(f"en/{e['slug']}/index.html", finish_page(buy_page_en(e), e["slug"], "en"))
 print("ok")
