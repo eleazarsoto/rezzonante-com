@@ -1450,8 +1450,8 @@ TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spa
 SYNOPSIS = {
  "master-class-2027": {"es": "Una clase abierta para músicos y estudiantes de la Ribera de Chapala sobre cómo construir un pensamiento libre en la composición y la interpretación.",
                         "en": "An open class for musicians and music students from the Chapala Lakeshore on how to build free thinking in composition and performance."},
- "musica-viva-2027": {"es": "Composiciones propias de músicos de la Ribera, con cambios de compás, silencios y una energía que se acerca al rock. Concierto de sobremesa en La Puerta Azul, en Ajijic.",
-                       "en": "Original compositions by musicians from the Chapala Lakeshore, with shifting meters, silences and a drive close to rock. An afternoon concert at La Puerta Azul in Ajijic."},
+ "musica-viva-2027": {"es": "Música original nacida en nuestra comunidad: melodías que surgen de la Ribera de Chapala y se comparten en La Puerta Azul, en Ajijic. Un concierto de sobremesa para escuchar la belleza de lo que creamos aquí.",
+                       "en": "Original music born in our community: melodies that grow out of the Chapala Lakeshore and are shared at La Puerta Azul in Ajijic. An afternoon concert to hear the beauty of what we create here."},
  "sunset-set-2027": {"es": "Jazz al atardecer frente al lago, con swing, baladas y cena en San Juan Cosalá. Una noche para quedarse hasta el final.",
                        "en": "Jazz at sunset by the lake, with swing, ballads and dinner in San Juan Cosalá. A night to stay for until the end."},
  "sebastian-dominguez-2027": {"es": "Un cuarteto que convierte el jazz en espectáculo, con arreglos vibrantes y momentos de sorpresa. Cena con concierto en 4to Sentido, en San Antonio Tlayacapan.",
