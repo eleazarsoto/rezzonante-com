@@ -1431,12 +1431,12 @@ TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spa
 SYNOPSIS = {
  "master-class-2027": {"es": "Una clase abierta para músicos y estudiantes de la Ribera de Chapala sobre cómo construir un pensamiento libre en la composición y la interpretación.",
                         "en": "An open class for musicians and music students from the Chapala Lakeshore on how to build free thinking in composition and performance."},
- "musica-viva-2027": {"es": "Un concierto de sobremesa con música original de los participantes del Encuentro, en la residencia La Puerta Azul, en Ajijic.",
-                       "en": "An afternoon concert with original music by the Encounter's participants, at La Puerta Azul residence in Ajijic."},
- "sunset-set-2027": {"es": "Una cena con concierto de jazz frente al lago, en San Juan Cosalá, cuando cae el sol. Una noche para quedarse hasta el final.",
-                      "en": "A dinner concert with jazz by the lake in San Juan Cosalá as the sun goes down. A night to stay for until the end."},
- "sebastian-dominguez-2027": {"es": "Una cena y un concierto del Sebastián Domínguez Quartet en 4to Sentido, en San Antonio Tlayacapan. Una sola noche, con mesa a elegir.",
-                               "en": "A dinner and concert by the Sebastián Domínguez Quartet at 4to Sentido in San Antonio Tlayacapan. One night only, with table selection."},
+ "musica-viva-2027": {"es": "Cuatro músicos de la Ribera, con composiciones propias, convierten el jazz en un juego de tensiones: cambios de compás, silencios que pesan y una energía que parece rock sin dejar de ser conversación. Un concierto de sobremesa en La Puerta Azul, en Ajijic, para escuchar sin pestañear.",
+                       "en": "Four musicians from the Chapala Lakeshore, playing their own compositions, turn jazz into a game of tension: shifting meters, heavy silences and a drive that feels like rock without losing the conversation. An afternoon concert at La Puerta Azul in Ajijic, for listening without blinking."},
+ "sunset-set-2027": {"es": "Cuando cae el sol, el lago se vuelve escenario. Una noche de jazz con la elegancia de una gran orquesta y la calidez de una velada íntima: swing, baladas y una cena con vista al agua en San Juan Cosalá, que nadie quiere que termine.",
+                      "en": "When the sun goes down, the lake becomes the stage. A night of jazz with the elegance of a big band and the warmth of an intimate evening: swing, ballads and dinner with a view of the water in San Juan Cosalá, a night nobody wants to end."},
+ "sebastian-dominguez-2027": {"es": "Ritmo, humor y precisión: un cuarteto que convierte el jazz en espectáculo. El Sebastián Domínguez Quartet lleva arreglos vibrantes, cambios de energía y momentos de sorpresa a una cena con concierto en 4to Sentido, en San Antonio Tlayacapan, donde la noche se vive como una gran función.",
+                               "en": "Rhythm, humor and precision: a quartet that turns jazz into a show. The Sebastián Domínguez Quartet brings vibrant arrangements, shifts of energy and moments of surprise to a dinner concert at 4to Sentido in San Antonio Tlayacapan, where the night feels like a grand performance."},
 }
 
 def synopsis_block(slug, lang):
