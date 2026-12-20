@@ -686,6 +686,34 @@ def sunset_menu_html(wa_base):
             'var txt="Hola, quiero mi boleto para The Sunset Set (jueves 21 de enero). Mi platillo es: "+r.value+".";'
             'window.location.href=WA+"?text="+encodeURIComponent(txt);});})();</script>')
 
+SEBAS_MENU = [
+    ("Entrada · PROVISIONAL", "Platillo de prueba, por confirmar con el restaurante."),
+    ("Plato fuerte · PROVISIONAL", "Platillo de prueba, por confirmar con el restaurante."),
+    ("Postre · PROVISIONAL", "Platillo de prueba, por confirmar con el restaurante."),
+]
+
+def sebas_menu_html(wa_base):
+    dishes="".join(
+        f'<label class="bp-dish"><input type="radio" name="platillo" value="{html.escape(n)}"><span><b>{html.escape(n)}</b><small>{html.escape(d)}</small></span></label>'
+        for n,d in SEBAS_MENU)
+    return ('<form class="bp-menu" id="bpMenu" novalidate>'
+            '<fieldset><legend>1. Elige tu platillo</legend>'+dishes+'</fieldset>'
+            '<fieldset><legend>2. ¿Cuántas personas son?</legend>'
+            '<label class="bp-field">Número de personas<input name="personas" type="number" min="1" max="20" value="1" inputmode="numeric"></label>'
+            '</fieldset>'
+            '<p class="bp-err" id="bpErr" role="alert" hidden></p>'
+            '<button class="bp-btn" type="button" id="bpSend">3. Confirmar por WhatsApp</button>'
+            '<p class="bp-help">Cada persona necesita su boleto pagado. Quien pague varios boletos puede elegir la mesa del grupo por WhatsApp.</p>'
+            '</form>'
+            '<script>(function(){var f=document.getElementById("bpMenu");if(!f)return;'
+            'var WA="'+wa_base+'",err=document.getElementById("bpErr"),btn=document.getElementById("bpSend");'
+            'btn.addEventListener("click",function(){err.hidden=true;'
+            'var r=f.querySelector("input[name=platillo]:checked");var n=parseInt(f.personas.value,10);'
+            'if(!r){err.textContent="Primero elige tu platillo.";err.hidden=false;return;}'
+            'if(!n||n<1){err.textContent="Escribe cuántas personas son.";err.hidden=false;return;}'
+            'var txt="Hola, quiero confirmar mi lugar en el Viernes 22 · Sebastián Domínguez Quartet (4to Sentido). Somos "+n+" persona(s). Mi platillo es: "+r.value+". Quiero elegir mesa.";'
+            'window.location.href=WA+"?text="+encodeURIComponent(txt);});})();</script>')
+
 def buy_page(e):
     P = POSTER[e["slug"]]
     href = e["mp"] or WA_FLYER
@@ -738,6 +766,9 @@ def buy_page(e):
     if e["slug"] == "sunset-set-2027":
         step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Elige tu platillo</h2></div>'
                       + sunset_menu_html("https://wa.me/523351221400"))
+    elif e["slug"] == "sebastian-dominguez-2027":
+        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Elige tu platillo y tu mesa</h2></div>'
+                      + sebas_menu_html("https://wa.me/523351221400"))
     else:
         import urllib.parse as _up
         _wa_txt = f"Hola, ya pagué mi boleto para {P['h1']} {P['sub']}. Mi nombre es: "
