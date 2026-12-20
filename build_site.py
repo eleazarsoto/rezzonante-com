@@ -570,7 +570,7 @@ POSTER = {
     seal=None, sun=True, logo=("/assets/kit/letra_ch_color.png", "Letra CH"),
     program=[("Cena de gala", "5:00 pm", "Cena incluida con tu boleto."), ("Concierto en vivo", "6:00 pm", "Eleazar Soto Quartet, en vivo, una sola noche.")],
     org_label="Sede: Letra CH", org_text="Letra CH · Carr. Jocotepec-Chapala 645, Piedra Barrenada, San Juan Cosalá 45820, Jalisco, México. Reserva tu mesa al 33 51 22 14 00.",
-    faq_buy="Compra directamente en rezzonante.com. Reserva tu mesa al 33 51 22 14 00.",
+    faq_buy="Compra solo en rezzonante.com o boletos físicos en Letra CH, San Juan Cosalá.",
   ),
   "sebastian-dominguez-2027": dict(
     stage="sebas", plain=True, kicker="Música Viva · 4º Encuentro · Ajijic 2027",
@@ -584,7 +584,7 @@ POSTER = {
     seal=("VIERNES", "22", "ENERO"), sun=False, logo=("/assets/kit/sebastian/logo_4to_Sentido_lila.png", "4to Sentido Restaurant"),
     program=[("Cena", "5:00 pm", "Cena incluida con tu boleto."), ("Concierto", "6:00 pm", "Sebastián Domínguez Quartet en vivo.")],
     org_label="Sede: 4to Sentido Restaurant", org_text="Chulavista 89, San Antonio Tlayacapan, Ajijic, Jalisco.",
-    faq_buy="Compra directamente en rezzonante.com. Reserva tu mesa al 33 51 22 14 00.",
+    faq_buy="Compra solo en rezzonante.com o boletos físicos en 4to Sentido, Tlayacapan.",
   ),
 }
 POSTER["musica-viva-2027"] = dict(
@@ -596,7 +596,7 @@ POSTER["musica-viva-2027"] = dict(
     buy_note="Venta de boletos en Mia's Boutique y en línea",
     phone="33 51 22 14 00", phone_href="https://wa.me/523351221400",
     photo="", photo_alt="", seal=None, sun=False, logo=("/assets/kit/puerta_azul_azul_completo.png", "La Puerta Azul"),
-    program=[], org_label="", org_text="", faq_buy="Compra directamente en rezzonante.com.",
+    program=[], org_label="", org_text="", faq_buy="Compra solo en rezzonante.com o boletos físicos en Mías Boutique.",
 )
 POSTER["master-class-2027"] = dict(
     stage="none", plain=True, free=True, kicker="La Puerta Azul · 4º Encuentro · Ajijic 2027",
@@ -1014,7 +1014,6 @@ def buy_page(e):
  <p class="bp-eyebrow">{html.escape(P["kicker"])}</p>
  <h1>{html.escape(P["h1"])}<br>{html.escape(P["sub"])}</h1>
  <p class="bp-desc">{html.escape(DESC)}</p>{venue_block(e["slug"], "es")}
- <p class="bp-help">Compra solo en rezzonante.com o por WhatsApp al 33 51 22 14 00.</p>
  <div class="bp-meta">{meta_rows}</div>
  <hr>
  <h2>Horario</h2>
@@ -1058,7 +1057,6 @@ def buy_page(e):
  <p class="bp-eyebrow">{html.escape(P["kicker"])}</p>
  <h1>{html.escape(P["h1"])}<br>{html.escape(P["sub"])}</h1>
  <p class="bp-desc">{html.escape(DESC)}</p>{venue_block(e["slug"], "es")}
- <p class="bp-help">Compra solo en rezzonante.com o por WhatsApp al 33 51 22 14 00.</p>
  <div class="bp-meta">{meta_rows}</div>
  <hr>
  <h2>Horario</h2>
@@ -1097,7 +1095,7 @@ EN_EVENT = {
    tag="Original music · One night only · Never repeated",
    facts=[("Wednesday, January 20 · 6:00 pm", "La Puerta Azul · Boulevard de Jin Xi 46, Ajijic")],
    price_title="Admission", price="$250", price_note="MXN · admission",
-   buy_note="Tickets at Mia's Boutique and online", faq_buy="Buy directly at rezzonante.com.",
+   buy_note="Tickets at Mia's Boutique and online", faq_buy="Buy only at rezzonante.com or physical tickets at Mía's Boutique.",
    program=[], start_line="Start 6:00 pm", cta="Buy tickets",
    wa_en="Welcome to Música Viva 2027!", wa_phrase="Música Viva 2027"),
  "sunset-set-2027": dict(
@@ -1106,7 +1104,7 @@ EN_EVENT = {
    facts=[("Thursday, January 21", "Dinner 5:00 pm · Concert 6:00 pm"), ("Letra CH · Carr. Jocotepec-Chapala 645, San Juan Cosalá", "Limited seating")],
    price_title="Ticket", price="$700", price_note="MXN · includes dinner and concert",
    buy_note="Tickets at La Letra CH and online · Limited seating",
-   faq_buy="Buy directly at rezzonante.com. Reserve your table at 33 51 22 14 00.",
+   faq_buy="Buy only at rezzonante.com or physical tickets at Letra CH, San Juan Cosalá.",
    program=[("Gala dinner", "5:00 pm", "Dinner included with your ticket."), ("Live concert", "6:00 pm", "Eleazar Soto Quartet, live, one night only.")],
    start_line="", cta="Buy tickets", wa_en="Welcome to The Sunset Set!", wa_phrase="The Sunset Set (Thursday, January 21)"),
  "sebastian-dominguez-2027": dict(
@@ -1115,7 +1113,7 @@ EN_EVENT = {
    facts=[("Friday, January 22", "Dinner 5:00 pm · Concert 6:00 pm"), ("4to Sentido Restaurant", "Chulavista 89, San Antonio Tlayacapan")],
    price_title="Ticket", price="$700", price_note="MXN · includes a three-course dinner and the concert · drinks not included",
    buy_note="Reservations and tickets at 4to Sentido · 33 51 22 14 00",
-   faq_buy="Buy directly at rezzonante.com. Reserve your table at 33 51 22 14 00.",
+   faq_buy="Buy only at rezzonante.com or physical tickets at 4to Sentido, Tlayacapan.",
    program=[("Dinner", "5:00 pm", "Three-course dinner included with your ticket."), ("Concert", "6:00 pm", "Sebastián Domínguez Quartet, live.")],
    start_line="", cta="Buy tickets", wa_en="Welcome to Friday 22 · Sebastián Domínguez Quartet!", wa_phrase="4to Sentido, Friday, January 22"),
  "master-class-2027": dict(
@@ -1164,7 +1162,6 @@ def buy_page_en(e):
  <p class="bp-eyebrow">{html.escape(E["kicker"])}</p>
  <h1>{html.escape(P["h1"])}<br>{html.escape(E["sub"])}</h1>
  <p class="bp-desc">{html.escape(DESC)}</p>{venue_block(e["slug"], "en")}
- <p class="bp-help">Buy only at rezzonante.com or on WhatsApp at 33 51 22 14 00.</p>
  <div class="bp-meta">{meta_rows}</div>
  <hr>
  <h2>Schedule</h2>
@@ -1201,7 +1198,6 @@ def buy_page_en(e):
  <p class="bp-eyebrow">{html.escape(E["kicker"])}</p>
  <h1>{html.escape(P["h1"])}<br>{html.escape(E["sub"])}</h1>
  <p class="bp-desc">{html.escape(DESC)}</p>{venue_block(e["slug"], "en")}
- <p class="bp-help">Buy only at rezzonante.com or on WhatsApp at 33 51 22 14 00.</p>
  <div class="bp-meta">{meta_rows}</div>
  <hr>
  <h2>Schedule</h2>
@@ -1660,16 +1656,6 @@ def home_bios(text, lang):
 def finish_page(text, slug, lang):
     if slug == "master-class-2027":
         text = re.sub(r'<p class="bp-help">(Compra solo en rezzonante\.com|Buy only at rezzonante\.com)[^<]*</p>\n?', '', text)
-    BP_HELP = {
-        ("sunset-set-2027", "es"): "Compra solo en rezzonante.com o boletos físicos en Letra CH, San Juan Cosalá.",
-        ("sunset-set-2027", "en"): "Buy only at rezzonante.com or physical tickets at Letra CH, San Juan Cosalá.",
-        ("sebastian-dominguez-2027", "es"): "Compra solo en rezzonante.com o boletos físicos en 4to Sentido, Tlayacapan.",
-        ("sebastian-dominguez-2027", "en"): "Buy only at rezzonante.com or physical tickets at 4to Sentido, Tlayacapan.",
-        ("musica-viva-2027", "es"): "Compra solo en rezzonante.com o boletos físicos en Mías Boutique.",
-        ("musica-viva-2027", "en"): "Buy only at rezzonante.com or physical tickets at Mías Boutique.",
-    }
-    if (slug, lang) in BP_HELP:
-        text = re.sub(r'<p class="bp-help">(Compra solo en rezzonante\.com|Buy only at rezzonante\.com)[^<]*</p>', '<p class="bp-help">' + BP_HELP[(slug, lang)] + '</p>', text)
     text = soldout_page(text, slug, lang)
     sb = synopsis_block(slug, lang)
     vb = ""
