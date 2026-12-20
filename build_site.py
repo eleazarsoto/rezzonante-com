@@ -476,7 +476,7 @@ POSTER = {
   ),
   "sebastian-dominguez-2027": dict(
     stage="sebas", plain=True, kicker="Música Viva · 4º Encuentro · Ajijic 2027",
-    h1="Sebastián Domínguez", sub="Quartet", tag_wa="¡Bienvenido al Viernes 22 · Sebastián Domínguez Quartet!",
+    h1="Sebastián Domínguez", sub="Quartet", tag_wa="¡Bienvenido al Viernes 22 · Sebastián Domínguez Quartet!", tag_wa_en="Welcome to Friday 22 · Sebastián Domínguez Quartet!",
     tag="One night only · Never repeated",
     facts=[("Viernes 22 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("4to Sentido Restaurant", "Chulavista 89, San Antonio Tlayacapan")],
     price="$700", price_note="MXN · cena y concierto · bebidas no incluidas, barra de pago en el lugar",
@@ -491,7 +491,7 @@ POSTER = {
 }
 POSTER["musica-viva-2027"] = dict(
     stage="none", plain=True, kicker="La Puerta Azul · 4º Encuentro · Ajijic 2027",
-    h1="Música Viva", tag_wa="¡Bienvenido a Música Viva 2027!", sub="Sebastián Domínguez · Pablo Loaiza · Gilberto Ríos · Eleazar Soto",
+    h1="Música Viva", tag_wa="¡Bienvenido a Música Viva 2027!", tag_wa_en="Welcome to Música Viva 2027!", sub="Sebastián Domínguez · Pablo Loaiza · Gilberto Ríos · Eleazar Soto",
     tag="Música original · Una sola noche · Irrepetible",
     facts=[("Miércoles 20 de enero · 6:00 pm", "La Puerta Azul · Boulevard de Jin Xi 46, Ajijic")],
     price="$250", price_note="MXN · entrada",
@@ -502,7 +502,7 @@ POSTER["musica-viva-2027"] = dict(
 )
 POSTER["master-class-2027"] = dict(
     stage="none", plain=True, free=True, kicker="La Puerta Azul · 4º Encuentro · Ajijic 2027",
-    h1="Master Class", tag_wa="¡Bienvenido a la Master Class de Armonía Modal!", sub="Armonía Modal · Sebastián Domínguez",
+    h1="Master Class", tag_wa="¡Bienvenido a la Master Class de Armonía Modal!", tag_wa_en="Welcome to the Armonía Modal Master Class!", sub="Armonía Modal · Sebastián Domínguez",
     tag="Herramientas para la construcción de un pensamiento libre en la composición e interpretación.",
     facts=[("Martes 19 de enero", "4:00 pm – 6:00 pm"), ("La Puerta Azul", "Boulevard de Jin Xi 46, Ajijic")],
     price="Gratis", price_note="entrada libre · cupo limitado",
@@ -628,6 +628,7 @@ BUY_CSS = """
 .bp .bp-bank{margin:22px 0 0;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:6px 16px}
 .bp .bp-bank .bp-row{font-size:15px}
 .bp .bp-bank-title{margin:18px 0 0;text-align:center;font-size:14px;opacity:.78}
+.bp-lang{display:flex;gap:8px;margin:0 0 18px}.bp-lang button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}.bp-lang button.on{background:var(--acc);color:var(--accTxt);border-color:var(--acc)}.bp-menu[hidden]{display:none}
 .bp-menu fieldset{border:0;padding:0;margin:0}
 .bp-menu legend{font-size:15px;opacity:.85;margin:0 0 12px;padding:0}
 .bp-dish{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:var(--card);border-radius:4px;padding:14px;margin:0 0 10px;cursor:pointer}
@@ -668,51 +669,114 @@ SUNSET_MENU = [
 # el formulario solo abre WhatsApp.
 SUNSET_ENDPOINT = "https://script.google.com/macros/s/AKfycbxdOR6bWRlT0Df_Ryzn1WHjpMwtsl0wobeWnFFM0jiabOW9zLB1DI7eF1_HsYFVChjI/exec"
 
-def sunset_menu_html(wa_base):
-    dishes="".join(
-        f'<label class="bp-dish"><input type="radio" name="platillo" value="{html.escape(n)}"><span><b>{html.escape(n)}</b><small>{html.escape(d)}</small></span></label>'
-        for n,d in SUNSET_MENU)
-    return ('<form class="bp-menu" id="bpMenu" novalidate>'
-            '<fieldset><legend>1. Toca el platillo que quieres</legend>'+dishes+'</fieldset>'
-            '<p class="bp-err" id="bpErr" role="alert" hidden></p>'
-            '<button class="bp-btn" type="button" id="bpSend">2. Pedir mi platillo por WhatsApp</button>'
-            '<p class="bp-help">Se abrirá WhatsApp con tu platillo ya escrito. Solo pulsa enviar. Te pediremos tu nombre y, si tienes boleto impreso, su folio.</p>'
-            '</form>'
-            '<script>(function(){var f=document.getElementById("bpMenu");if(!f)return;'
-            'var WA="'+wa_base+'",err=document.getElementById("bpErr"),btn=document.getElementById("bpSend");'
-            'btn.addEventListener("click",function(){err.hidden=true;'
-            'var r=f.querySelector("input[name=platillo]:checked");'
-            'if(!r){err.textContent="Primero toca el platillo que quieres.";err.hidden=false;return;}'
-            'var txt="¡Bienvenido a The Sunset Set! Hola, quiero mi boleto para The Sunset Set (jueves 21 de enero). Mi platillo es: "+r.value+".";'
-            'window.location.href=WA+"?text="+encodeURIComponent(txt);});})();</script>')
-
 SEBAS_MENU = [
     ("Entrada · PROVISIONAL", "Platillo de prueba, por confirmar con el restaurante."),
     ("Plato fuerte · PROVISIONAL", "Platillo de prueba, por confirmar con el restaurante."),
     ("Postre · PROVISIONAL", "Platillo de prueba, por confirmar con el restaurante."),
 ]
 
-def sebas_menu_html(wa_base):
-    dishes="".join(
+SUNSET_MENU_EN = {
+  "Salmón cítrico": ("Citrus salmon", "Fresh salmon marinated in lemon and orange sauce."),
+  "Salmón parmesano & espinacas asadas": ("Parmesan salmon & roasted spinach", "Salmon served over a creamy sauce base."),
+  "Camarones al limón": ("Lemon shrimp", "Coated in creamy lemon sauce with capers."),
+  "Camarones fritos al coco": ("Coconut fried shrimp", "Breaded in shredded coconut and served with our special sauce."),
+  "Chuleta whiskey": ("Whiskey pork chop", "Flambéed with whiskey and baked apple."),
+  "Pollo pesto": ("Pesto chicken", "Grilled chicken breast with our homemade pesto."),
+}
+
+SEBAS_MENU_EN = [
+  ("Starter · PROVISIONAL", "Test dish, to be confirmed with the restaurant."),
+  ("Main course · PROVISIONAL", "Test dish, to be confirmed with the restaurant."),
+  ("Dessert · PROVISIONAL", "Test dish, to be confirmed with the restaurant."),
+]
+
+MENU_T = {
+  "es": dict(dish_legend="1. Toca el platillo que quieres", sunset_legend="1. Toca el platillo que quieres",
+             people_legend="2. ¿Cuántas personas son?", people_label="Número de personas",
+             btn_sunset="2. Pedir mi platillo por WhatsApp", btn_sebas="3. Confirmar por WhatsApp",
+             err_dish="Primero toca el platillo que quieres.", err_people="Escribe cuántas personas son.",
+             help_sunset="Se abrirá WhatsApp con tu platillo ya escrito. Solo pulsa enviar. Te pediremos tu nombre y, si tienes boleto impreso, su folio.",
+             help_sebas="Cada persona necesita su boleto pagado. Quien pague varios boletos puede elegir la mesa del grupo por WhatsApp."),
+  "en": dict(dish_legend="1. Tap the dish you want", sunset_legend="1. Tap the dish you want",
+             people_legend="2. How many people are coming?", people_label="Number of people",
+             btn_sunset="2. Order my dish on WhatsApp", btn_sebas="3. Confirm on WhatsApp",
+             err_dish="First, tap the dish you want.", err_people="Enter how many people are coming.",
+             help_sunset="WhatsApp will open with your dish already written. Just press send. We will ask for your name and, if you have a printed ticket, its folio.",
+             help_sebas="Each person needs their own paid ticket. Whoever pays for several tickets can choose the group's table on WhatsApp."),
+}
+
+def _menu_block(kind, lang, wa_base):
+    t = MENU_T[lang]
+    if lang == "es":
+        dishes_src = [(n, d) for n, d in SUNSET_MENU] if kind == "sunset" else SEBAS_MENU
+    else:
+        dishes_src = [SUNSET_MENU_EN[n] for n, _ in SUNSET_MENU] if kind == "sunset" else SEBAS_MENU_EN
+    dishes = "".join(
         f'<label class="bp-dish"><input type="radio" name="platillo" value="{html.escape(n)}"><span><b>{html.escape(n)}</b><small>{html.escape(d)}</small></span></label>'
-        for n,d in SEBAS_MENU)
-    return ('<form class="bp-menu" id="bpMenu" novalidate>'
-            '<fieldset><legend>1. Elige tu platillo</legend>'+dishes+'</fieldset>'
-            '<fieldset><legend>2. ¿Cuántas personas son?</legend>'
-            '<label class="bp-field">Número de personas<input name="personas" type="number" min="1" max="20" value="1" inputmode="numeric"></label>'
-            '</fieldset>'
-            '<p class="bp-err" id="bpErr" role="alert" hidden></p>'
-            '<button class="bp-btn" type="button" id="bpSend">3. Confirmar por WhatsApp</button>'
-            '<p class="bp-help">Cada persona necesita su boleto pagado. Quien pague varios boletos puede elegir la mesa del grupo por WhatsApp.</p>'
-            '</form>'
-            '<script>(function(){var f=document.getElementById("bpMenu");if(!f)return;'
-            'var WA="'+wa_base+'",err=document.getElementById("bpErr"),btn=document.getElementById("bpSend");'
-            'btn.addEventListener("click",function(){err.hidden=true;'
-            'var r=f.querySelector("input[name=platillo]:checked");var n=parseInt(f.personas.value,10);'
-            'if(!r){err.textContent="Primero elige tu platillo.";err.hidden=false;return;}'
-            'if(!n||n<1){err.textContent="Escribe cuántas personas son.";err.hidden=false;return;}'
-            'var txt="¡Bienvenido al Viernes 22 · Sebastián Domínguez Quartet! Hola, quiero confirmar mi lugar en el Viernes 22 · Sebastián Domínguez Quartet (4to Sentido). Somos "+n+" persona(s). Mi platillo es: "+r.value+". Quiero elegir mesa.";'
-            'window.location.href=WA+"?text="+encodeURIComponent(txt);});})();</script>')
+        for n, d in dishes_src)
+    mid = f"bpMenu_{kind}_{lang}"
+    if kind == "sunset":
+        people = ""
+        btn_txt = t["btn_sunset"]; help_txt = t["help_sunset"]
+        sep = "WhatsApp" 
+    else:
+        people = (f'<fieldset><legend>{t["people_legend"]}</legend>'
+                  f'<label class="bp-field">{t["people_label"]}<input name="personas" type="number" min="1" max="20" value="1" inputmode="numeric"></label></fieldset>')
+        btn_txt = t["btn_sebas"]; help_txt = t["help_sebas"]
+    return (f'<form class="bp-menu" id="{mid}" data-lang="{lang}" data-kind="{kind}" novalidate>'
+            f'<fieldset><legend>{t["dish_legend"]}</legend>{dishes}</fieldset>'
+            + people +
+            f'<p class="bp-err" id="{mid}_err" role="alert" hidden></p>'
+            f'<button class="bp-btn" type="button" id="{mid}_btn">{btn_txt}</button>'
+            f'<p class="bp-help">{help_txt}</p>'
+            '</form>')
+
+def menus_html(kind, wa_base):
+    ES_T = MENU_T
+    labels = {"es": "Español", "en": "English"}
+    switch = ('<div class="bp-lang" role="group" aria-label="Idioma / Language">'
+              '<button type="button" data-set="es" class="on">Español</button>'
+              '<button type="button" data-set="en">English</button></div>')
+    blocks = _menu_block(kind, "es", wa_base) + _menu_block(kind, "en", wa_base)
+    txt = {
+        "sunset": {
+            "es": "¡Bienvenido a The Sunset Set! Hola, quiero mi boleto para The Sunset Set (jueves 21 de enero). Mi platillo es: ",
+            "en": "Welcome to The Sunset Set! Hi, I would like my ticket for The Sunset Set (Thursday, January 21). My dish is: ",
+        },
+        "sebas": {
+            "es": "¡Bienvenido al Viernes 22 · Sebastián Domínguez Quartet! Hola, quiero confirmar mi lugar en 4to Sentido (viernes 22 de enero). Somos {n} persona(s). Mi platillo es: ",
+            "en": "Welcome to Friday 22 · Sebastián Domínguez Quartet! Hi, I would like to confirm my spot at 4to Sentido (Friday, January 22). We are {n} person(s). My dish is: ",
+        },
+    }[kind]
+    tail = {"es": ". Quiero elegir mesa.", "en": ". I would like to choose a table."}
+    tail_sunset = {"es": ".", "en": "."}
+    js_txt = json.dumps(txt, ensure_ascii=False) if False else None
+    import json as _json
+    cfg = _json.dumps({"kind": kind, "wa": wa_base, "txt": txt,
+                       "tail": tail if kind == "sebas" else tail_sunset,
+                       "err": {l: {"dish": MENU_T[l]["err_dish"], "people": MENU_T[l]["err_people"]} for l in ("es", "en")}}, ensure_ascii=False)
+    script = ('<script>(function(){var C=' + cfg + ';'
+              'var sw=document.querySelectorAll(".bp-lang button");'
+              'function show(l){Array.prototype.forEach.call(document.querySelectorAll("form.bp-menu"),function(f){f.hidden=f.getAttribute("data-lang")!==l;});'
+              'Array.prototype.forEach.call(sw,function(b){b.classList.toggle("on",b.getAttribute("data-set")===l);});}'
+              'Array.prototype.forEach.call(sw,function(b){b.addEventListener("click",function(){show(b.getAttribute("data-set"));});});'
+              'var l=(navigator.language||"es").toLowerCase().indexOf("en")===0?"en":"es";show(l);'
+              'Array.prototype.forEach.call(document.querySelectorAll("form.bp-menu"),function(f){'
+              'var lg=f.getAttribute("data-lang"),btn=f.querySelector("button.bp-btn"),err=f.querySelector(".bp-err");'
+              'btn.addEventListener("click",function(){err.hidden=true;'
+              'var r=f.querySelector("input[name=platillo]:checked");var pers=f.personas?parseInt(f.personas.value,10):1;'
+              'if(!r){err.textContent=C.err[lg].dish;err.hidden=false;return;}'
+              'if(C.kind==="sebas"&&(!pers||pers<1)){err.textContent=C.err[lg].people;err.hidden=false;return;}'
+              'var body=C.txt[lg].replace("{n}",String(pers))+r.value+C.tail[lg];'
+              'window.location.href=C.wa+"?text="+encodeURIComponent(body);});});'
+              '})();</script>')
+    return switch + blocks + script
+
+def sunset_menu_html(wa_base):
+    return menus_html("sunset", wa_base)
+
+def sebas_menu_html(wa_base):
+    return menus_html("sebas", wa_base)
 
 def buy_page(e):
     P = POSTER[e["slug"]]
@@ -771,11 +835,14 @@ def buy_page(e):
                       + sebas_menu_html("https://wa.me/523351221400"))
     else:
         import urllib.parse as _up
-        _wa_txt = f"{P.get('tag_wa', '¡Bienvenido!')} Hola, ya pagué mi boleto para {P['h1']} {P['sub']}. Mi nombre es: "
-        _wa_href = P["phone_href"] + "?text=" + _up.quote(_wa_txt)
-        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Confirma por WhatsApp</h2></div>'
-                      '<p class="bp-help">Pulsa el botón, escribe tu nombre y envía tu comprobante. Así queda confirmado tu boleto.</p>'
-                      f'<a class="bp-btn" href="{_wa_href}">Confirmar mi boleto por WhatsApp</a>')
+        _wa_es = f"{P.get('tag_wa', '¡Bienvenido!')} Hola, ya pagué mi boleto para {P['h1']} {P['sub']}. Mi nombre es: "
+        _wa_en = f"{P.get('tag_wa_en', 'Welcome!')} Hi, I already paid my ticket for {P['h1']} {P['sub']}. My name is: "
+        _href_es = P["phone_href"] + "?text=" + _up.quote(_wa_es)
+        _href_en = P["phone_href"] + "?text=" + _up.quote(_wa_en)
+        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Confirma por WhatsApp · Confirm on WhatsApp</h2></div>'
+                      '<p class="bp-help">Pulsa el botón, escribe tu nombre y envía tu comprobante. Así queda confirmado tu boleto.<br>Tap the button, write your name and send your payment receipt. Your ticket is then confirmed.</p>'
+                      f'<a class="bp-btn" href="{_href_es}">Confirmar mi boleto por WhatsApp</a> '
+                      f'<a class="bp-btn" href="{_href_en}">Confirm my ticket on WhatsApp</a>')
     body = f"""
 <main class="bp"><div class="bp-in">
  <p class="bp-eyebrow">{html.escape(P["kicker"])}</p>
