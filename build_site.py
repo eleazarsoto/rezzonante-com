@@ -676,6 +676,7 @@ BUY_QR = {
   "musica-viva-2027": ("/assets/qr/qr-musica-viva.svg", "Música Viva"),
   "sunset-set-2027": ("/assets/qr/qr-sunset-set.svg", "The Sunset Set"),
   "sebastian-dominguez-2027": ("/assets/qr/qr-sebastian-dominguez.svg", "Sebastián Domínguez"),
+  "master-class-2027": ("/assets/qr/qr-master-class.svg", "Master Class"),
 }
 
 SUNSET_MENU = [
@@ -1125,6 +1126,38 @@ def event_page(e):
     body = back + body
     return page(e["t"], t, body, bar, desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev)
 
+TICKET_CSS = """
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:26px}
+.ticket{margin:0;background:#fff;color:#111;border-radius:16px;padding:20px;text-align:center}
+.ticket a.qr{display:block}
+.ticket img{width:100%;max-width:200px;height:auto;display:block;margin:0 auto}
+.ticket figcaption{margin-top:14px;display:grid;gap:6px}
+.ticket figcaption b{font-size:18px}
+.ticket figcaption span{font-size:14px;opacity:.75}
+.ticket .btn{margin-top:10px;justify-self:center}
+"""
+TICKET_T = {
+ "es": dict(kicker="Boletos", h2="Compra por evento", p="Escanea el código o pulsa la tarjeta para ir a la página de compra de cada concierto.", cta="Ver y comprar →", free="Gratis", cta_free="Ver y confirmar →", alt="Código QR:"),
+ "en": dict(kicker="Tickets", h2="Buy by event", p="Scan the code or tap a card to open each event's ticket page.", cta="View and buy →", free="Free", cta_free="View and confirm →", alt="QR code:"),
+}
+TICKET_INFO = {
+ "es": {"musica-viva-2027": ("Música Viva", "20 ene · $250 MXN"), "sunset-set-2027": ("The Sunset Set", "21 ene · $700 MXN"),
+        "sebastian-dominguez-2027": ("Sebastián Domínguez Quartet", "22 ene · $700 MXN"), "master-class-2027": ("Master Class · Armonía Modal", "19 ene · Gratis")},
+ "en": {"musica-viva-2027": ("Música Viva", "Jan 20 · $250 MXN"), "sunset-set-2027": ("The Sunset Set", "Jan 21 · $700 MXN"),
+        "sebastian-dominguez-2027": ("Sebastián Domínguez Quartet", "Jan 22 · $700 MXN"), "master-class-2027": ("Master Class · Armonía Modal", "Jan 19 · Free")},
+}
+def tickets_html(lang):
+    T = TICKET_T[lang]; base = "/en" if lang == "en" else ""
+    cards = []
+    for slug in ["master-class-2027", "musica-viva-2027", "sunset-set-2027", "sebastian-dominguez-2027"]:
+        qr, _ = BUY_QR[slug]
+        name, when = TICKET_INFO[lang][slug]
+        cta = T["cta_free"] if slug == "master-class-2027" else T["cta"]
+        cards.append(f'<figure class="ticket"><a class="qr" href="{base}/{slug}/"><img src="{qr}" alt="{T["alt"]} {html.escape(name)}" loading="lazy" width="200" height="200"></a>'
+                     f'<figcaption><b>{html.escape(name)}</b><span>{when}</span><a class="btn" href="{base}/{slug}/">{cta}</a></figcaption></figure>')
+    return (f'<section class="wrap rv" id="boletos" style="padding-top:30px;padding-bottom:30px"><p class="kicker">{T["kicker"]}</p><h2>{T["h2"]}</h2>'
+            f'<p>{T["p"]}</p><div class="tickets">' + "".join(cards) + '</div></section>')
+
 def home():
     cards = "".join(f"""<a class="box rv" href="/{e["slug"]}/" style="text-decoration:none;display:block">
 <p class="kicker">{e["kicker"]}</p><h3>{html.escape(e["t"])}</h3><p class="meta">{e["meta"]}</p></a>""" for e in EVENTS if False)
@@ -1155,12 +1188,7 @@ def home():
  <div><b>Jueves 21 de enero</b>The Sunset Set · cena 5:00 pm · concierto 6:00 pm · Letra CH, Cosalá</div>
  <div><b>Viernes 22 de enero</b>Sebastián Domínguez Quartet · cena 5:00 pm · concierto 6:00 pm · 4to Sentido</div>
 </div></section>
-<section class="wrap" style="padding-top:20px;padding-bottom:40px"><div class="split">
- <a class="box rv" href="/master-class-2027/" style="text-decoration:none"><p class="kicker">Gratis · 19 ene</p><h3>Master Class</h3><p class="meta">Armonía Modal · La Puerta Azul</p></a>
- <a class="box rv" href="/musica-viva-2027/" style="text-decoration:none"><p class="kicker">20 ene · $250 MXN</p><h3>Música Viva</h3><p class="meta">Sebastián, Pablo, Gilberto y Eleazar</p></a>
- <a class="box rv" href="/sunset-set-2027/" style="text-decoration:none"><p class="kicker">21 ene · $700 MXN</p><h3>The Sunset Set</h3><p class="meta">Cena de gala · Letra CH, Cosalá</p></a>
- <a class="box rv" href="/sebastian-dominguez-2027/" style="text-decoration:none"><p class="kicker">22 ene · $700 MXN</p><h3>Sebastián Domínguez</h3><p class="meta">Quartet · 4to Sentido</p></a>
-</div></section>
+{tickets_html("es")}
 <section class="wrap rv" style="padding-top:30px;padding-bottom:10px"><p class="kicker">Cuatro momentos</p><h2>Un disco por noche</h2>
 <div class="logos">
  <div class="logo-card disc"><div class="lg">{kit("azul_disco_dia.svg","19 de enero · día")}</div><p>19 ene · Master Class · día</p></div>
@@ -1176,7 +1204,7 @@ def home():
 </div></section>
 """
     body = ('<div class="pz-stage" aria-hidden="true"><img class="pz-bg" src="/assets/kit/azul_hero_completo.webp" alt="" style="object-fit:contain;object-position:right center;opacity:.35"></div>\n' + body)
-    return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body, extra=PZ_CSS, desc="Cuatro noches de jazz en Ajijic, Jalisco, del 19 al 22 de enero de 2027.", jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
+    return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body, extra=PZ_CSS+TICKET_CSS, desc="Cuatro noches de jazz en Ajijic, Jalisco, del 19 al 22 de enero de 2027.", jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
 
 def home_en():
     body = f"""
@@ -1206,12 +1234,7 @@ def home_en():
  <div><b>Thursday, January 21</b>The Sunset Set · dinner 5:00 pm · concert 6:00 pm · Letra CH, Cosalá</div>
  <div><b>Friday, January 22</b>Sebastián Domínguez Quartet · dinner 5:00 pm · concert 6:00 pm · 4to Sentido</div>
 </div></section>
-<section class="wrap" style="padding-top:20px;padding-bottom:40px"><div class="split">
- <a class="box rv" href="/en/master-class-2027/" style="text-decoration:none"><p class="kicker">Free · Jan 19</p><h3>Master Class</h3><p class="meta">Armonía Modal · La Puerta Azul</p></a>
- <a class="box rv" href="/en/musica-viva-2027/" style="text-decoration:none"><p class="kicker">Jan 20 · $250 MXN</p><h3>Música Viva</h3><p class="meta">Sebastián, Pablo, Gilberto and Eleazar</p></a>
- <a class="box rv" href="/en/sunset-set-2027/" style="text-decoration:none"><p class="kicker">Jan 21 · $700 MXN</p><h3>The Sunset Set</h3><p class="meta">Gala dinner · Letra CH, Cosalá</p></a>
- <a class="box rv" href="/en/sebastian-dominguez-2027/" style="text-decoration:none"><p class="kicker">Jan 22 · $700 MXN</p><h3>Sebastián Domínguez</h3><p class="meta">Quartet · 4to Sentido</p></a>
-</div></section>
+{tickets_html("en")}
 <section class="wrap rv" style="padding-top:30px;padding-bottom:10px"><p class="kicker">Four moments</p><h2>One record per night</h2>
 <div class="logos">
  <div class="logo-card disc"><div class="lg">{kit("azul_disco_dia.svg","January 19 · day")}</div><p>Jan 19 · Master Class · day</p></div>
@@ -1227,7 +1250,7 @@ def home_en():
 </div></section>
 """
     body = ('<div class="pz-stage" aria-hidden="true"><img class="pz-bg" src="/assets/kit/azul_hero_completo.webp" alt="" style="object-fit:contain;object-position:right center;opacity:.35"></div>\n' + body)
-    return page("International Jazz Musicians Meeting 2027", "encuentro", body, extra=PZ_CSS,
+    return page("International Jazz Musicians Meeting 2027", "encuentro", body, extra=PZ_CSS+TICKET_CSS,
                 desc="Four nights of jazz in Ajijic, Jalisco, January 19 to 22, 2027.", lang="en", cur="/",
                 jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/en/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
 
