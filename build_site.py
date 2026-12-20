@@ -417,7 +417,7 @@ EVENTS = [
       tag="Música original, una sola noche, irrepetible.", mp=MP_MUSICA, flyer="flyer-musica-viva.jpg",
       cta="Comprar boletos · pagar con Mercado Pago", extra="Venta de boletos en Mia's Boutique y en línea · Informes · WhatsApp 33 51 22 14 00"),
  dict(slug="sunset-set-2027", theme="sunset", start="2027-01-21T18:00-06:00", end="2027-01-21T21:00-06:00", venue="Letra CH", street="Cosalá", price_num=700, kicker="Jueves 21 · Enero 2027", t="The Sunset Set",
-      meta="Cena 5:00 pm · Concierto 6:00 pm<br>Letra CH · Cosalá", price="$700 MXN · incluye cena y concierto",
+      meta="Cena 5:00 pm · Concierto 6:00 pm<br>Letra CH · San Juan Cosalá", price="$700 MXN · incluye cena y concierto",
       lineup=["Eleazar Soto Quartet","Cena de gala","Concierto en vivo"],
       tag="One night, one sunset, never repeated. Aforo limitado.", mp=MP_SUNSET, flyer="flyer-sunset-set.jpg",
       cta="Comprar boletos · pagar con Mercado Pago", extra="Boletos en La Letra CH y en línea · Reserva tu mesa al 33 51 22 14 00 · Asientos limitados"),
@@ -501,14 +501,14 @@ POSTER = {
     stage="sunset", plain=True, kicker="Letra CH presenta · Música Viva 2027",
     h1="The Sunset Set", sub="Eleazar Soto Quartet",
     tag="One night · One sunset · Never repeated",
-    facts=[("Jueves 21 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("Letra CH · Cosalá, Ajijic", "Asientos limitados")],
+    facts=[("Jueves 21 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("Letra CH · San Juan Cosalá, Ajijic", "Asientos limitados")],
     price="$700", price_note="MXN · incluye cena y concierto",
     buy_note="Boletos en La Letra CH y en línea · Asientos limitados",
     phone="33 51 22 14 00", phone_href="tel:+523351221400",
     photo="/assets/photos/eleazar-color.jpg", photo_alt="Eleazar Soto con saxofón",
     seal=None, sun=True, logo=("/assets/kit/letra_ch_color.png", "Letra CH"),
     program=[("Cena de gala", "5:00 pm", "Cena incluida con tu boleto."), ("Concierto en vivo", "6:00 pm", "Eleazar Soto Quartet, en vivo, una sola noche.")],
-    org_label="Sede: Letra CH", org_text="Letra CH · Cosalá, Ajijic, Jalisco. Reserva tu mesa al 33 51 22 14 00.",
+    org_label="Sede: Letra CH", org_text="Letra CH · San Juan Cosalá, Ajijic, Jalisco. Reserva tu mesa al 33 51 22 14 00.",
     faq_buy="Compra directamente en rezzonante.com. Reserva tu mesa al 33 51 22 14 00.",
   ),
   "sebastian-dominguez-2027": dict(
@@ -875,7 +875,7 @@ BP_DESC = {
  "es": {
   "master-class-2027": "Herramientas para la construcción de un pensamiento libre en la composición e interpretación.",
   "musica-viva-2027": "Un concierto estelar con la música de los participantes del Encuentro: música original, producida en el Lago de Chapala, en la residencia La Puerta Azul.",
-  "sunset-set-2027": "Lo más bello, sofisticado y fino del jazz: su tradición y su esencia, sobre un escenario bañado por el atardecer de San Juan Cosalá, con la vista del Lago de Chapala. Disfruta la cena concierto.",
+  "sunset-set-2027": "Concierto en Letra CH, San Juan Cosalá: lo más bello, sofisticado y fino del jazz, con su tradición y su esencia, sobre un escenario bañado por el atardecer y la vista del Lago de Chapala. Disfruta la cena concierto.",
   "sebastian-dominguez-2027": "Una cena y un concierto con el Sebastián Domínguez Quartet en 4to Sentido, en un escenario cálido de San Antonio Tlayacapan. Una sola noche.",
  },
  "en": {
@@ -1001,7 +1001,7 @@ EN_EVENT = {
  "sunset-set-2027": dict(
    kicker="Letra CH presents · Música Viva 2027", sub="Eleazar Soto Quartet",
    tag="One night · One sunset · Never repeated",
-   facts=[("Thursday, January 21", "Dinner 5:00 pm · Concert 6:00 pm"), ("Letra CH · Cosalá, Ajijic", "Limited seating")],
+   facts=[("Thursday, January 21", "Dinner 5:00 pm · Concert 6:00 pm"), ("Letra CH · San Juan Cosalá, Ajijic", "Limited seating")],
    price_title="Ticket", price="$700", price_note="MXN · includes dinner and concert",
    buy_note="Tickets at La Letra CH and online · Limited seating",
    faq_buy="Buy directly at rezzonante.com. Reserve your table at 33 51 22 14 00.",
@@ -1178,7 +1178,7 @@ def event_page(e):
     extra = f'<p class="small" style="margin-top:14px;opacity:.8;font-size:14px">{e["extra"]}</p>' if e["extra"] else ""
     portrait = ""
     org_map = {
-      "musica-viva-2027": ('/assets/kit/lagosuena_emblema.png', 'El Lago Suena · Sede: La Puerta Azul'),
+      "musica-viva-2027": ('/assets/kit/puerta_azul_azul_completo.png', 'Sede: La Puerta Azul'),
       "sebastian-dominguez-2027": ('/assets/kit/4to_sentido.png', 'Sede: 4to Sentido Restaurant'),
       "sunset-set-2027": ('/assets/kit/letra_ch_color.png', 'Sede: Letra CH'),
       "master-class-2027": ('/assets/kit/puerta_azul_azul_completo.png', 'Sede: La Puerta Azul'),
@@ -1249,7 +1249,7 @@ def tickets_html(lang):
         name, when = TICKET_INFO[lang][slug]
         cta = T["cta_free"] if slug == "master-class-2027" else T["cta"]
         cards.append(f'<figure class="ticket"><a class="qr" href="{base}/{slug}/"><img src="{qr}" alt="{T["alt"]} {html.escape(name)}" loading="lazy" width="200" height="200"></a>'
-                     f'<figcaption><b>{html.escape(name)}</b><span>{when}</span><a class="btn" href="{base}/{slug}/">{cta}</a></figcaption></figure>')
+                     f'<figcaption><b>{html.escape(name)}</b><span>{when}</span><span style="display:block;margin:8px 0 12px;opacity:.9;font-size:15px;line-height:1.5">{html.escape(BP_DESC[lang][slug])}</span><a class="btn" href="{base}/{slug}/">{cta}</a></figcaption></figure>')
     return (f'<section class="wrap rv" id="boletos" style="padding-top:30px;padding-bottom:30px"><p class="kicker">{T["kicker"]}</p><h2>{T["h2"]}</h2>'
             f'<p>{T["p"]}</p><div class="tickets">' + "".join(cards) + '</div></section>')
 
@@ -1284,13 +1284,6 @@ def home():
  <a class="prog-link" href="/sebastian-dominguez-2027/"><div><b>Viernes 22 de enero</b>Sebastián Domínguez Quartet · cena 5:00 pm · concierto 6:00 pm · 4to Sentido</div><span class="prog-go">Ver actividad →</span></a>
 </div></section>
 {tickets_html("es")}
-<section class="wrap rv" style="padding-top:30px;padding-bottom:10px"><p class="kicker">Cuatro momentos</p><h2>Un disco por noche</h2>
-<div class="logos">
- <div class="logo-card disc"><div class="lg">{kit("azul_disco_dia.svg","19 de enero · día")}</div><p>19 ene · Master Class · día</p></div>
- <div class="logo-card disc"><div class="lg">{kit("azul_disco_tarde.svg","20 de enero · tarde")}</div><p>20 ene · Música Viva · tarde</p></div>
- <div class="logo-card disc"><div class="lg">{kit("color_disco_tarde.svg","21 de enero · atardecer")}</div><p>21 ene · The Sunset Set · atardecer</p></div>
- <div class="logo-card disc"><div class="lg">{kit("color_disco_noche.svg","22 de enero · noche")}</div><p>22 ene · Sebastián Domínguez · noche</p></div>
-</div></section>
 <section class="wrap rv" style="padding-top:30px;padding-bottom:60px"><p class="kicker">Aliados y proyectos</p><h2>Quiénes nos acompañan</h2>
 <div class="logos">
  <a class="logo-card" href="/producciones/"><div class="lg"><img src="/assets/site/ciclo-jazz-2026.png" alt="Ciclo Internacional de Jazz El Lago Suena 2026" loading="lazy"></div><p>Historia · El Lago Suena 2026</p></a>
@@ -1331,13 +1324,6 @@ def home_en():
  <a class="prog-link" href="/en/sebastian-dominguez-2027/"><div><b>Friday, January 22Sebastián Domínguez Quartet · dinner 5:00 pm · concert 6:00 pm · 4to Sentido</div><span class="prog-go">View event →</span></a>
 </div></section>
 {tickets_html("en")}
-<section class="wrap rv" style="padding-top:30px;padding-bottom:10px"><p class="kicker">Four moments</p><h2>One record per night</h2>
-<div class="logos">
- <div class="logo-card disc"><div class="lg">{kit("azul_disco_dia.svg","January 19 · day")}</div><p>Jan 19 · Master Class · day</p></div>
- <div class="logo-card disc"><div class="lg">{kit("azul_disco_tarde.svg","January 20 · afternoon")}</div><p>Jan 20 · Música Viva · afternoon</p></div>
- <div class="logo-card disc"><div class="lg">{kit("color_disco_tarde.svg","January 21 · sunset")}</div><p>Jan 21 · The Sunset Set · sunset</p></div>
- <div class="logo-card disc"><div class="lg">{kit("color_disco_noche.svg","January 22 · night")}</div><p>Jan 22 · Sebastián Domínguez · night</p></div>
-</div></section>
 <section class="wrap rv" style="padding-top:30px;padding-bottom:60px"><p class="kicker">Partners and projects</p><h2>Who supports us</h2>
 <div class="logos">
  <a class="logo-card" href="/en/producciones/"><div class="lg"><img src="/assets/site/ciclo-jazz-2026.png" alt="International Jazz Cycle El Lago Suena 2026" loading="lazy"></div><p>History · El Lago Suena 2026</p></a>
@@ -1450,10 +1436,10 @@ TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spa
 SYNOPSIS = {
  "master-class-2027": {"es": "Una clase abierta para músicos y estudiantes de la Ribera de Chapala sobre cómo construir un pensamiento libre en la composición y la interpretación.",
                         "en": "An open class for musicians and music students from the Chapala Lakeshore on how to build free thinking in composition and performance."},
- "musica-viva-2027": {"es": "Música original nacida en nuestra comunidad: melodías que surgen de la Ribera de Chapala y se comparten en La Puerta Azul, en Ajijic. Un concierto de sobremesa para escuchar la belleza de lo que creamos aquí.",
-                       "en": "Original music born in our community: melodies that grow out of the Chapala Lakeshore and are shared at La Puerta Azul in Ajijic. An afternoon concert to hear the beauty of what we create here."},
- "sunset-set-2027": {"es": "Jazz al atardecer frente al lago, con swing, baladas y cena en San Juan Cosalá. Una noche para quedarse hasta el final.",
-                       "en": "Jazz at sunset by the lake, with swing, ballads and dinner in San Juan Cosalá. A night to stay for until the end."},
+ "musica-viva-2027": {"es": "Concierto de música original, creada y tocada aquí, en la Ribera de Chapala. En La Puerta Azul, en Ajijic, escucharás melodías que nacen de nuestra comunidad, con la libertad creativa de la improvisación y la intimidad de un concierto que muestra lo que este lugar crea.",
+                       "en": "A concert of original music, created and performed here on the Chapala Lakeshore. At La Puerta Azul in Ajijic, you will hear melodies born in our community, shaped by the creative freedom of improvisation and the intimacy of a live performance that shows what this place creates."},
+ "sunset-set-2027": {"es": "Concierto de jazz al atardecer en Letra CH, San Juan Cosalá, frente al Lago de Chapala: swing, baladas y cena concierto. Una noche para quedarse hasta el final.",
+                       "en": "A jazz concert at sunset at Letra CH in San Juan Cosalá, facing Lake Chapala: swing, ballads and dinner concert. A night to stay for until the end."},
  "sebastian-dominguez-2027": {"es": "Un cuarteto que convierte el jazz en espectáculo, con arreglos vibrantes y momentos de sorpresa. Cena con concierto en 4to Sentido, en San Antonio Tlayacapan.",
                        "en": "A quartet that turns jazz into a show, with vibrant arrangements and surprises. Dinner and concert at 4to Sentido in San Antonio Tlayacapan."},
 }
@@ -1472,8 +1458,8 @@ HOME_INTRO = {
     ("Pablo Loaiza", "en"): "Drummer, composer and educator from Costa Rica, based in Mexico City. He leads the Pablo Loaiza Trio and Quartet and is a member of Los Pablos. He released Unicornios Violeta (2024). He appears on El Instante Azul (2026).",
     ("Eleazar Soto", "es"): "Saxofonista, compositor y productor. Por más de ocho años ha producido conciertos, encuentros y festivales en la Ribera de Chapala, con artistas de 16 países. Ha participado en la grabación de 4 producciones con composiciones propias. Participa en El Instante Azul (2026).",
     ("Eleazar Soto", "en"): "Saxophonist, composer and producer. For over eight years he has produced concerts, gatherings and festivals on the Chapala Lakeshore, with artists from 16 countries. He has taken part in recording 4 productions with his own compositions. He appears on El Instante Azul (2026).",
-    ("Gilberto Ríos", "es"): "Bajista y compositor de la Ribera de Chapala, en jazz, jazz flamenco y fusión. Publicó El Paisajista (2025). Participa en El Instante Azul (2026).",
-    ("Gilberto Ríos", "en"): "Bassist and composer from the Chapala Lakeshore, working in jazz, flamenco jazz and fusion. He released El Paisajista (2025). He appears on El Instante Azul (2026).",
+    ("Gilberto Ríos", "es"): "Bajista, contrabajista y compositor de la Ribera de Chapala, con trabajo en jazz, jazz flamenco y fusión. Compone y produce su propia música: publicó El Paisajista (2025), grabado en Loft Studio, Ajijic, con Tzintzuni Varela, Eleazar Soto, Christian Jiménez y Guillermo Núñez. Lidera el Gil Rios 4tet, con temas como «Dista un pensamiento», y participa en El Instante Azul (2026).",
+    ("Gilberto Ríos", "en"): "Bassist, double bassist and composer from the Chapala Lakeshore, working in jazz, flamenco jazz and fusion. He composes and produces his own music: he released El Paisajista (2025), recorded at Loft Studio in Ajijic with Tzintzuni Varela, Eleazar Soto, Christian Jiménez and Guillermo Núñez. He leads the Gil Rios 4tet, with tracks such as “Dista un pensamiento,” and appears on El Instante Azul (2026).",
 }
 
 def prog_art(body):
@@ -1496,6 +1482,53 @@ def _intro_for(name, lang):
             return b["intro"]
     return ""
 
+ALLIES_CARDS = {
+ "es": [
+  ("/assets/kit/puerta_azul_azul_completo.png", "La Puerta Azul", "Sede · Música Viva y Master Class"),
+  ("/assets/kit/letra_ch_color.png", "Letra CH", "Sede · The Sunset Set, San Juan Cosalá"),
+  ("/assets/kit/4to_sentido.png", "4to Sentido", "Sede · Sebastián Domínguez Quartet"),
+  (None, "Sonido ideal", "Sonido para el Encuentro"),
+  (None, "Lakeside NEWS", "Patrocinador"),
+  ("/assets/site/ciclo-jazz-2026.png", "Ciclo Internacional de Jazz El Lago Suena 2026", "Historia · El Lago Suena 2026"),
+  ("/assets/site/juntos-lago-suene.png", "Juntos hacemos que el Lago suene", "Juntos hacemos que el Lago suene"),
+  ("/assets/site/speakeasy.png", "Lakeside Speakeasy", "Lakeside Speakeasy"),
+ ],
+}
+ALLIES_CARDS["en"] = [
+  ("/assets/kit/puerta_azul_azul_completo.png", "La Puerta Azul", "Venue · Música Viva and Master Class"),
+  ("/assets/kit/letra_ch_color.png", "Letra CH", "Venue · The Sunset Set, San Juan Cosalá"),
+  ("/assets/kit/4to_sentido.png", "4to Sentido", "Venue · Sebastián Domínguez Quartet"),
+  (None, "Sonido ideal", "Sound for the Encounter"),
+  (None, "Lakeside NEWS", "Sponsor"),
+  ("/assets/site/ciclo-jazz-2026.png", "International Jazz Cycle El Lago Suena 2026", "History · El Lago Suena 2026"),
+  ("/assets/site/juntos-lago-suene.png", "Juntos hacemos que el Lago suene", "Juntos hacemos que el Lago suene"),
+  ("/assets/site/speakeasy.png", "Lakeside Speakeasy", "Lakeside Speakeasy"),
+]
+
+def allies_html(lang):
+    cards = []
+    for src, name, label in ALLIES_CARDS[lang]:
+        if src:
+            lg = f'<img src="{src}" alt="{html.escape(name)}" loading="lazy">'
+        else:
+            lg = f'<span style="font-family:Georgia,serif;font-size:26px;line-height:1.1">{html.escape(name)}</span>'
+        cards.append(f'<div class="logo-card"><div class="lg">{lg}</div><p>{html.escape(label)}</p></div>')
+    return '<div class="logos">' + "".join(cards) + '</div>'
+
+def replace_allies(text, lang):
+    kicker = "Aliados y proyectos" if lang == "es" else "Partners and projects"
+    pat = re.compile(r'(<p class="kicker">' + kicker + r'</p><h2>[^<]*</h2>\n)<div class="logos">.*?</div></section>', re.S)
+    new, k = pat.subn(lambda m: m.group(1) + allies_html(lang) + '</section>', text, count=1)
+    assert k == 1, kicker
+    return new
+
+def buy_allies(slug, lang):
+    org = {"musica-viva-2027": 0, "master-class-2027": 0, "sunset-set-2027": 1, "sebastian-dominguez-2027": 2}[slug]
+    sede = ALLIES_CARDS[lang][org]
+    lab = ("Sede: " if lang == "es" else "Venue: ") + sede[1]
+    venue = f'<div class="logos" style="margin-top:18px"><div class="logo-card"><div class="lg"><img src="{sede[0]}" alt="{html.escape(sede[1])}" loading="lazy"></div><p>{html.escape(lab)}</p></div></div>'
+    return venue
+
 def home_bios(text, lang):
     for name in ["Sebastián Domínguez", "Pablo Loaiza", "Eleazar Soto", "Gilberto Ríos"]:
         intro = _intro_for(name, lang)
@@ -1511,6 +1544,8 @@ def finish_page(text, slug, lang):
     sb = synopsis_block(slug, lang)
     if sb:
         text = text.replace('<div class="bp-meta">', sb + '<div class="bp-meta">', 1)
+    if '<div class="bp-foot">' in text:
+        text = text.replace('<div class="bp-foot">', buy_allies(slug, lang) + '<div class="bp-foot">', 1)
     blk = artist_block(slug, lang)
     if blk:
         text = text.replace('<div class="bp-foot">', blk + '<div class="bp-foot">', 1)
@@ -1686,8 +1721,8 @@ write("producciones/index.html", prod_page("es"))
 write("estudio/index.html", estudio_page("es"))
 write("en/estudio/index.html", estudio_page("en"))
 write("en/producciones/index.html", prod_page("en"))
-write("index.html", home_bios(home(), "es"))
-write("en/index.html", home_bios(home_en(), "en"))
+write("index.html", home_bios(replace_allies(home(), "es"), "es"))
+write("en/index.html", home_bios(replace_allies(home_en(), "en"), "en"))
 for e in EVENTS:
     write(f"{e['slug']}/index.html", finish_page(event_page(e), e["slug"], "es"))
 for e in EVENTS:
