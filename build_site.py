@@ -350,7 +350,7 @@ def nav():
 
 def footer():
     return f"""<footer id="contacto">4º ENCUENTRO INTERNACIONAL DE MÚSICOS DE JAZZ · AJIJIC, JALISCO<br>
-Organiza Rezzonante Producciones · <a href="{WA_STUDIO}">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com</footer>"""
+Organiza Rezzonante Producciones · <a href="{WA_STUDIO}">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com · <a href="https://www.instagram.com/rezzonante">Instagram</a> · <a href="https://www.facebook.com/rezzonantemusic">Facebook</a></footer>"""
 
 def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png", jsonld=None, extra=""):
     T = THEMES[theme]
