@@ -898,7 +898,7 @@ def buy_page(e):
 <main class="bp"><div class="bp-in">
  <p class="bp-eyebrow">{html.escape(P["kicker"])}</p>
  <h1>{html.escape(P["h1"])}<br>{html.escape(P["sub"])}</h1>
- <p class="bp-desc">{html.escape(DESC)}</p>
+ <p class="bp-desc">{html.escape(DESC)}</p>{venue_block(e["slug"], "es")}
  <p class="bp-help">Compra solo en rezzonante.com o por WhatsApp al 33 51 22 14 00.</p>
  <div class="bp-meta">{meta_rows}</div>
  <hr>
@@ -942,7 +942,7 @@ def buy_page(e):
 <main class="bp"><div class="bp-in">
  <p class="bp-eyebrow">{html.escape(P["kicker"])}</p>
  <h1>{html.escape(P["h1"])}<br>{html.escape(P["sub"])}</h1>
- <p class="bp-desc">{html.escape(DESC)}</p>
+ <p class="bp-desc">{html.escape(DESC)}</p>{venue_block(e["slug"], "es")}
  <p class="bp-help">Compra solo en rezzonante.com o por WhatsApp al 33 51 22 14 00.</p>
  <div class="bp-meta">{meta_rows}</div>
  <hr>
@@ -1012,6 +1012,16 @@ EN_EVENT = {
    program=[], start_line="", cta="Confirm my spot", wa_en="Welcome to the Armonía Modal Master Class!", wa_phrase="the Armonía Modal Master Class"),
 }
 
+VENUE_BLOCK = {
+  "es": "Cae el atardecer en San Antonio Tlayacapan. Se sirve la cena y el cuarteto empieza a tocar: un concierto de jazz para escuchar con calma, con el mismo ritmo de la conversación en la mesa. Chulavista 89.",
+  "en": "The sun sets over San Antonio Tlayacapan. Dinner is served and the quartet begins to play: a jazz concert to listen to calmly, with the same rhythm as conversation at the table. Chulavista 89.",
+}
+
+def venue_block(slug, lang):
+    if slug != "sebastian-dominguez-2027":
+        return ""
+    return f'<p class="bp-desc bp-venue">{html.escape(VENUE_BLOCK[lang])}</p>'
+
 def buy_page_en(e):
     P = POSTER[e["slug"]]
     E = EN_EVENT[e["slug"]]
@@ -1040,7 +1050,7 @@ def buy_page_en(e):
 <main class="bp"><div class="bp-in">
  <p class="bp-eyebrow">{html.escape(E["kicker"])}</p>
  <h1>{html.escape(P["h1"])}<br>{html.escape(E["sub"])}</h1>
- <p class="bp-desc">{html.escape(DESC)}</p>
+ <p class="bp-desc">{html.escape(DESC)}</p>{venue_block(e["slug"], "en")}
  <p class="bp-help">Buy only at rezzonante.com or on WhatsApp at 33 51 22 14 00.</p>
  <div class="bp-meta">{meta_rows}</div>
  <hr>
@@ -1077,7 +1087,7 @@ def buy_page_en(e):
 <main class="bp"><div class="bp-in">
  <p class="bp-eyebrow">{html.escape(E["kicker"])}</p>
  <h1>{html.escape(P["h1"])}<br>{html.escape(E["sub"])}</h1>
- <p class="bp-desc">{html.escape(DESC)}</p>
+ <p class="bp-desc">{html.escape(DESC)}</p>{venue_block(e["slug"], "en")}
  <p class="bp-help">Buy only at rezzonante.com or on WhatsApp at 33 51 22 14 00.</p>
  <div class="bp-meta">{meta_rows}</div>
  <hr>
