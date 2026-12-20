@@ -1361,6 +1361,22 @@ ARTIST_BIO = {
            "In 2015 he received the Jóvenes Creadores composition grant from FONCA (INBAL).",
            "Teaches classes and workshops, such as at the JazzUV Seminar 2026.",
            "As a leader he recorded Retornos (2020) and Síntesis (2025). He has also collaborated on Deingo with DUMA Quartet (2015), Ríos with Luz Varela (2022), Live at Milano Jazz Club with DUMA Quartet (2024) and El instante azul (2026). He is the author of the Libro de Armonía Modal (2025)."]),
+ },
+ "musica-viva-2027": {
+  "es": dict(name="Pablo Loaiza", role="Batería",
+    intro="Baterista, compositor y docente costarricense, radicado en la Ciudad de México. Activo en la escena del jazz y la música improvisada, con presencia en México, Costa Rica y la Ribera de Chapala.",
+    items=["Estudió en la Universidad Nacional de Costa Rica (UNA), con licenciatura en percusión clásica y educación musical. Se dedica de lleno al jazz desde 2015.",
+           "Ha tocado con músicos como Eddie Moore, Josh Quinlan, Itamar Borochov, Kenneth Dahl Knudsen, Yotam Silverstein, Leslie Smith y Tom Kessler.",
+           "Combina conciertos y giras en foros como El Sótano, Amón Solar y Jazzatlán Capital, con presentaciones en Ajijic y clases de batería.",
+           "Lidera el Pablo Loaiza Trío y Cuarteto, y forma parte de Los Pablos, trío de jazz original con Pablo Castro (piano) y Pablo Flores (contrabajo).",
+           "Grabaciones: Película Imaginaria (su cuarto álbum personal) y Bestias catalogadas, seis composiciones grabadas en vivo sin overdubs."]),
+  "en": dict(name="Pablo Loaiza", role="Drums",
+    intro="Drummer, composer and educator from Costa Rica, based in Mexico City. Active in the jazz and improvised music scene, with a presence in Mexico, Costa Rica and the Chapala Lakeshore.",
+    items=["Studied at the Universidad Nacional de Costa Rica (UNA), with a degree in classical percussion and music education. He has devoted himself fully to jazz since 2015.",
+           "Has played with musicians such as Eddie Moore, Josh Quinlan, Itamar Borochov, Kenneth Dahl Knudsen, Yotam Silverstein, Leslie Smith and Tom Kessler.",
+           "Combines concerts and tours at venues such as El Sótano, Amón Solar and Jazzatlán Capital, with performances in Ajijic and drum lessons.",
+           "Leads the Pablo Loaiza Trio and Quartet, and is a member of Los Pablos, an original jazz trio with Pablo Castro (piano) and Pablo Flores (double bass).",
+           "Recordings: Película Imaginaria (his fourth personal album) and Bestias catalogadas, six compositions recorded live without overdubs."]),
  }
 }
 
