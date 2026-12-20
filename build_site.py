@@ -94,6 +94,30 @@ ART_CSS_PLACEHOLDER
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 """
 
+SCENE_CSS = """
+.scene-box{position:relative;width:100%;aspect-ratio:1074/620;overflow:visible}
+.el{position:absolute;transform:translate3d(calc(var(--mx,0)*var(--dep)*-26px),calc(var(--my,0)*var(--dep)*-18px + var(--sy,0)*var(--dep)*-40px),0);transition:transform .7s cubic-bezier(.2,.7,.2,1);outline:none;cursor:pointer}
+.el-in{animation:rise 1s cubic-bezier(.2,.7,.2,1) var(--d) both}
+.el-idle{animation:bob calc(5s + var(--dep)*1.6s) ease-in-out infinite alternate;transition:transform .5s ease,filter .5s ease}
+.el svg{display:block;width:100%;height:auto;overflow:visible}
+.el:hover .el-idle,.el:focus-visible .el-idle{transform:scale(1.08) rotate(-2deg);filter:drop-shadow(0 16px 22px rgba(0,0,0,.28))}
+.el:focus-visible{outline:2px dashed var(--acc);outline-offset:6px}
+.el.play .el-idle{animation:pulse .9s ease-out}
+.el .tag{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,100%) translateY(4px);white-space:nowrap;font-size:12px;letter-spacing:.06em;background:var(--acc);color:var(--accTxt);padding:6px 12px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;font-family:Arial,sans-serif}
+.el:hover .tag,.el:focus-visible .tag,.el.play .tag{opacity:1;transform:translate(-50%,100%)}
+.el[data-name="disco"]:hover .el-idle{animation-play-state:paused}
+@keyframes rise{from{opacity:0;transform:translateY(60px) rotate(-6deg) scale(.92)}to{opacity:1;transform:none}}
+@keyframes bob{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+@keyframes pulse{0%{transform:scale(1)}30%{transform:scale(1.12) rotate(-3deg)}60%{transform:scale(.98) rotate(2deg)}100%{transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.logo-card.disc:hover .el-idle,.logo-card.disc:hover svg{animation:spin 6s linear infinite}
+.disc svg{transition:transform .6s ease}
+.hero-scene{box-shadow:none!important;background:none!important;animation:none!important;overflow:visible!important}
+.scene-hint{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-top:10px;font-family:Arial,sans-serif}
+@media (prefers-reduced-motion:reduce){.el-in,.el-idle,.el.play .el-idle{animation:none!important}.el{transition:none}}
+@media (hover:none){.el .tag{display:none}}
+"""
+
 LOGO_CSS = """
 .logos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:30px}
 .logo-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:18px;transition:transform .35s ease,box-shadow .35s ease;text-decoration:none}
@@ -116,6 +140,26 @@ LOGO_CSS = """
 """
 
 SCRIPT = """<script>document.documentElement.classList.add('js');
+(function(){
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('.scene-box').forEach(sc=>{
+   sc.addEventListener('pointermove',e=>{ if(reduce) return; const r=sc.getBoundingClientRect();
+     const mx=((e.clientX-r.left)/r.width)-.5, my=((e.clientY-r.top)/r.height)-.5;
+     sc.style.setProperty('--mx',mx.toFixed(3)); sc.style.setProperty('--my',my.toFixed(3)); });
+   sc.addEventListener('pointerleave',()=>{ sc.style.setProperty('--mx',0); sc.style.setProperty('--my',0); });
+   sc.querySelectorAll('.el').forEach(el=>{
+     const go=()=>{ el.classList.remove('play'); void el.offsetWidth; el.classList.add('play');
+       const t=document.getElementById('quienes'); if(t && el.dataset.name!=='disco') t.scrollIntoView({behavior:reduce?'auto':'smooth'}); };
+     el.addEventListener('click',go);
+     el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
+   });
+ });
+ let ticking=false;
+ window.addEventListener('scroll',()=>{ if(ticking||reduce) return; ticking=true;
+   requestAnimationFrame(()=>{ const y=Math.min(1,window.scrollY/900);
+     document.querySelectorAll('.scene-box').forEach(sc=>sc.style.setProperty('--sy',y.toFixed(3)));
+     ticking=false; }); },{passive:true});
+})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>"""
 
@@ -179,6 +223,50 @@ def art_master(t):
 
 ART = {"musica": art_musica, "sunset": art_sunset, "sebas": art_sebas, "master": art_master}
 
+# Cada elemento del kit es un SVG independiente, con su propia animación e interacción.
+# l,t,w: posición y ancho en % de la escena; d: profundidad de parallax; e: retraso de entrada (s)
+SCENE_SPEC = {
+ "encuentro": [
+   ("disco", "azul_disco_tarde", 25, 14, 52, .25, 0.0, "Encuentro 2027 · el lago al atardecer"),
+   ("contrabajo", "azul_contrabajo", 4, 0, 27, .9, .15, "Gilberto Ríos · contrabajo"),
+   ("guitarra", "azul_guitarra", 74, 10, 22, .8, .30, "Sebastián Domínguez · guitarra"),
+   ("saxofon", "azul_saxofon", 36, 4, 30, 1.2, .10, "Eleazar Soto · saxofón"),
+   ("bateria", "azul_bateria", 44, 72, 26, .6, .40, "Pablo Loaiza · batería"),
+   ("partitura_A7", "azul_partitura_A7", 0, 80, 16, 1.4, .55, "Acorde A7(♭13)"),
+   ("partitura_Db7_Fm11", "azul_partitura_Db7_Fm11", 70, 0, 28, 1.3, .60, "Acordes Db7(♯9 ♭13) · F♯m11(♭5)"),
+ ],
+ "sunset": [
+   ("disco", "color_disco_tarde", 25, 14, 52, .25, 0.0, "The Sunset Set · atardecer"),
+   ("contrabajo", "color_contrabajo", 4, 0, 27, .9, .15, "Gilberto Ríos · contrabajo"),
+   ("guitarra", "color_guitarra", 74, 10, 22, .8, .30, "Sebastián Domínguez · guitarra"),
+   ("saxofon", "color_saxofon", 36, 4, 30, 1.2, .10, "Eleazar Soto · saxofón"),
+   ("bateria", "color_bateria", 44, 72, 26, .6, .40, "Pablo Loaiza · batería"),
+ ],
+ "noche": [
+   ("disco", "color_disco_noche", 25, 14, 52, .25, 0.0, "Sebastián Domínguez Quartet · noche"),
+   ("guitarra", "color_guitarra", 60, 8, 32, 1.0, .10, "Sebastián Domínguez · guitarra"),
+   ("contrabajo", "color_contrabajo", 6, 4, 24, .8, .25, "Gilberto Ríos · contrabajo"),
+   ("bateria", "color_bateria", 40, 74, 30, .6, .40, "Pablo Loaiza · batería"),
+   ("partitura_Db7_Fm11", "color_partitura_Db7_Fm11", 0, 0, 26, 1.3, .55, "Acordes Db7(♯9 ♭13) · F♯m11(♭5)"),
+ ],
+ "master": [
+   ("saxofon", "azul_saxofon", 30, 4, 40, 1.1, .05, "Eleazar Soto · saxofón"),
+   ("partitura_acorde", "azul_partitura_acorde", 0, 66, 34, 1.3, .35, "Acorde de la Master Class"),
+   ("disco", "azul_disco_dia", 66, 10, 34, .3, .20, "Master Class · día"),
+ ],
+}
+
+_el_n = [0]
+def scene(key, cls="scene"):
+    """Escena con cada instrumento como elemento individual: animación de entrada, flotación, parallax, hover y clic."""
+    rows = []
+    for name, file, l, t, w, depth, delay, label in SCENE_SPEC[key]:
+        _el_n[0] += 1
+        svg = kit(f"parts/{file}.svg", label)
+        rows.append(f'<div class="el" data-name="{name}" style="left:{l}%;top:{t}%;width:{w}%;--dep:{depth};--d:{delay}s;z-index:{int(depth*4)+1}{";pointer-events:none" if name=="disco" else ""}" tabindex="0" role="button" aria-label="{html.escape(label)}">'
+                    f'<div class="el-in"><div class="el-idle">{svg}</div></div><span class="tag">{html.escape(label)}</span></div>')
+    return f'<div class="{cls} scene-box" data-scene="{key}">' + "".join(rows) + '</div>'
+
 def vars_(t):
     return ":root{" + ";".join(f"--{k}:{v}" for k, v in t.items()) + "}"
 
@@ -200,7 +288,7 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 <meta name="theme-color" content="{THEMES['encuentro']['nav']}">
 <link rel="preconnect" href="https://mpago.la">
 {ld}
-<style>{vars_(THEMES["encuentro"])}{BASE}{ART_CSS}{LOGO_CSS}</style></head><body>
+<style>{vars_(THEMES["encuentro"])}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}</style></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 {nav()}
 <main id="contenido">{body}</main>
@@ -234,8 +322,8 @@ EVENTS = [
 
 def event_page(e):
     t = "encuentro"
-    hero_svg = {"musica-viva-2027":("azul_hero_completo.svg","Ilustración Música Viva"),"sunset-set-2027":("color_hero_atardecer.svg","Ilustración The Sunset Set"),"sebastian-dominguez-2027":("color_hero_noche.svg","Ilustración Sebastián Domínguez"),"master-class-2027":("azul_saxofon.svg","Ilustración Master Class")}[e["slug"]]
-    img = f'<div class="hero-img">{kit(hero_svg[0], hero_svg[1])}</div>'
+    scene_key = {"musica-viva-2027":"encuentro","sunset-set-2027":"sunset","sebastian-dominguez-2027":"noche","master-class-2027":"master"}[e["slug"]]
+    img = f'<div class="hero-img hero-scene">{scene(scene_key)}</div>'
     href = e["mp"] or WA_FLYER
     cta_label = e["cta"]
     e.setdefault("faq_buy", "Usa el botón de compra: el pago se procesa en Mercado Pago." if e["mp"] else "Confirma tu lugar escribiendo por WhatsApp; la entrada es libre.")
@@ -298,12 +386,12 @@ def home():
   <p style="margin-top:18px">Cuatro noches de jazz junto al Lago de Chapala: una master class, tres conciertos y una sola semana de música viva.</p>
   <div style="margin-top:26px"><a class="btn" href="#programa">Ver programa →</a> <a class="btn ghost" href="/producciones/" style="margin-left:10px">Producciones</a></div>
  </div>
- <div class="hero-img">{kit("azul_hero_completo.svg", "Ilustración Encuentro 2027")}</div>
+ <div class="hero-img hero-scene">{scene("encuentro")}</div>
 </div></section>
 <div class="marquee"><div>Master Class <span>✦</span> Música Viva <span>✦</span> The Sunset Set <span>✦</span> Sebastián Domínguez Quartet <span>✦</span> Recording Session <span>✦</span></div></div>
 <section class="wrap rv" aria-label="Cifras"><div class="stats">
 <div><b>135+</b><span>conciertos producidos</span></div><div><b>25+</b><span>años enseñando música</span></div><div><b>7</b><span>países en el escenario</span></div><div><b>8</b><span>temporadas de El Lago Suena</span></div></div></section>
-<section class="wrap rv" style="padding:clamp(40px,6vw,70px) 0 10px"><p class="kicker">Lineup</p><h2>Quiénes tocan</h2>
+<section id="quienes" class="wrap rv" style="padding:clamp(40px,6vw,70px) 0 10px"><p class="kicker">Lineup</p><h2>Quiénes tocan</h2>
 <div class="team">
  <figure><img src="/assets/photos/gilberto-rios.jpg" alt="Gilberto Ríos tocando el contrabajo" loading="lazy" width="800" height="533"><figcaption><b>Gilberto Ríos</b><span>Contrabajo</span></figcaption></figure>
  <figure><img src="/assets/photos/pablo-loaiza.jpg" alt="Pablo Loaiza en la batería" loading="lazy" width="800" height="533"><figcaption><b>Pablo Loaiza</b><span>Batería</span></figcaption></figure>
@@ -325,10 +413,10 @@ def home():
 </div></section>
 <section class="wrap rv" style="padding:30px 0 10px"><p class="kicker">Cuatro momentos</p><h2>Un disco por noche</h2>
 <div class="logos">
- <div class="logo-card"><div class="lg">{kit("azul_disco_dia.svg","19 de enero · día")}</div><p>19 ene · Master Class · día</p></div>
- <div class="logo-card"><div class="lg">{kit("azul_disco_tarde.svg","20 de enero · tarde")}</div><p>20 ene · Música Viva · tarde</p></div>
- <div class="logo-card"><div class="lg">{kit("color_disco_tarde.svg","21 de enero · atardecer")}</div><p>21 ene · The Sunset Set · atardecer</p></div>
- <div class="logo-card"><div class="lg">{kit("color_disco_noche.svg","22 de enero · noche")}</div><p>22 ene · Sebastián Domínguez · noche</p></div>
+ <div class="logo-card disc"><div class="lg">{kit("azul_disco_dia.svg","19 de enero · día")}</div><p>19 ene · Master Class · día</p></div>
+ <div class="logo-card disc"><div class="lg">{kit("azul_disco_tarde.svg","20 de enero · tarde")}</div><p>20 ene · Música Viva · tarde</p></div>
+ <div class="logo-card disc"><div class="lg">{kit("color_disco_tarde.svg","21 de enero · atardecer")}</div><p>21 ene · The Sunset Set · atardecer</p></div>
+ <div class="logo-card disc"><div class="lg">{kit("color_disco_noche.svg","22 de enero · noche")}</div><p>22 ene · Sebastián Domínguez · noche</p></div>
 </div></section>
 <section class="wrap rv" style="padding:30px 0 60px"><p class="kicker">Aliados y proyectos</p><h2>Quiénes nos acompañan</h2>
 <div class="logos">
