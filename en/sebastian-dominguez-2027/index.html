@@ -25,7 +25,7 @@ p{font-size:clamp(16px,1.6vw,18px);max-width:62ch}
 .nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
 .nav a{text-decoration:none;opacity:.85}
 .nav a:hover{opacity:1;text-decoration:underline}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--accTxt);font-weight:700;text-decoration:none;padding:16px 28px;border-radius:999px;font-size:15px;letter-spacing:.02em;transition:transform .25s ease,box-shadow .25s ease,background .25s}
+.btn{min-height:44px;display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--accTxt);font-weight:700;text-decoration:none;padding:16px 28px;border-radius:999px;font-size:15px;letter-spacing:.02em;transition:transform .25s ease,box-shadow .25s ease,background .25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px var(--acc)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid currentColor}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
@@ -213,7 +213,7 @@ ART_CSS_PLACEHOLDER
 .bp .bp-step{display:flex;gap:12px;align-items:center;margin:0 0 14px}
 .bp .bp-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--bg);font-size:13px;font-weight:700;flex:none}
 .bp .bp-step h2{margin:0}
-.bp .bp-btn{display:block;text-align:center;background:var(--acc);color:var(--bg);font-weight:700;padding:16px;border-radius:4px;text-decoration:none;font-size:16px}
+.bp .bp-btn{min-height:44px;display:block;text-align:center;background:var(--acc);color:var(--bg);font-weight:700;padding:16px;border-radius:4px;text-decoration:none;font-size:16px}
 .bp .bp-hint{text-align:center;color:var(--acc);font-size:13px;margin:10px 0 0}
 .bp .bp-qr{margin:22px 0 0;text-align:center}
 .bp .bp-qr img{width:180px;max-width:60%;height:auto;background:#fff;padding:12px;display:block;margin:0 auto}
@@ -249,6 +249,7 @@ ART_CSS_PLACEHOLDER
  <p class="bp-eyebrow">Música Viva · 4th Encounter · Ajijic 2027</p>
  <h1>Sebastián Domínguez<br>Quartet</h1>
  <p class="bp-desc">A dinner and concert with the Sebastián Domínguez Quartet at 4to Sentido, in a warm room in San Antonio Tlayacapan. One night only.</p>
+ <p class="bp-help">Buy only at rezzonante.com or on WhatsApp at 33 51 22 14 00.</p>
  <div class="bp-meta"><div class="bp-row"><span>Friday, January 22</span><span>Dinner 5:00 pm · Concert 6:00 pm</span></div><div class="bp-row"><span>4to Sentido Restaurant</span><span>Chulavista 89, San Antonio Tlayacapan</span></div></div>
  <hr>
  <h2>Schedule</h2>
@@ -260,7 +261,7 @@ ART_CSS_PLACEHOLDER
   <div class="bp-price"><small>Purchase</small><strong>Mercado Pago</strong><em>Reservations and tickets at 4to Sentido · 33 51 22 14 00</em></div>
  </div>
  <hr>
- <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Pay for your ticket</h2></div>
+ <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Choose and pay for your ticket</h2></div>
  <a class="bp-btn" href="https://mpago.la/2HYoY2z">Buy tickets</a>
  <p class="bp-hint">Secure payment with Mercado Pago</p>
  <p class="bp-bank-title">— or transfer manually with these details —</p>
