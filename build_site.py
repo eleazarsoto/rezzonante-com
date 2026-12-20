@@ -1445,14 +1445,14 @@ def synopsis_block(slug, lang):
     return f'<section class="bp-sin"><h2>{title}</h2><p>{html.escape(t)}</p></section>\n'
 
 HOME_INTRO = {
-    ("Sebastián Domínguez", "es"): "Su guitarra busca la armonía que nace del modo, y la convierte en una conversación entre el jazz de hoy y la memoria de sus raíces.",
-    ("Sebastián Domínguez", "en"): "His guitar follows the harmony that grows from the mode, turning it into a conversation between today's jazz and the memory of its roots.",
-    ("Pablo Loaiza", "es"): "Desde la batería construye el pulso con escucha. Entre Costa Rica y la Ciudad de México, su música cruza la improvisación con la fuerza de la Ribera de Chapala.",
-    ("Pablo Loaiza", "en"): "From the drums he builds the pulse by listening first. Between Costa Rica and Mexico City, his music crosses improvisation with the strength of the Chapala Lakeshore.",
-    ("Eleazar Soto", "es"): "Su saxofón habla desde Ajijic, donde vive desde 2014. Compone, toca y enseña buscando que cada nota tenga un lugar y una historia.",
-    ("Eleazar Soto", "en"): "His saxophone speaks from Ajijic, where he has lived since 2014. He composes, plays and teaches, looking for each note to have its place and its story.",
-    ("Gilberto Ríos", "es"): "El contrabajo y el bajo eléctrico le sirven para tender el puente entre el jazz, el flamenco y la fusión, con el lago como horizonte.",
-    ("Gilberto Ríos", "en"): "The double bass and the electric bass let him bridge jazz, flamenco and fusion, with the lake as his horizon.",
+    ("Sebastián Domínguez", "es"): "Guitarrista, compositor y docente de la Ciudad de México, con una obra centrada en la armonía modal. Como líder ha grabado Retornos (2020) y Síntesis (2025), y es autor del Libro de Armonía Modal (2025). Ha colaborado en Deingo con DUMA Quartet (2015), en Ríos con Luz Varela (2022), en Live at Milano Jazz Club con DUMA Quartet (2024) y en El Instante Azul (2026).",
+    ("Sebastián Domínguez", "en"): "Guitarist, composer and educator from Mexico City, whose work centers on modal harmony. As a leader he recorded Retornos (2020) and Síntesis (2025), and he wrote the Libro de Armonía Modal (2025). He has collaborated on Deingo with DUMA Quartet (2015), on Ríos with Luz Varela (2022), on Live at Milano Jazz Club with DUMA Quartet (2024), and on El Instante Azul (2026).",
+    ("Pablo Loaiza", "es"): "Baterista, compositor y docente costarricense, radicado en la Ciudad de México. Lidera el Pablo Loaiza Trío y Cuarteto, y forma parte de Los Pablos, trío de jazz original con Pablo Castro (piano) y Pablo Flores (contrabajo). Participa en El Instante Azul (2026), álbum colectivo grabado en Rezzonante Estudio.",
+    ("Pablo Loaiza", "en"): "Drummer, composer and educator from Costa Rica, based in Mexico City. He leads the Pablo Loaiza Trio and Quartet, and is a member of Los Pablos, an original jazz trio with Pablo Castro (piano) and Pablo Flores (double bass). He appears on El Instante Azul (2026), a collective album recorded at Rezzonante Estudio.",
+    ("Eleazar Soto", "es"): "Saxofonista, compositor y músico de jazz y música improvisada, que vive en Ajijic desde 2014. Ha tocado con Cosimo Boni, Michele Tino, Lucas Martínez y Sebastián Domínguez, y se ha presentado en México y Costa Rica, incluidos el Festival de Jazz de Querétaro y el Jalisco Jazz Festival. Participa en El Instante Azul (2026) y en El Paisajista de Gilberto Ríos.",
+    ("Eleazar Soto", "en"): "Saxophonist, composer and musician in jazz and improvised music, based in Ajijic since 2014. He has played with Cosimo Boni, Michele Tino, Lucas Martínez and Sebastián Domínguez, and has performed in Mexico and Costa Rica, including the Querétaro Jazz Festival and the Jalisco Jazz Festival. He appears on El Instante Azul (2026) and on Gilberto Ríos's El Paisajista.",
+    ("Gilberto Ríos", "es"): "Bajista y compositor mexicano de la Ribera de Chapala, activo en el jazz, el jazz flamenco y la fusión. Publicó El Paisajista, con la voz de Tzintzuni Varela como invitada; en el álbum participan también Carlos Iván de León, Juanpi Medeles, Eleazar Soto y Emilia Gálvez. Participa en El Instante Azul (2026).",
+    ("Gilberto Ríos", "en"): "Mexican bassist and composer from the Chapala Lakeshore, working in jazz, flamenco jazz and fusion. He released El Paisajista, featuring vocals by Tzintzuni Varela; the album also includes Carlos Iván de León, Juanpi Medeles, Eleazar Soto and Emilia Gálvez. He appears on El Instante Azul (2026).",
 }
 
 def _intro_for(name, lang):
