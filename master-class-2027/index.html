@@ -5,7 +5,7 @@
 <meta property="og:title" content="Master Class · Armonía Modal · Rezzonante"><meta property="og:description" content="Herramientas para la construcción de un pensamiento libre en la composición e interpretación."><meta property="og:image" content="https://rezzonante.com/assets/rz-wordmark.png"><meta property="og:type" content="website">
 <meta name="theme-color" content="#14262A">
 <link rel="preconnect" href="https://mpago.la">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationEvent", "name": "Master Class · Armonía Modal", "startDate": "2027-01-19T16:00-06:00", "endDate": "2027-01-19T18:00-06:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "La Puerta Azul", "address": {"@type": "PostalAddress", "streetAddress": "Boulevard de Jin Xi 46", "addressLocality": "Ajijic", "addressRegion": "Jalisco", "addressCountry": "MX"}}, "performer": [{"@type": "Person", "name": "Impartida por Sebastián Domínguez"}], "organizer": {"@type": "Organization", "name": "Rezzonante Producciones", "url": "https://rezzonante.com/"}, "image": []}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationEvent", "name": "Master Class · Armonía Modal", "startDate": "2027-01-19T16:00-06:00", "endDate": "2027-01-19T18:00-06:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "La Puerta Azul", "address": {"@type": "PostalAddress", "streetAddress": "Boulevard de Jin Xi 46", "addressLocality": "Ajijic", "addressRegion": "Jalisco", "addressCountry": "MX"}}, "performer": [{"@type": "Person", "name": "Impartida por Sebastián Domínguez"}], "organizer": {"@type": "Organization", "name": "Rezzonante Producciones", "url": "https://rezzonante.com/"}, "image": ["https://rezzonante.com/assets/rz-wordmark.png"]}</script>
 <style>:root{--bg:#F4EEE2;--ink:#14262A;--acc:#0E7C7B;--accTxt:#F4EEE2;--nav:#14262A;--navtxt:#F4EEE2;--card:#FBF7EE;--line:#DCCDB0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -76,7 +76,18 @@ footer a{color:var(--navtxt)}
 .stats div{border-top:2px solid var(--acc);padding-top:12px}
 .stats b{display:block;font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,44px);color:var(--acc)}
 .stats span{font-size:14px;opacity:.85}
+ART_CSS_PLACEHOLDER
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
+.art{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 30px 60px -28px rgba(0,0,0,.5);isolation:isolate}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .ttl{position:absolute;left:0;right:0;bottom:9%;text-align:center;padding:0 6%}
+.art .ttl h4{font-family:Georgia,serif;font-weight:400;font-style:italic;line-height:.95;font-size:clamp(34px,6vw,64px)}
+.art .ttl small{display:block;letter-spacing:.32em;font-size:11px;text-transform:uppercase;font-weight:700;margin-top:10px}
+.art .top{position:absolute;top:7%;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;opacity:.85}
+.art .drift{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(-6px) rotate(-1deg)}to{transform:translateY(8px) rotate(1deg)}}
+@media (prefers-reduced-motion:reduce){.art .drift{animation:none}}
 </style></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="nav"><a href="/"><img src="/assets/rz-wordmark.png" alt="Rezzonante"></a>
@@ -90,7 +101,12 @@ footer a{color:var(--navtxt)}
   <div class="meta" style="margin-top:22px">4:00 pm – 6:00 pm · La Puerta Azul<br>Boulevard de Jin Xi 46, Ajijic<br><strong>Entrada libre · confirma tu lugar</strong></div>
   <div style="margin-top:26px"><a class="btn" href="https://wa.me/523319780196">Confirmar lugar por WhatsApp →</a></div>
  </div>
- 
+ <div class="hero-img"><svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="300" height="400" fill="#F4EEE2"/>
+<g stroke="#0E7C7B" stroke-width="1.5" fill="none"><path d="M30 120 Q75 106 150 120 T270 120"/><path d="M30 140 Q75 126 150 140 T270 140"/><path d="M30 160 Q75 146 150 160 T270 160"/><path d="M30 180 Q75 166 150 180 T270 180"/><path d="M30 200 Q75 186 150 200 T270 200"/><path d="M30 220 Q75 206 150 220 T270 220"/><path d="M30 240 Q75 226 150 240 T270 240"/><path d="M30 260 Q75 246 150 260 T270 260"/><path d="M30 280 Q75 266 150 280 T270 280"/></g>
+<circle cx="150" cy="150" r="46" fill="#0E7C7B" class="drift"/>
+<text x="150" y="330" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="30" fill="#14262A">Armonía Modal</text>
+<text x="150" y="354" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" letter-spacing="3" fill="#0E7C7B">MASTER CLASS · ENTRADA LIBRE</text></svg></div>
 </div></section>
 <div class="marquee"><div>Impartida por Sebastián Domínguez <span>✦</span> Master Class · Armonía Modal</div></div>
 <section class="wrap rv" style="padding:clamp(40px,6vw,80px) 0"><p class="kicker">Lineup</p><h2>Quiénes tocan</h2><div class="chips"><span class='chip'>Impartida por Sebastián Domínguez</span></div></section>

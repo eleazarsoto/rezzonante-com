@@ -2,7 +2,7 @@ import html, os, json
 MP_MUSICA = "https://mpago.la/12MWRpE"
 MP_SUNSET = "https://mpago.la/2SLt43t"
 MP_SEBAS = "https://mpago.la/2HYoY2z"
-WA_FLYER = "https://wa.me/523319780196"   # WhatsApp que aparece en flyers ES/EN
+WA_FLYER = "https://wa.me/523319780196"   # WhatsApp de boletos y reservas (ver pendiente de confirmación)
 WA_STUDIO = "https://wa.me/525133221400"  # Estudio
 
 BASE = """
@@ -75,6 +75,7 @@ footer a{color:var(--navtxt)}
 .stats div{border-top:2px solid var(--acc);padding-top:12px}
 .stats b{display:block;font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,44px);color:var(--acc)}
 .stats span{font-size:14px;opacity:.85}
+ART_CSS_PLACEHOLDER
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 """
 
@@ -89,6 +90,62 @@ THEMES = {
  "sebas":     dict(bg="#0F0619", ink="#F1E9F8", acc="#B98BE0", accTxt="#0F0619", nav="#0A0412", navtxt="#F1E9F8", card="#1B0E2A", line="#3B2357"),
  "master":    dict(bg="#F4EEE2", ink="#14262A", acc="#0E7C7B", accTxt="#F4EEE2", nav="#14262A", navtxt="#F4EEE2", card="#FBF7EE", line="#DCCDB0"),
 }
+
+ART_CSS = """
+.art{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:var(--card);box-shadow:0 30px 60px -28px rgba(0,0,0,.5);isolation:isolate}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art .ttl{position:absolute;left:0;right:0;bottom:9%;text-align:center;padding:0 6%}
+.art .ttl h4{font-family:Georgia,serif;font-weight:400;font-style:italic;line-height:.95;font-size:clamp(34px,6vw,64px)}
+.art .ttl small{display:block;letter-spacing:.32em;font-size:11px;text-transform:uppercase;font-weight:700;margin-top:10px}
+.art .top{position:absolute;top:7%;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;opacity:.85}
+.art .drift{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateY(-6px) rotate(-1deg)}to{transform:translateY(8px) rotate(1deg)}}
+@media (prefers-reduced-motion:reduce){.art .drift{animation:none}}
+"""
+
+def art_musica(t):
+    return f"""<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B3A8C"/><stop offset="1" stop-color="#8FA3D6"/></linearGradient></defs>
+<rect width="300" height="400" fill="#F3F1EA"/>
+<g stroke="#2B3A8C" stroke-opacity=".10">{''.join(f'<line x1="0" y1="{y}" x2="300" y2="{y}"/>' for y in range(40,400,12))}</g>
+<g class="drift"><circle cx="150" cy="150" r="104" fill="url(#gm)"/>
+<circle cx="196" cy="110" r="22" fill="#F3F1EA" opacity=".9"/>
+<text x="150" y="196" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="92" fill="#F3F1EA">20</text></g>
+<text x="150" y="300" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="34" letter-spacing="2" fill="#2B3A8C">MÚSICA VIVA</text>
+<rect x="34" y="318" width="232" height="26" fill="#2B3A8C"/>
+<text x="150" y="336" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#F3F1EA">4º Encuentro · Ajijic 2027</text></svg>"""
+
+def art_sunset(t):
+    return f"""<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17614B"/><stop offset=".6" stop-color="#0D3A2C"/><stop offset="1" stop-color="#082A20"/></linearGradient>
+<linearGradient id="gsun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7CF8A"/><stop offset="1" stop-color="#E9A65A"/></linearGradient></defs>
+<rect width="300" height="400" fill="url(#gs)"/>
+<circle cx="150" cy="190" r="86" fill="url(#gsun)" class="drift"/>
+<g fill="#0D3A2C">{''.join(f'<rect x="60" y="{y}" width="180" height="{h}"/>' for y,h in [(196,4),(212,3),(226,3),(238,2)])}</g>
+<g stroke="#F7CF8A" stroke-opacity=".45" stroke-width="2">{''.join(f'<line x1="70" y1="{y}" x2="230" y2="{y}"/>' for y in range(262,300,10))}</g>
+<text x="150" y="346" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="30" fill="#F7EBD0">The Sunset Set</text>
+<text x="150" y="368" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" letter-spacing="4" fill="#F7CF8A">ONE NIGHT · ONE SUNSET</text></svg>"""
+
+def art_sebas(t):
+    return f"""<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><radialGradient id="gb" cx=".5" cy=".28" r=".75"><stop offset="0" stop-color="#6A3A9A"/><stop offset=".55" stop-color="#2A1140"/><stop offset="1" stop-color="#0F0619"/></radialGradient></defs>
+<rect width="300" height="400" fill="url(#gb)"/>
+<g fill="#B98BE0">{''.join(f'<circle cx="{x}" cy="{y}" r="{r}" opacity="{o}"/>' for x,y,r,o in [(56,96,20,.18),(236,74,30,.14),(258,196,14,.22),(44,232,26,.14),(200,262,18,.2),(120,44,10,.25)])}</g>
+<ellipse cx="150" cy="170" rx="70" ry="90" fill="#F1E9F8" opacity=".08" class="drift"/>
+<text x="150" y="252" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="40" fill="#F1E9F8">Sebastián</text>
+<text x="150" y="292" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="40" fill="#F1E9F8">Domínguez</text>
+<text x="150" y="324" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="12" letter-spacing="8" fill="#B98BE0">QUARTET</text>
+<text x="150" y="366" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" letter-spacing="3" fill="#F1E9F8">JAZZ PARA SABOREAR · 22 ENE</text></svg>"""
+
+def art_master(t):
+    return f"""<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="300" height="400" fill="#F4EEE2"/>
+<g stroke="#0E7C7B" stroke-width="1.5" fill="none">{''.join(f'<path d="M30 {y} Q75 {y-14} 150 {y} T270 {y}"/>' for y in range(120,300,20))}</g>
+<circle cx="150" cy="150" r="46" fill="#0E7C7B" class="drift"/>
+<text x="150" y="330" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="30" fill="#14262A">Armonía Modal</text>
+<text x="150" y="354" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" letter-spacing="3" fill="#0E7C7B">MASTER CLASS · ENTRADA LIBRE</text></svg>"""
+
+ART = {"musica": art_musica, "sunset": art_sunset, "sebas": art_sebas, "master": art_master}
 
 def vars_(t):
     return ":root{" + ";".join(f"--{k}:{v}" for k, v in t.items()) + "}"
@@ -111,7 +168,7 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 <meta name="theme-color" content="{THEMES[theme]['nav']}">
 <link rel="preconnect" href="https://mpago.la">
 {ld}
-<style>{vars_(THEMES[theme])}{BASE}</style></head><body>
+<style>{vars_(THEMES[theme])}{BASE}{ART_CSS}</style></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 {nav()}
 <main id="contenido">{body}</main>
@@ -145,7 +202,7 @@ EVENTS = [
 
 def event_page(e):
     t = e["theme"]
-    img = f'<div class="hero-img"><img loading="eager" fetchpriority="high" width="1200" height="1600" src="/assets/flyers/{e["flyer"]}" alt="Flyer {html.escape(e["t"])}"></div>' if e["flyer"] else ""
+    img = f'<div class="hero-img">{ART[t](e["t"])}</div>'
     href = e["mp"] or WA_FLYER
     cta_label = e["cta"]
     e.setdefault("faq_buy", "Usa el botón de compra: el pago se procesa en Mercado Pago." if e["mp"] else "Confirma tu lugar escribiendo por WhatsApp; la entrada es libre.")
@@ -181,10 +238,10 @@ def event_page(e):
           "location":{"@type":"Place","name":e["venue"],"address":{"@type":"PostalAddress","streetAddress":e["street"],"addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"}},
           "performer":[{"@type":"Person","name":n.split(" · ")[0]} for n in e["lineup"]],
           "organizer":{"@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/"},
-          "image":[f"https://rezzonante.com/assets/flyers/{e['flyer']}"] if e["flyer"] else []}
+          "image":["https://rezzonante.com/assets/rz-wordmark.png"]}
     if e["mp"]:
         ev["offers"]={"@type":"Offer","url":e["mp"],"price":e["price_num"],"priceCurrency":"MXN","availability":"https://schema.org/InStock","validFrom":"2026-12-19"}
-    return page(e["t"], t, body, bar, desc=e["tag"], image=f"/assets/flyers/{e['flyer']}" if e["flyer"] else "/assets/rz-wordmark.png", jsonld=ev)
+    return page(e["t"], t, body, bar, desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev)
 
 def home():
     cards = "".join(f"""<a class="box rv" href="/{e["slug"]}/" style="text-decoration:none;display:block">
@@ -197,7 +254,7 @@ def home():
   <p style="margin-top:18px">Cuatro noches de jazz junto al Lago de Chapala: una master class, tres conciertos y una sola semana de música viva.</p>
   <div style="margin-top:26px"><a class="btn" href="#programa">Ver programa →</a> <a class="btn ghost" href="/producciones/" style="margin-left:10px">Rezzonante Producciones</a></div>
  </div>
- <div class="hero-img"><img src="/assets/flyers/flyer-musica-viva.jpg" alt="Música Viva 2027"></div>
+ <div class="hero-img">{ART["musica"]("")}</div>
 </div></section>
 <div class="marquee"><div>Master Class <span>✦</span> Música Viva <span>✦</span> The Sunset Set <span>✦</span> Sebastián Domínguez Quartet <span>✦</span> Recording Session <span>✦</span></div></div>
 <section class="wrap rv" aria-label="Cifras"><div class="stats">
