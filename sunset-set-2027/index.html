@@ -144,7 +144,19 @@ ART_CSS_PLACEHOLDER
 .fly-noche .art{top:auto;left:auto;right:-3%;bottom:-2%;width:62%;height:auto;aspect-ratio:1}
 .fly-noche .badge{left:4%;top:4%}
 .fly-logo{position:absolute;z-index:3;left:4%;bottom:4%;width:30%;height:auto;max-height:24%;object-fit:contain}
-.fly-noche .fly-logo{filter:invert(1) hue-rotate(180deg);opacity:.9}
+.fly-sebas{max-width:520px;aspect-ratio:3/4;overflow:hidden}
+.fly-sebas .ly{position:absolute;display:block;pointer-events:none}
+.fly-sebas .ly-03,.fly-sebas .ly-04,.fly-sebas .ly-05,.fly-sebas .ly-06,.fly-sebas .ly-07,.fly-sebas .ly-08{animation:sebflot 9s ease-in-out infinite alternate}
+.fly-sebas .ly-04{animation-duration:11s}.fly-sebas .ly-05{animation-duration:13s}.fly-sebas .ly-06{animation-duration:15s}
+.fly-sebas .ly-02{animation:sebglow 6s ease-in-out infinite alternate}
+.fly-sebas .ly-12{animation:sebrise 1.4s cubic-bezier(.2,.7,.2,1) both}
+.fly-sebas .seal{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;color:#F0D4FF;font-family:Poppins,Arial,sans-serif;font-weight:700;letter-spacing:.14em;text-align:center;line-height:1.05;font-size:clamp(9px,1.4vw,13px)}
+.fly-sebas .seal b{font-size:clamp(26px,4.2vw,40px);letter-spacing:0;line-height:1}
+.fly-sebas .fly-logo{left:auto;right:4%;bottom:3%;width:28%}
+@keyframes sebflot{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+@keyframes sebglow{from{opacity:.75}to{opacity:1}}
+@keyframes sebrise{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.fly-sebas .ly{animation:none!important}}
 .fly-sun .refl{position:absolute;z-index:1;left:8%;right:8%;bottom:6%;height:30%;background:repeating-linear-gradient(0deg,rgba(243,198,119,.55) 0 3px,transparent 3px 14px);-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
 @media (max-width:820px){.fly{max-width:100%}}
 </style></head><body>

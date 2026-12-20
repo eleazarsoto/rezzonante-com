@@ -168,7 +168,7 @@ THEMES = {
  # Sunset Set: marino + dorado / durazno (línea a color del kit)
  "sunset": dict(bg="#0D3B33", ink="#F4F1E4", acc="#F3C677", accTxt="#0D3B33", nav="#082A25", navtxt="#F4F1E4", card="#14524A", line="#24685D"),
  # Viernes · Sebastián Domínguez Quartet: índigo + rosa (línea a color del kit)
- "viernes": dict(bg="#2A1747", ink="#F3EAFB", acc="#D3B3F0", accTxt="#1E1033", nav="#1A0E2E", navtxt="#F3EAFB", card="#3A2360", line="#4E3377"),
+ "viernes": dict(bg="#1D0B2F", ink="#F0D4FF", acc="#F0D4FF", accTxt="#1D0B2F", nav="#0C0415", navtxt="#F0D4FF", card="#3A1852", line="#4E2A6A"),
  # Música Viva: turquesa profundo + durazno (paleta del kit)
  "musica": dict(bg="#0E2F36", ink="#F4F0E6", acc="#F6A56A", accTxt="#0E2F36", nav="#0A2228", navtxt="#F4F0E6", card="#163E47", line="#24535D"),
  # Master Class: papel crema + ciruela y rosa (paleta del kit)
@@ -190,7 +190,19 @@ FLY_CSS = """
 .fly-noche .art{top:auto;left:auto;right:-3%;bottom:-2%;width:62%;height:auto;aspect-ratio:1}
 .fly-noche .badge{left:4%;top:4%}
 .fly-logo{position:absolute;z-index:3;left:4%;bottom:4%;width:30%;height:auto;max-height:24%;object-fit:contain}
-.fly-noche .fly-logo{filter:invert(1) hue-rotate(180deg);opacity:.9}
+.fly-sebas{max-width:520px;aspect-ratio:3/4;overflow:hidden}
+.fly-sebas .ly{position:absolute;display:block;pointer-events:none}
+.fly-sebas .ly-03,.fly-sebas .ly-04,.fly-sebas .ly-05,.fly-sebas .ly-06,.fly-sebas .ly-07,.fly-sebas .ly-08{animation:sebflot 9s ease-in-out infinite alternate}
+.fly-sebas .ly-04{animation-duration:11s}.fly-sebas .ly-05{animation-duration:13s}.fly-sebas .ly-06{animation-duration:15s}
+.fly-sebas .ly-02{animation:sebglow 6s ease-in-out infinite alternate}
+.fly-sebas .ly-12{animation:sebrise 1.4s cubic-bezier(.2,.7,.2,1) both}
+.fly-sebas .seal{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;color:#F0D4FF;font-family:Poppins,Arial,sans-serif;font-weight:700;letter-spacing:.14em;text-align:center;line-height:1.05;font-size:clamp(9px,1.4vw,13px)}
+.fly-sebas .seal b{font-size:clamp(26px,4.2vw,40px);letter-spacing:0;line-height:1}
+.fly-sebas .fly-logo{left:auto;right:4%;bottom:3%;width:28%}
+@keyframes sebflot{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+@keyframes sebglow{from{opacity:.75}to{opacity:1}}
+@keyframes sebrise{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.fly-sebas .ly{animation:none!important}}
 .fly-sun .refl{position:absolute;z-index:1;left:8%;right:8%;bottom:6%;height:30%;background:repeating-linear-gradient(0deg,rgba(243,198,119,.55) 0 3px,transparent 3px 14px);-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
 @media (max-width:820px){.fly{max-width:100%}}
 """
@@ -368,10 +380,18 @@ def event_page(e):
                '<img class="fly-logo" src="/assets/kit/letra_ch_color.png" alt="Letra CH" loading="lazy">'
                '<div class="badge"><div>JUEVES<b>21</b>ENERO</div></div></div></div>')
     if e["slug"] == "sebastian-dominguez-2027":
-        img = ('<div class="hero-img"><div class="fly fly-noche" role="img" aria-label="Sebastián Domínguez Quartet · guitarra">'
-               '<img class="ph" src="/assets/photos/sebastian-color.jpg" alt="Sebastián Domínguez con guitarra" loading="lazy">'
-               '<img class="fly-logo" src="/assets/kit/4to_sentido.png" alt="4to Sentido Restaurant" loading="lazy">'
-               '<div class="badge"><div>VIERNES<b>22</b>ENERO</div></div></div></div>')
+        import json as _j
+        _pos = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets/kit/sebastian/_posiciones.json"), encoding="utf-8"))
+        parts = []
+        for name, (x1, y1, x2, y2) in _pos.items():
+            parts.append(f'<img class="ly ly-{name[:2]}" src="/assets/kit/sebastian/web/{name}.webp" alt="" aria-hidden="true" loading="lazy" style="left:{x1/12:.3f}%;top:{y1/16:.3f}%;width:{(x2-x1)/12:.3f}%;height:{(y2-y1)/16:.3f}%">')
+        sx1, sy1, sx2, sy2 = _pos["13_sello_fecha_circulo"]
+        seal = (f'<div class="seal" style="left:{sx1/12:.3f}%;top:{sy1/16:.3f}%;width:{(sx2-sx1)/12:.3f}%;height:{(sy2-sy1)/16:.3f}%">'
+                '<span>VIERNES</span><b>22</b><span>ENERO</span></div>')
+        img = ('<div class="hero-img"><div class="fly fly-sebas" role="img" aria-label="Sebastián Domínguez Quartet · 22 de enero · 4to Sentido">'
+               + "".join(parts) + seal +
+               '<img class="fly-logo" src="/assets/kit/sebastian/logo_4to_Sentido_lila.png" alt="4to Sentido Restaurant" loading="lazy">'
+               '</div></div>')
     href = e["mp"] or WA_FLYER
     cta_label = e["cta"]
     e.setdefault("faq_buy", "Usa el botón de compra: el pago se procesa en Mercado Pago." if e["mp"] else "Confirma tu lugar escribiendo por WhatsApp; la entrada es libre.")
