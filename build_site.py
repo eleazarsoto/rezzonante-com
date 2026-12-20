@@ -952,19 +952,10 @@ def buy_page(e):
  <h2>Boletos</h2>
  <div class="bp-prices">
   <div class="bp-price on"><small>{price_title}</small><strong>{html.escape(P["price"])}</strong><em>{html.escape(P["price_note"])}</em></div>
-  <div class="bp-price"><small>Compra</small><strong>Mercado Pago</strong><em>{html.escape(P["buy_note"])}</em></div>
  </div>
  <hr>
  <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Elige y paga tu boleto</h2></div>
  <a class="bp-btn" href="{href}">{html.escape(e["cta"])}</a>
- <p class="bp-hint">Pago seguro con Mercado Pago</p>
- <p class="bp-bank-title">— o transfiere manualmente con estos datos —</p>
- <div class="bp-bank">
-  <div class="bp-row"><span>Banco</span><span>Mercado Pago W</span></div>
-  <div class="bp-row"><span>CLABE</span><span>722969010055966236</span></div>
-  <div class="bp-row"><span>Beneficiario</span><span>Jesus Eleazar Soto Luna</span></div>
-  <div class="bp-row"><span>Concepto</span><span>{html.escape(P["h1"])}</span></div>
- </div>
  <p class="bp-help">{html.escape(P["faq_buy"])}</p>
 <p class="bp-policy"><b>Cambios y reembolsos:</b> Boletos no reembolsables. Puedes cambiar el nombre del asistente avisando con 48 horas de anticipación.</p>
  <hr>
@@ -1089,19 +1080,10 @@ def buy_page_en(e):
  <h2>Tickets</h2>
  <div class="bp-prices">
   <div class="bp-price on"><small>{price_title}</small><strong>{html.escape(E["price"])}</strong><em>{html.escape(E["price_note"])}</em></div>
-  <div class="bp-price"><small>Purchase</small><strong>Mercado Pago</strong><em>{html.escape(E["buy_note"])}</em></div>
  </div>
  <hr>
  <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Choose and pay for your ticket</h2></div>
  <a class="bp-btn" href="{href}">{html.escape(E["cta"])}</a>
- <p class="bp-hint">Secure payment with Mercado Pago</p>
- <p class="bp-bank-title">— or transfer manually with these details —</p>
- <div class="bp-bank">
-  <div class="bp-row"><span>Bank</span><span>Mercado Pago W</span></div>
-  <div class="bp-row"><span>CLABE</span><span>722969010055966236</span></div>
-  <div class="bp-row"><span>Beneficiary</span><span>Jesus Eleazar Soto Luna</span></div>
-  <div class="bp-row"><span>Concept</span><span>{html.escape(P["h1"])}</span></div>
- </div>
  <p class="bp-help">{html.escape(E["faq_buy"])}</p>
 <p class="bp-policy"><b>Changes and refunds:</b> Tickets are non-refundable. You may change the attendee's name by notifying us at least 48 hours in advance.</p>
  <hr>
@@ -1431,12 +1413,12 @@ TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spa
 SYNOPSIS = {
  "master-class-2027": {"es": "Una clase abierta para músicos y estudiantes de la Ribera de Chapala sobre cómo construir un pensamiento libre en la composición y la interpretación.",
                         "en": "An open class for musicians and music students from the Chapala Lakeshore on how to build free thinking in composition and performance."},
- "musica-viva-2027": {"es": "Músicos de la Ribera, con composiciones propias, convierten el jazz en un juego de tensiones: cambios de compás, silencios que pesan y una energía que parece rock sin dejar de ser conversación. Un concierto de sobremesa en La Puerta Azul, en Ajijic, para escuchar sin pestañear.",
-                       "en": "Musicians from the Chapala Lakeshore, playing their own compositions, turn jazz into a game of tension: shifting meters, heavy silences and a drive that feels like rock without losing the conversation. An afternoon concert at La Puerta Azul in Ajijic, for listening without blinking."},
- "sunset-set-2027": {"es": "Cuando cae el sol, el lago se vuelve escenario. Una noche de jazz con la elegancia de una gran orquesta y la calidez de una velada íntima: swing, baladas y una cena con vista al agua en San Juan Cosalá, que nadie quiere que termine.",
-                      "en": "When the sun goes down, the lake becomes the stage. A night of jazz with the elegance of a big band and the warmth of an intimate evening: swing, ballads and dinner with a view of the water in San Juan Cosalá, a night nobody wants to end."},
- "sebastian-dominguez-2027": {"es": "Ritmo, humor y precisión: un cuarteto que convierte el jazz en espectáculo. El Sebastián Domínguez Quartet lleva arreglos vibrantes, cambios de energía y momentos de sorpresa a una cena con concierto en 4to Sentido, en San Antonio Tlayacapan, donde la noche se vive como una gran función.",
-                               "en": "Rhythm, humor and precision: a quartet that turns jazz into a show. The Sebastián Domínguez Quartet brings vibrant arrangements, shifts of energy and moments of surprise to a dinner concert at 4to Sentido in San Antonio Tlayacapan, where the night feels like a grand performance."},
+ "musica-viva-2027": {"es": "Composiciones propias de músicos de la Ribera, con cambios de compás, silencios y una energía que se acerca al rock. Concierto de sobremesa en La Puerta Azul, en Ajijic.",
+                       "en": "Original compositions by musicians from the Chapala Lakeshore, with shifting meters, silences and a drive close to rock. An afternoon concert at La Puerta Azul in Ajijic."},
+ "sunset-set-2027": {"es": "Jazz al atardecer frente al lago, con swing, baladas y cena en San Juan Cosalá. Una noche para quedarse hasta el final.",
+                       "en": "Jazz at sunset by the lake, with swing, ballads and dinner in San Juan Cosalá. A night to stay for until the end."},
+ "sebastian-dominguez-2027": {"es": "Un cuarteto que convierte el jazz en espectáculo, con arreglos vibrantes y momentos de sorpresa. Cena con concierto en 4to Sentido, en San Antonio Tlayacapan.",
+                       "en": "A quartet that turns jazz into a show, with vibrant arrangements and surprises. Dinner and concert at 4to Sentido in San Antonio Tlayacapan."},
 }
 
 def synopsis_block(slug, lang):
@@ -1447,14 +1429,14 @@ def synopsis_block(slug, lang):
     return f'<section class="bp-sin"><h2>{title}</h2><p>{html.escape(t)}</p></section>\n'
 
 HOME_INTRO = {
-    ("Sebastián Domínguez", "es"): "Guitarrista, compositor y docente de la Ciudad de México, con una obra centrada en la armonía modal y una carrera internacional. Ha publicado seis álbumes como compositor, entre ellos Retornos (2020) y Síntesis (2025), y es autor del Libro de Armonía Modal (2025). Ha colaborado en Deingo con DUMA Quartet (2015), en Ríos con Luz Varela (2022), en Live at Milano Jazz Club con DUMA Quartet (2024) y en El Instante Azul (2026).",
-    ("Sebastián Domínguez", "en"): "Guitarist, composer and educator from Mexico City, whose work centers on modal harmony and has an international career. He has released six albums as a composer, including Retornos (2020) and Síntesis (2025), and he wrote the Libro de Armonía Modal (2025). He has collaborated on Deingo with DUMA Quartet (2015), on Ríos with Luz Varela (2022), on Live at Milano Jazz Club with DUMA Quartet (2024), and on El Instante Azul (2026).",
-    ("Pablo Loaiza", "es"): "Baterista, compositor y docente costarricense, radicado en la Ciudad de México. Lidera el Pablo Loaiza Trío y Cuarteto, y forma parte de Los Pablos, trío de jazz original con Pablo Castro (piano) y Pablo Flores (contrabajo). Participa en El Instante Azul (2026), álbum colectivo grabado en Rezzonante Estudio. Como líder publicó Unicornios Violeta (2024), con Emilio Reyna (piano), Aarón Cruz (contrabajo), Todd Clouser (guitarra y voz), Santiago Arias (bandoneón) y Jahaziel Arrocha (saxofón tenor).",
-    ("Pablo Loaiza", "en"): "Drummer, composer and educator from Costa Rica, based in Mexico City. He leads the Pablo Loaiza Trio and Quartet, and is a member of Los Pablos, an original jazz trio with Pablo Castro (piano) and Pablo Flores (double bass). He appears on El Instante Azul (2026), a collective album recorded at Rezzonante Estudio. As a leader he released Unicornios Violeta (2024), with Emilio Reyna (piano), Aarón Cruz (double bass), Todd Clouser (guitar and vocals), Santiago Arias (bandoneón) and Jahaziel Arrocha (tenor saxophone).",
-    ("Eleazar Soto", "es"): "Saxofonista, compositor y productor. Por más de ocho años ha producido conciertos, encuentros y festivales, y ha traído al escenario de la Ribera de Chapala artistas de 16 países, a través de El Lago Suena y Lakeside Speakeasy. Ha participado en la grabación de 4 producciones con composiciones propias, con presentaciones y giras en México y Costa Rica, incluidos el Festival de Jazz de Querétaro y el Jalisco Jazz Festival. Participa en El Instante Azul (2026).",
-    ("Eleazar Soto", "en"): "Saxophonist, composer and producer. For over eight years he has produced concerts, gatherings and festivals, and has brought artists from 16 countries to the stage on the Chapala Lakeshore through El Lago Suena and Lakeside Speakeasy. He has taken part in recording 4 productions with his own compositions, with performances and tours in Mexico and Costa Rica, including the Querétaro Jazz Festival and the Jalisco Jazz Festival. He appears on El Instante Azul (2026).",
-    ("Gilberto Ríos", "es"): "Bajista y compositor mexicano de la Ribera de Chapala, activo en el jazz, el jazz flamenco y la fusión. Publicó El Paisajista (28 de abril de 2025), grabado en Loft Studio, Ajijic. En el álbum tocan Tzintzuni Varela (voz y electrónica), Eleazar Soto (saxofón), Christian Jiménez (teclado) y Guillermo Núñez (batería); Gilberto toca el bajo eléctrico, la electrónica y compone. Participa en El Instante Azul (2026). En su Bandcamp figuran también la pieza «Pequeña Canción Afro», con Tzintzuni Varela, y «Dista un pensamiento», con su cuarteto.",
-    ("Gilberto Ríos", "en"): "Mexican bassist and composer from the Chapala Lakeshore, working in jazz, flamenco jazz and fusion. He released El Paisajista (April 28, 2025), recorded at Loft Studio in Ajijic. Tzintzuni Varela sings and plays electronics, Eleazar Soto plays saxophone, Christian Jiménez plays keyboards and Guillermo Núñez plays drums; Gilberto plays electric bass and electronics and composed the material. He appears on El Instante Azul (2026). His Bandcamp also lists the track «Pequeña Canción Afro» with Tzintzuni Varela, and «Dista un pensamiento» with his quartet.",
+    ("Sebastián Domínguez", "es"): "Guitarrista, compositor y docente de la Ciudad de México. Su obra se centra en la armonía modal. Líder de Retornos (2020) y Síntesis (2025), y autor del Libro de Armonía Modal (2025). Participa en El Instante Azul (2026).",
+    ("Sebastián Domínguez", "en"): "Guitarist, composer and educator from Mexico City. His work centers on modal harmony. Leader of Retornos (2020) and Síntesis (2025), and author of the Libro de Armonía Modal (2025). He appears on El Instante Azul (2026).",
+    ("Pablo Loaiza", "es"): "Baterista, compositor y docente costarricense, radicado en la Ciudad de México. Lidera el Pablo Loaiza Trío y Cuarteto, y forma parte de Los Pablos. Publicó Unicornios Violeta (2024). Participa en El Instante Azul (2026).",
+    ("Pablo Loaiza", "en"): "Drummer, composer and educator from Costa Rica, based in Mexico City. He leads the Pablo Loaiza Trio and Quartet and is a member of Los Pablos. He released Unicornios Violeta (2024). He appears on El Instante Azul (2026).",
+    ("Eleazar Soto", "es"): "Saxofonista, compositor y productor. Por más de ocho años ha producido conciertos, encuentros y festivales en la Ribera de Chapala, con artistas de 16 países. Ha participado en la grabación de 4 producciones con composiciones propias. Participa en El Instante Azul (2026).",
+    ("Eleazar Soto", "en"): "Saxophonist, composer and producer. For over eight years he has produced concerts, gatherings and festivals on the Chapala Lakeshore, with artists from 16 countries. He has taken part in recording 4 productions with his own compositions. He appears on El Instante Azul (2026).",
+    ("Gilberto Ríos", "es"): "Bajista y compositor de la Ribera de Chapala, en jazz, jazz flamenco y fusión. Publicó El Paisajista (2025). Participa en El Instante Azul (2026).",
+    ("Gilberto Ríos", "en"): "Bassist and composer from the Chapala Lakeshore, working in jazz, flamenco jazz and fusion. He released El Paisajista (2025). He appears on El Instante Azul (2026).",
 }
 
 def prog_art(body):
