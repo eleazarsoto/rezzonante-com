@@ -189,8 +189,9 @@ FLY_CSS = """
 .fly-noche .ph{left:8%;top:6%;width:84%;height:auto;aspect-ratio:860/600;border-radius:6px}
 .fly-noche .art{top:auto;left:auto;right:-3%;bottom:-2%;width:62%;height:auto;aspect-ratio:1}
 .fly-noche .badge{left:4%;top:4%}
-.fly-noche .art{border-radius:50%;overflow:hidden;background:transparent;box-shadow:none}
-.fly-noche .art svg{clip-path:circle(50% at 50% 50%)}
+.fly-logo{position:absolute;z-index:3;left:4%;bottom:4%;width:30%;height:auto;max-height:24%;object-fit:contain}
+.fly-noche .fly-logo{filter:invert(1) hue-rotate(180deg);opacity:.9}
+.fly-sun .refl{position:absolute;z-index:1;left:8%;right:8%;bottom:6%;height:30%;background:repeating-linear-gradient(0deg,rgba(243,198,119,.55) 0 3px,transparent 3px 14px);-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
 @media (max-width:820px){.fly{max-width:100%}}
 """
 
@@ -362,13 +363,14 @@ def event_page(e):
     if e["slug"] == "sunset-set-2027":
         img = ('<div class="hero-img"><div class="fly fly-sun" role="img" aria-label="The Sunset Set · Eleazar Soto Quartet">'
                '<div class="sun" aria-hidden="true"></div>'
-               f'<div class="art" aria-hidden="true">{kit("color_hero_atardecer.svg")}</div>'
+               '<div class="refl" aria-hidden="true"></div>'
                '<img class="ph" src="/assets/photos/eleazar-color.jpg" alt="Eleazar Soto con saxofón" loading="lazy">'
+               '<img class="fly-logo" src="/assets/kit/letra_ch_color.png" alt="Letra CH" loading="lazy">'
                '<div class="badge"><div>JUEVES<b>21</b>ENERO</div></div></div></div>')
     if e["slug"] == "sebastian-dominguez-2027":
         img = ('<div class="hero-img"><div class="fly fly-noche" role="img" aria-label="Sebastián Domínguez Quartet · guitarra">'
                '<img class="ph" src="/assets/photos/sebastian-color.jpg" alt="Sebastián Domínguez con guitarra" loading="lazy">'
-               f'<div class="art" aria-hidden="true">{kit("color_disco_noche.svg")}</div>'
+               '<img class="fly-logo" src="/assets/kit/4to_sentido.png" alt="4to Sentido Restaurant" loading="lazy">'
                '<div class="badge"><div>VIERNES<b>22</b>ENERO</div></div></div></div>')
     href = e["mp"] or WA_FLYER
     cta_label = e["cta"]
