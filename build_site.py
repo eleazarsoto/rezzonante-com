@@ -1,4 +1,4 @@
-import html, os
+import html, os, json
 MP_MUSICA = "https://mpago.la/12MWRpE"
 MP_SUNSET = "https://mpago.la/2SLt43t"
 MP_SEBAS = "https://mpago.la/2HYoY2z"
@@ -62,6 +62,19 @@ footer a{color:var(--navtxt)}
  .nav nav{display:none}
  .buybar{display:flex}
 }
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-family:Georgia,serif;font-size:clamp(18px,2vw,22px);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-family:Arial,sans-serif;font-size:24px;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:10px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:30px}
+.stats div{border-top:2px solid var(--acc);padding-top:12px}
+.stats b{display:block;font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,44px);color:var(--acc)}
+.stats span{font-size:14px;opacity:.85}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 """
 
@@ -88,35 +101,42 @@ def footer():
     return f"""<footer id="contacto">REZZONANTE · AJIJIC, JALISCO, MÉXICO<br>
 WhatsApp Estudio: <a href="{WA_STUDIO}">+52 33 5122 1400</a> · rezzonante@gmail.com</footer>"""
 
-def page(title, theme, body, buybar=""):
+def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png", jsonld=None):
+    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · Rezzonante</title>
+<meta name="description" content="{html.escape(desc)}">
+<meta property="og:title" content="{html.escape(title)} · Rezzonante"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="https://rezzonante.com{image}"><meta property="og:type" content="website">
+<meta name="theme-color" content="{THEMES[theme]['nav']}">
+<link rel="preconnect" href="https://mpago.la">
+{ld}
 <style>{vars_(THEMES[theme])}{BASE}</style></head><body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 {nav()}
-<main>{body}</main>
+<main id="contenido">{body}</main>
 {buybar}
 {footer()}
 {SCRIPT}
 </body></html>"""
 
 EVENTS = [
- dict(slug="musica-viva-2027", theme="musica", kicker="Miércoles 20 · Enero 2027", t="Música Viva",
+ dict(slug="musica-viva-2027", start="2027-01-20T18:00-06:00", end="2027-01-20T21:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=250, theme="musica", kicker="Miércoles 20 · Enero 2027", t="Música Viva",
       meta="6:00 pm · La Puerta Azul<br>Boulevard de Jin Xi 46, Ajijic", price="Preventa $250 MXN · $350 el día del evento",
       lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · bajo","Eleazar Soto · saxofón"],
       tag="Música original, una sola noche, irrepetible.", mp=MP_MUSICA, flyer="flyer-musica-viva.jpg",
       cta="Comprar boletos", extra="Boletos en Mia's Boutique y en línea."),
- dict(slug="sunset-set-2027", theme="sunset", kicker="Jueves 21 · Enero 2027", t="The Sunset Set",
+ dict(slug="sunset-set-2027", start="2027-01-21T18:00-06:00", end="2027-01-21T21:00-06:00", venue="Letra CH", street="Cosalá", price_num=700, theme="sunset", kicker="Jueves 21 · Enero 2027", t="The Sunset Set",
       meta="Cena 5:00 pm · Concierto 6:00 pm<br>Letra CH · Cosalá", price="$700 MXN · incluye cena y concierto",
       lineup=["Eleazar Soto Quartet","Cena de gala"],
       tag="One night, one sunset, never repeated. Aforo limitado.", mp=MP_SUNSET, flyer="flyer-sunset-set.jpg",
       cta="Comprar boletos", extra=""),
- dict(slug="sebastian-dominguez-2027", theme="sebas", kicker="Viernes 22 · Enero 2027", t="Sebastián Domínguez Quartet",
+ dict(slug="sebastian-dominguez-2027", start="2027-01-22T18:00-06:00", end="2027-01-22T21:00-06:00", venue="4to Sentido Restaurant", street="Chulavista 89, San Antonio Tlayacapan", price_num=700, theme="sebas", kicker="Viernes 22 · Enero 2027", t="Sebastián Domínguez Quartet",
       meta="Cena 5:00 pm · Concierto 6:00 pm<br>4to Sentido Restaurant · Chulavista 89, San Antonio Tlayacapan", price="$700 MXN · incluye cena y concierto · bebidas aparte",
       lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · bajo","Eleazar Soto · saxofón"],
       tag="Jazz para saborear. Una sola noche, irrepetible.", mp=MP_SEBAS, flyer="flyer-sebastian.jpg",
       cta="Comprar boletos", extra="Informes · WhatsApp 33 19 78 01 96"),
- dict(slug="master-class-2027", theme="master", kicker="Martes 19 · Enero 2027", t="Master Class · Armonía Modal",
+ dict(slug="master-class-2027", start="2027-01-19T16:00-06:00", end="2027-01-19T18:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=0, theme="master", kicker="Martes 19 · Enero 2027", t="Master Class · Armonía Modal",
       meta="4:00 pm – 6:00 pm · La Puerta Azul<br>Boulevard de Jin Xi 46, Ajijic", price="Entrada libre · confirma tu lugar",
       lineup=["Impartida por Sebastián Domínguez"],
       tag="Herramientas para la construcción de un pensamiento libre en la composición e interpretación.", mp=None, flyer=None,
@@ -125,9 +145,10 @@ EVENTS = [
 
 def event_page(e):
     t = e["theme"]
-    img = f'<div class="hero-img"><img src="/assets/flyers/{e["flyer"]}" alt="Flyer {html.escape(e["t"])}"></div>' if e["flyer"] else ""
+    img = f'<div class="hero-img"><img loading="eager" fetchpriority="high" width="1200" height="1600" src="/assets/flyers/{e["flyer"]}" alt="Flyer {html.escape(e["t"])}"></div>' if e["flyer"] else ""
     href = e["mp"] or WA_FLYER
     cta_label = e["cta"]
+    e.setdefault("faq_buy", "Usa el botón de compra: el pago se procesa en Mercado Pago." if e["mp"] else "Confirma tu lugar escribiendo por WhatsApp; la entrada es libre.")
     buy = f'<a class="btn" href="{href}">{cta_label} →</a>'
     bar = f'<div class="buybar"><span class="serif">{html.escape(e["t"])}</span><a class="btn" href="{href}">{cta_label}</a></div>'
     lineup = "".join(f"<span class='chip'>{html.escape(x)}</span>" for x in e["lineup"])
@@ -145,25 +166,42 @@ def event_page(e):
 </div></section>
 <div class="marquee"><div>{" <span>✦</span> ".join(html.escape(x) for x in e["lineup"])} <span>✦</span> {html.escape(e["t"])}</div></div>
 <section class="wrap rv" style="padding:clamp(40px,6vw,80px) 0"><p class="kicker">Lineup</p><h2>Quiénes tocan</h2><div class="chips">{lineup}</div></section>
+<section class="wrap rv" style="padding-bottom:20px"><p class="kicker">Preguntas frecuentes</p><h2>Antes de llegar</h2>
+<div class="faq">
+<details><summary>¿Cómo compro boletos?</summary><p>{e["faq_buy"]}</p></details>
+<details><summary>¿Dónde es el evento?</summary><p>{e["venue"]}, {e["street"]}, Ajijic, Jalisco.</p></details>
+<details><summary>¿Hay estacionamiento o llegada en transporte?</summary><p>Consulta la dirección en el mapa de Google antes de salir; te recomendamos llegar 20 minutos antes del inicio.</p></details>
+</div></section>
 <section class="wrap rv" style="padding-bottom:40px"><p class="kicker">Parte del Encuentro</p><h2>4º Encuentro Internacional de Músicos de Jazz</h2>
 <p>Cuatro días de jazz en Ajijic, del 19 al 22 de enero de 2027. <a href="/">Ver el programa completo →</a></p></section>
 """
-    return page(e["t"], t, body, bar)
+    ev = {"@context":"https://schema.org","@type":"MusicEvent" if e["slug"]!="master-class-2027" else "EducationEvent",
+          "name": e["t"], "startDate": e["start"], "endDate": e["end"], "eventStatus":"https://schema.org/EventScheduled",
+          "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
+          "location":{"@type":"Place","name":e["venue"],"address":{"@type":"PostalAddress","streetAddress":e["street"],"addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"}},
+          "performer":[{"@type":"Person","name":n.split(" · ")[0]} for n in e["lineup"]],
+          "organizer":{"@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/"},
+          "image":[f"https://rezzonante.com/assets/flyers/{e['flyer']}"] if e["flyer"] else []}
+    if e["mp"]:
+        ev["offers"]={"@type":"Offer","url":e["mp"],"price":e["price_num"],"priceCurrency":"MXN","availability":"https://schema.org/InStock","validFrom":"2026-12-19"}
+    return page(e["t"], t, body, bar, desc=e["tag"], image=f"/assets/flyers/{e['flyer']}" if e["flyer"] else "/assets/rz-wordmark.png", jsonld=ev)
 
 def home():
     cards = "".join(f"""<a class="box rv" href="/{e["slug"]}/" style="text-decoration:none;display:block">
 <p class="kicker">{e["kicker"]}</p><h3>{html.escape(e["t"])}</h3><p class="meta">{e["meta"]}</p></a>""" for e in EVENTS if False)
     body = f"""
-<section class="hero"><div class="wrap hero-grid">
+<section class="hero" aria-labelledby="t-home"><div class="wrap hero-grid">
  <div class="hero-copy">
   <p class="kicker">Ajijic · Jalisco · 19 – 22 enero 2027</p>
-  <h1 style="margin-top:14px">Encuentro Internacional de Músicos de Jazz</h1>
+  <h1 id="t-home" style="margin-top:14px">Encuentro Internacional de Músicos de Jazz</h1>
   <p style="margin-top:18px">Cuatro noches de jazz junto al Lago de Chapala: una master class, tres conciertos y una sola semana de música viva.</p>
   <div style="margin-top:26px"><a class="btn" href="#programa">Ver programa →</a> <a class="btn ghost" href="/producciones/" style="margin-left:10px">Rezzonante Producciones</a></div>
  </div>
  <div class="hero-img"><img src="/assets/flyers/flyer-musica-viva.jpg" alt="Música Viva 2027"></div>
 </div></section>
 <div class="marquee"><div>Master Class <span>✦</span> Música Viva <span>✦</span> The Sunset Set <span>✦</span> Sebastián Domínguez Quartet <span>✦</span> Recording Session <span>✦</span></div></div>
+<section class="wrap rv" aria-label="Cifras"><div class="stats">
+<div><b>135+</b><span>conciertos producidos</span></div><div><b>25+</b><span>años enseñando música</span></div><div><b>7</b><span>países en el escenario</span></div><div><b>8</b><span>temporadas de El Lago Suena</span></div></div></section>
 <section id="programa" class="wrap rv" style="padding:clamp(48px,7vw,90px) 0 20px"><p class="kicker">Programa</p><h2>Cuatro días</h2>
 <div class="tline">
  <div><b>Martes 19 de enero</b>Master Class «Armonía Modal» con Sebastián Domínguez · 4:00–6:00 pm · entrada libre</div>
@@ -178,7 +216,7 @@ def home():
  <a class="box rv" href="/sebastian-dominguez-2027/" style="text-decoration:none"><p class="kicker">22 ene · $700 MXN</p><h3>Sebastián Domínguez</h3><p class="meta">Quartet · 4to Sentido</p></a>
 </div></section>
 """
-    return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body)
+    return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body, desc="Cuatro noches de jazz en Ajijic, Jalisco, del 19 al 22 de enero de 2027.", jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
 
 def write(path, text):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)

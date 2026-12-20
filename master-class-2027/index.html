@@ -1,6 +1,11 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Master Class · Armonía Modal · Rezzonante</title>
+<meta name="description" content="Herramientas para la construcción de un pensamiento libre en la composición e interpretación.">
+<meta property="og:title" content="Master Class · Armonía Modal · Rezzonante"><meta property="og:description" content="Herramientas para la construcción de un pensamiento libre en la composición e interpretación."><meta property="og:image" content="https://rezzonante.com/assets/rz-wordmark.png"><meta property="og:type" content="website">
+<meta name="theme-color" content="#14262A">
+<link rel="preconnect" href="https://mpago.la">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationEvent", "name": "Master Class · Armonía Modal", "startDate": "2027-01-19T16:00-06:00", "endDate": "2027-01-19T18:00-06:00", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "La Puerta Azul", "address": {"@type": "PostalAddress", "streetAddress": "Boulevard de Jin Xi 46", "addressLocality": "Ajijic", "addressRegion": "Jalisco", "addressCountry": "MX"}}, "performer": [{"@type": "Person", "name": "Impartida por Sebastián Domínguez"}], "organizer": {"@type": "Organization", "name": "Rezzonante Producciones", "url": "https://rezzonante.com/"}, "image": []}</script>
 <style>:root{--bg:#F4EEE2;--ink:#14262A;--acc:#0E7C7B;--accTxt:#F4EEE2;--nav:#14262A;--navtxt:#F4EEE2;--card:#FBF7EE;--line:#DCCDB0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -58,11 +63,25 @@ footer a{color:var(--navtxt)}
  .nav nav{display:none}
  .buybar{display:flex}
 }
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+.faq{margin-top:28px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-family:Georgia,serif;font-size:clamp(18px,2vw,22px);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-family:Arial,sans-serif;font-size:24px;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:10px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:30px}
+.stats div{border-top:2px solid var(--acc);padding-top:12px}
+.stats b{display:block;font-family:Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,44px);color:var(--acc)}
+.stats span{font-size:14px;opacity:.85}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style></head><body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="nav"><a href="/"><img src="/assets/rz-wordmark.png" alt="Rezzonante"></a>
 <nav><a href="/">Encuentro 2027</a><a href="/producciones/">Producciones</a><a href="/estudio/">Estudio</a><a href="/#contacto">Contacto</a></nav></header>
-<main>
+<main id="contenido">
 <section class="hero"><div class="wrap hero-grid">
  <div class="hero-copy">
   <p class="kicker">Martes 19 · Enero 2027 · Encuentro Ajijic 2027</p>
@@ -75,6 +94,12 @@ footer a{color:var(--navtxt)}
 </div></section>
 <div class="marquee"><div>Impartida por Sebastián Domínguez <span>✦</span> Master Class · Armonía Modal</div></div>
 <section class="wrap rv" style="padding:clamp(40px,6vw,80px) 0"><p class="kicker">Lineup</p><h2>Quiénes tocan</h2><div class="chips"><span class='chip'>Impartida por Sebastián Domínguez</span></div></section>
+<section class="wrap rv" style="padding-bottom:20px"><p class="kicker">Preguntas frecuentes</p><h2>Antes de llegar</h2>
+<div class="faq">
+<details><summary>¿Cómo compro boletos?</summary><p>Confirma tu lugar escribiendo por WhatsApp; la entrada es libre.</p></details>
+<details><summary>¿Dónde es el evento?</summary><p>La Puerta Azul, Boulevard de Jin Xi 46, Ajijic, Jalisco.</p></details>
+<details><summary>¿Hay estacionamiento o llegada en transporte?</summary><p>Consulta la dirección en el mapa de Google antes de salir; te recomendamos llegar 20 minutos antes del inicio.</p></details>
+</div></section>
 <section class="wrap rv" style="padding-bottom:40px"><p class="kicker">Parte del Encuentro</p><h2>4º Encuentro Internacional de Músicos de Jazz</h2>
 <p>Cuatro días de jazz en Ajijic, del 19 al 22 de enero de 2027. <a href="/">Ver el programa completo →</a></p></section>
 </main>
