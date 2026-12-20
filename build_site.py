@@ -818,6 +818,9 @@ BP_DESC = {
  },
 }
 
+def _buybar(title, label):
+    return f'<div class="buybar"><span class="serif">{html.escape(title)}</span><a class="btn" href="#paso-1">{label}</a></div>'
+
 def buy_page(e):
     P = POSTER[e["slug"]]
     href = e["mp"] or WA_FLYER
@@ -851,7 +854,7 @@ def buy_page(e):
   <div class="bp-price on"><small>Entrada</small><strong>{html.escape(P["price"])}</strong><em>{html.escape(P["price_note"])}</em></div>
  </div>
  <hr>
- <div class="bp-step"><span class="bp-num">1</span><h2>Confirma tu lugar</h2></div>
+ <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Confirma tu lugar</h2></div>
  <a class="bp-btn" href="{wa_href}">Confirmar por WhatsApp</a>
  <p class="bp-hint">{html.escape(P["buy_note"])}</p>
  <p class="bp-help">{html.escape(P["tag"])}</p>
@@ -862,7 +865,7 @@ def buy_page(e):
  </div>
 </div></main>
 """
-        return page(e["t"], t, body, "", desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
+        return page(e["t"], t, body, _buybar(e["t"], "Confirmar mi lugar"), desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
 
     price_title = "Boleto" if e["slug"] != "musica-viva-2027" else "Entrada"
     if P["program"]:
@@ -901,7 +904,7 @@ def buy_page(e):
   <div class="bp-price"><small>Compra</small><strong>Mercado Pago</strong><em>{html.escape(P["buy_note"])}</em></div>
  </div>
  <hr>
- <div class="bp-step"><span class="bp-num">1</span><h2>Paga tu boleto</h2></div>
+ <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Paga tu boleto</h2></div>
  <a class="bp-btn" href="{href}">{html.escape(e["cta"])}</a>
  <p class="bp-hint">Pago seguro con Mercado Pago</p>
  <p class="bp-bank-title">— o transfiere manualmente con estos datos —</p>
@@ -921,7 +924,7 @@ def buy_page(e):
  </div>
 </div></main>
 """
-    return page(e["t"], t, body, "", desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
+    return page(e["t"], t, body, _buybar(e["t"], "Comprar boletos"), desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
 
 EN_EVENT = {
  "musica-viva-2027": dict(
@@ -996,14 +999,14 @@ def buy_page_en(e):
  <h2>Admission</h2>
  <div class="bp-prices"><div class="bp-price on"><small>Admission</small><strong>{html.escape(E["price"])}</strong><em>{html.escape(E["price_note"])}</em></div></div>
  <hr>
- <div class="bp-step"><span class="bp-num">1</span><h2>Confirm your spot</h2></div>
+ <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Confirm your spot</h2></div>
  <a class="bp-btn" href="{wa_href}">Confirm on WhatsApp</a>
  <p class="bp-hint"><a href="{wa_href_es}">Confirmar por WhatsApp en español</a></p>
  <p class="bp-help">{html.escape(E["tag"])}</p>
  {back}
 </div></main>
 """
-        return page(e["t"], t, body, "", desc=E["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
+        return page(e["t"], t, body, _buybar(e["t"], "Confirm my spot"), desc=E["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
 
     price_title = E["price_title"]
     if E["program"]:
@@ -1039,7 +1042,7 @@ def buy_page_en(e):
   <div class="bp-price"><small>Purchase</small><strong>Mercado Pago</strong><em>{html.escape(E["buy_note"])}</em></div>
  </div>
  <hr>
- <div class="bp-step"><span class="bp-num">1</span><h2>Pay for your ticket</h2></div>
+ <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Pay for your ticket</h2></div>
  <a class="bp-btn" href="{href}">{html.escape(E["cta"])}</a>
  <p class="bp-hint">Secure payment with Mercado Pago</p>
  <p class="bp-bank-title">— or transfer manually with these details —</p>
@@ -1055,7 +1058,7 @@ def buy_page_en(e):
  {back}
 </div></main>
 """
-    return page(e["t"], t, body, "", desc=E["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
+    return page(e["t"], t, body, _buybar(e["t"], "Buy tickets"), desc=E["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
 
 def event_page(e):
     if e["slug"] in POSTER:
