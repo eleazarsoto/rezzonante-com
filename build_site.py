@@ -44,10 +44,11 @@ p{font-size:clamp(16px,1.6vw,18px);max-width:62ch}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .chip{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
 .hero{position:relative;z-index:1;padding:clamp(40px,8vw,96px) 0 clamp(40px,6vw,72px);overflow:hidden}
+body>*:not(.site-back):not(.site-back-img){position:relative;z-index:1}
 .site-back{position:fixed;z-index:0;top:0;right:0;height:100vh;aspect-ratio:3/4;pointer-events:none;overflow:hidden}
 .site-back::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--bg) 18%,rgba(0,0,0,0) 62%)}
 .site-back-img{position:fixed;z-index:0;right:-6%;bottom:-3%;width:min(56vw,860px);height:auto;opacity:.55;pointer-events:none}
-@media (max-width:820px){.site-back{height:auto;width:100vw;top:auto;bottom:0;right:auto;left:0;aspect-ratio:3/4;opacity:.35}.site-back::after{background:linear-gradient(to bottom,var(--bg) 0,rgba(0,0,0,0) 60%)}}
+@media (max-width:820px){.site-back{height:auto;width:100vw;top:auto;bottom:0;right:auto;left:0;aspect-ratio:3/4;opacity:.16}.site-back::after{background:linear-gradient(to bottom,var(--bg) 0,rgba(0,0,0,0) 60%)}.site-back-img{display:none}}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,64px);align-items:center}
 .hero-img{border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(0,0,0,.45);animation:float 7s ease-in-out infinite}
 .hero-img img{width:100%;height:auto;transform:scale(1.04);transition:transform 1.2s ease}
@@ -77,6 +78,9 @@ footer a{color:var(--navtxt)}
 .hero-copy > *:nth-child(2){animation-delay:.12s}.hero-copy > *:nth-child(3){animation-delay:.24s}.hero-copy > *:nth-child(4){animation-delay:.36s}
 @media (max-width:820px){
  .hero-grid{grid-template-columns:1fr}
+ .hero-grid>.hero-copy{order:1}
+ .hero-grid>.hero-img,.hero-grid>.hero-scene{order:2;margin-top:28px;max-height:300px;overflow:hidden}
+ .hero-copy .btn{margin:6px 10px 6px 0}
  .hero-img{order:-1;max-width:420px;margin:0 auto;width:100%}
  .nav nav{display:none}
  .buybar{display:flex}
@@ -193,6 +197,8 @@ FLY_CSS = """
 .fly-noche .ph{left:8%;top:6%;width:84%;height:auto;aspect-ratio:860/600;border-radius:6px}
 .fly-noche .art{top:auto;left:auto;right:-3%;bottom:-2%;width:62%;height:auto;aspect-ratio:1}
 .fly-noche .badge{left:4%;top:4%}
+.lg-light{background:#FFF3E0;border-radius:14px;padding:18px 24px;margin:0 auto;max-width:360px}
+.lg-light img{max-height:120px;width:auto;margin:0 auto}
 .fly-logo{position:absolute;z-index:3;left:4%;bottom:4%;width:30%;height:auto;max-height:24%;object-fit:contain}
 .fly-sebas{max-width:520px;aspect-ratio:3/4;overflow:hidden}
 .site-back.fly-sebas{max-width:none;position:fixed;margin:0}
@@ -416,7 +422,7 @@ def event_page(e):
       "master-class-2027": ('/assets/kit/puerta_azul_azul_completo.png', 'Sede: La Puerta Azul'),
     }
     src, label = org_map[e["slug"]]
-    org = f'<a class="logo-card" href="/producciones/"><div class="lg"><img src="{src}" alt="{html.escape(label)}" loading="lazy"></div><p>{html.escape(label)}</p></a>'
+    org = f'<a class="logo-card" href="/producciones/"><div class="lg lg-light"><img src="{src}" alt="{html.escape(label)}" loading="lazy"></div><p>{html.escape(label)}</p></a>'
     body = f"""
 <section class="hero"><div class="wrap hero-grid">
  <div class="hero-copy">
@@ -429,7 +435,7 @@ def event_page(e):
  {img}
 </div></section>
 <div class="marquee"><div>{" <span>✦</span> ".join(html.escape(x) for x in e["lineup"])} <span>✦</span> {html.escape(e["t"])}</div></div>
-<section class="wrap rv" style="padding:clamp(40px,6vw,80px) 0"><p class="kicker">Lineup</p><h2>Quiénes tocan</h2><div class="chips">{lineup}</div></section>
+<section class="wrap rv" style="padding-top:clamp(40px,6vw,80px);padding-bottom:0"><p class="kicker">Lineup</p><h2>Quiénes tocan</h2><div class="chips">{lineup}</div></section>
 {portrait}
 <section class="wrap rv" style="padding-bottom:20px"><p class="kicker">Organiza</p><div class="logos" style="margin-top:14px">{org}</div></section>
 <section class="wrap rv" style="padding-bottom:20px"><p class="kicker">Preguntas frecuentes</p><h2>Antes de llegar</h2>
@@ -462,41 +468,41 @@ def home():
   <p class="kicker">Ajijic · Jalisco · 19 – 22 enero 2027</p>
   <h1 id="t-home" style="margin-top:14px">Encuentro Internacional de Músicos de Jazz</h1>
   <p style="margin-top:18px">Cuatro noches de jazz junto al Lago de Chapala: una master class, tres conciertos y una sola semana de música viva.</p>
-  <div style="margin-top:26px"><a class="btn" href="#programa">Ver programa →</a> <a class="btn ghost" href="/producciones/" style="margin-left:10px">Producciones</a></div>
+  <div style="margin-top:26px"><a class="btn" href="#programa">Ver programa →</a> <a class="btn ghost" href="/producciones/" style="margin-left:0">Producciones</a></div>
  </div>
  <div class="hero-img hero-scene">{scene("encuentro")}</div>
 </div></section>
 <div class="marquee"><div>Master Class <span>✦</span> Música Viva <span>✦</span> The Sunset Set <span>✦</span> Sebastián Domínguez Quartet <span>✦</span> Recording Session <span>✦</span></div></div>
 <section class="wrap rv" aria-label="Cifras"><div class="stats">
 <div><b>135+</b><span>conciertos producidos</span></div><div><b>25+</b><span>años enseñando música</span></div><div><b>7</b><span>países en el escenario</span></div><div><b>8</b><span>temporadas de El Lago Suena</span></div></div></section>
-<section id="quienes" class="wrap rv" style="padding:clamp(40px,6vw,70px) 0 10px"><p class="kicker">Lineup</p><h2>Quiénes tocan</h2>
+<section id="quienes" class="wrap rv" style="padding-top:clamp(40px,6vw,70px);padding-bottom:10px"><p class="kicker">Lineup</p><h2>Quiénes tocan</h2>
 <div class="team">
  <figure><img src="/assets/photos/gilberto-rios.jpg" alt="Gilberto Ríos tocando el contrabajo" loading="lazy" width="800" height="533"><figcaption><b>Gilberto Ríos</b><span>Contrabajo</span></figcaption></figure>
  <figure><img src="/assets/photos/pablo-loaiza.jpg" alt="Pablo Loaiza en la batería" loading="lazy" width="800" height="533"><figcaption><b>Pablo Loaiza</b><span>Batería</span></figcaption></figure>
  <figure><img src="/assets/photos/sebastian-dominguez.jpg" alt="Sebastián Domínguez con su guitarra" loading="lazy" width="800" height="622"><figcaption><b>Sebastián Domínguez</b><span>Guitarra</span></figcaption></figure>
  <figure><img src="/assets/photos/eleazar-soto.jpg" alt="Eleazar Soto con su saxofón" loading="lazy" width="800" height="800"><figcaption><b>Eleazar Soto</b><span>Saxofón</span></figcaption></figure>
 </div></section>
-<section id="programa" class="wrap rv" style="padding:clamp(48px,7vw,90px) 0 20px"><p class="kicker">Programa</p><h2>Cuatro días</h2>
+<section id="programa" class="wrap rv" style="padding-top:clamp(48px,7vw,90px);padding-bottom:20px"><p class="kicker">Programa</p><h2>Cuatro días</h2>
 <div class="tline">
  <div><b>Martes 19 de enero</b>Master Class «Armonía Modal» con Sebastián Domínguez · 4:00–6:00 pm · entrada libre</div>
  <div><b>Miércoles 20 de enero</b>Música Viva · 6:00 pm · La Puerta Azul</div>
  <div><b>Jueves 21 de enero</b>The Sunset Set · cena 5:00 pm · concierto 6:00 pm · Letra CH, Cosalá</div>
  <div><b>Viernes 22 de enero</b>Sebastián Domínguez Quartet · cena 5:00 pm · concierto 6:00 pm · 4to Sentido</div>
 </div></section>
-<section class="wrap" style="padding:20px 0 40px"><div class="split">
+<section class="wrap" style="padding-top:20px;padding-bottom:40px"><div class="split">
  <a class="box rv" href="/master-class-2027/" style="text-decoration:none"><p class="kicker">Gratis · 19 ene</p><h3>Master Class</h3><p class="meta">Armonía Modal · La Puerta Azul</p></a>
  <a class="box rv" href="/musica-viva-2027/" style="text-decoration:none"><p class="kicker">20 ene · $250 MXN</p><h3>Música Viva</h3><p class="meta">Sebastián, Pablo, Gilberto y Eleazar</p></a>
  <a class="box rv" href="/sunset-set-2027/" style="text-decoration:none"><p class="kicker">21 ene · $700 MXN</p><h3>The Sunset Set</h3><p class="meta">Cena de gala · Letra CH, Cosalá</p></a>
  <a class="box rv" href="/sebastian-dominguez-2027/" style="text-decoration:none"><p class="kicker">22 ene · $700 MXN</p><h3>Sebastián Domínguez</h3><p class="meta">Quartet · 4to Sentido</p></a>
 </div></section>
-<section class="wrap rv" style="padding:30px 0 10px"><p class="kicker">Cuatro momentos</p><h2>Un disco por noche</h2>
+<section class="wrap rv" style="padding-top:30px;padding-bottom:10px"><p class="kicker">Cuatro momentos</p><h2>Un disco por noche</h2>
 <div class="logos">
  <div class="logo-card disc"><div class="lg">{kit("azul_disco_dia.svg","19 de enero · día")}</div><p>19 ene · Master Class · día</p></div>
  <div class="logo-card disc"><div class="lg">{kit("azul_disco_tarde.svg","20 de enero · tarde")}</div><p>20 ene · Música Viva · tarde</p></div>
  <div class="logo-card disc"><div class="lg">{kit("color_disco_tarde.svg","21 de enero · atardecer")}</div><p>21 ene · The Sunset Set · atardecer</p></div>
  <div class="logo-card disc"><div class="lg">{kit("color_disco_noche.svg","22 de enero · noche")}</div><p>22 ene · Sebastián Domínguez · noche</p></div>
 </div></section>
-<section class="wrap rv" style="padding:30px 0 60px"><p class="kicker">Aliados y proyectos</p><h2>Quiénes nos acompañan</h2>
+<section class="wrap rv" style="padding-top:30px;padding-bottom:60px"><p class="kicker">Aliados y proyectos</p><h2>Quiénes nos acompañan</h2>
 <div class="logos">
  <a class="logo-card" href="/producciones/"><div class="lg"><img src="/assets/site/ciclo-jazz-2026.png" alt="Ciclo Internacional de Jazz El Lago Suena 2026" loading="lazy"></div><p>Historia · El Lago Suena 2026</p></a>
  <a class="logo-card" href="/producciones/"><div class="lg"><img src="/assets/site/juntos-lago-suene.png" alt="Juntos hacemos que el Lago suene" loading="lazy"></div><p>Juntos hacemos que el Lago suene</p></a>
