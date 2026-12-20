@@ -620,6 +620,7 @@ def poster_page(e):
 
 
 BUY_CSS = """
+.bp .bp-policy{font-size:15px;line-height:1.5;margin:14px 0 0;max-width:60ch;opacity:.85}
 .bp .bp-desc{font-size:18px;line-height:1.6;margin:18px 0 6px;max-width:60ch}
 .bp{background:var(--bg);color:var(--ink);min-height:100vh;padding:clamp(96px,12vh,120px) clamp(20px,5vw,40px) 72px}
 .bp-in{max-width:590px;margin:0 auto}
@@ -953,6 +954,7 @@ def buy_page(e):
   <div class="bp-row"><span>Concepto</span><span>{html.escape(P["h1"])}</span></div>
  </div>
  <p class="bp-help">{html.escape(P["faq_buy"])}</p>
+<p class="bp-policy"><b>Cambios y reembolsos:</b> Boletos no reembolsables. Puedes cambiar el nombre del asistente avisando con 48 horas de anticipación.</p>
  <hr>
  {step2_html}
  <div class="bp-foot">
@@ -1089,6 +1091,7 @@ def buy_page_en(e):
   <div class="bp-row"><span>Concept</span><span>{html.escape(P["h1"])}</span></div>
  </div>
  <p class="bp-help">{html.escape(E["faq_buy"])}</p>
+<p class="bp-policy"><b>Changes and refunds:</b> Tickets are non-refundable. You may change the attendee's name by notifying us at least 48 hours in advance.</p>
  <hr>
  {step2_html}
  {back}
