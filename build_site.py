@@ -165,6 +165,10 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>"""
 
 THEMES = {
  "encuentro": dict(bg="#FAF8F2", ink="#262B80", acc="#353B94", accTxt="#FAF8F2", nav="#262B80", navtxt="#FAF8F2", card="#FFFFFF", line="#D9DBEA"),
+ # Sunset Set: marino + dorado / durazno (línea a color del kit)
+ "sunset": dict(bg="#0B1B2C", ink="#FFF3E0", acc="#F2B560", accTxt="#0B1B2C", nav="#071420", navtxt="#FFF3E0", card="#132A40", line="#24405C"),
+ # Viernes · Sebastián Domínguez Quartet: índigo + rosa (línea a color del kit)
+ "viernes": dict(bg="#232B70", ink="#FFF3E0", acc="#E08AA0", accTxt="#1A1F55", nav="#1A1F55", navtxt="#FFF3E0", card="#2C3582", line="#3E4799"),
 }
 
 ART_CSS = """
@@ -279,16 +283,17 @@ def footer():
 Organiza Rezzonante Producciones · <a href="{WA_STUDIO}">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com</footer>"""
 
 def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png", jsonld=None):
+    T = THEMES[theme]
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f"""<!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · Rezzonante</title>
 <meta name="description" content="{html.escape(desc)}">
 <meta property="og:title" content="{html.escape(title)} · Rezzonante"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="https://rezzonante.com{image}"><meta property="og:type" content="website">
-<meta name="theme-color" content="{THEMES['encuentro']['nav']}">
+<meta name="theme-color" content="{T['nav']}">
 <link rel="preconnect" href="https://mpago.la">
 {ld}
-<style>{vars_(THEMES["encuentro"])}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}</style></head><body>
+<style>{vars_(T)}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}</style></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 {nav()}
 <main id="contenido">{body}</main>
@@ -298,22 +303,22 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 </body></html>"""
 
 EVENTS = [
- dict(slug="musica-viva-2027", start="2027-01-20T18:00-06:00", end="2027-01-20T21:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=250, theme="musica", kicker="Miércoles 20 · Enero 2027", t="Música Viva",
+ dict(slug="musica-viva-2027", theme="encuentro", start="2027-01-20T18:00-06:00", end="2027-01-20T21:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=250, kicker="Miércoles 20 · Enero 2027", t="Música Viva",
       meta="6:00 pm · La Puerta Azul<br>Boulevard de Jin Xi 46, Ajijic", price="Preventa $250 MXN · $350 el día del evento",
       lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · bajo","Eleazar Soto · saxofón"],
       tag="Música original, una sola noche, irrepetible.", mp=MP_MUSICA, flyer="flyer-musica-viva.jpg",
       cta="Comprar boletos", extra="Boletos en Mia's Boutique y en línea."),
- dict(slug="sunset-set-2027", start="2027-01-21T18:00-06:00", end="2027-01-21T21:00-06:00", venue="Letra CH", street="Cosalá", price_num=700, theme="sunset", kicker="Jueves 21 · Enero 2027", t="The Sunset Set",
+ dict(slug="sunset-set-2027", theme="sunset", start="2027-01-21T18:00-06:00", end="2027-01-21T21:00-06:00", venue="Letra CH", street="Cosalá", price_num=700, kicker="Jueves 21 · Enero 2027", t="The Sunset Set",
       meta="Cena 5:00 pm · Concierto 6:00 pm<br>Letra CH · Cosalá", price="$700 MXN · incluye cena y concierto",
       lineup=["Eleazar Soto Quartet","Cena de gala"],
       tag="One night, one sunset, never repeated. Aforo limitado.", mp=MP_SUNSET, flyer="flyer-sunset-set.jpg",
       cta="Comprar boletos", extra=""),
- dict(slug="sebastian-dominguez-2027", start="2027-01-22T18:00-06:00", end="2027-01-22T21:00-06:00", venue="4to Sentido Restaurant", street="Chulavista 89, San Antonio Tlayacapan", price_num=700, theme="sebas", kicker="Viernes 22 · Enero 2027", t="Sebastián Domínguez Quartet",
+ dict(slug="sebastian-dominguez-2027", theme="viernes", start="2027-01-22T18:00-06:00", end="2027-01-22T21:00-06:00", venue="4to Sentido Restaurant", street="Chulavista 89, San Antonio Tlayacapan", price_num=700, kicker="Viernes 22 · Enero 2027", t="Sebastián Domínguez Quartet",
       meta="Cena 5:00 pm · Concierto 6:00 pm<br>4to Sentido Restaurant · Chulavista 89, San Antonio Tlayacapan", price="$700 MXN · incluye cena y concierto · bebidas aparte",
       lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · bajo","Eleazar Soto · saxofón"],
       tag="Jazz para saborear. Una sola noche, irrepetible.", mp=MP_SEBAS, flyer="flyer-sebastian.jpg",
       cta="Comprar boletos", extra="Informes · WhatsApp 33 19 78 01 96"),
- dict(slug="master-class-2027", start="2027-01-19T16:00-06:00", end="2027-01-19T18:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=0, theme="master", kicker="Martes 19 · Enero 2027", t="Master Class · Armonía Modal",
+ dict(slug="master-class-2027", theme="encuentro", start="2027-01-19T16:00-06:00", end="2027-01-19T18:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=0, kicker="Martes 19 · Enero 2027", t="Master Class · Armonía Modal",
       meta="4:00 pm – 6:00 pm · La Puerta Azul<br>Boulevard de Jin Xi 46, Ajijic", price="Entrada libre · confirma tu lugar",
       lineup=["Impartida por Sebastián Domínguez"],
       tag="Herramientas para la construcción de un pensamiento libre en la composición e interpretación.", mp=None, flyer=None,
@@ -321,7 +326,7 @@ EVENTS = [
 ]
 
 def event_page(e):
-    t = "encuentro"
+    t = e["theme"]
     scene_key = {"musica-viva-2027":"encuentro","sunset-set-2027":"sunset","sebastian-dominguez-2027":"noche","master-class-2027":"master"}[e["slug"]]
     img = f'<div class="hero-img hero-scene">{scene(scene_key)}</div>'
     href = e["mp"] or WA_FLYER
