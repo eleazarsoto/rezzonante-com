@@ -1426,7 +1426,7 @@ def artist_block(slug, lang):
         parts.append(f'<h3>{html.escape(bio["name"])} · {html.escape(bio["role"])}</h3><p>{html.escape(bio["intro"])}</p><ul>{lis}</ul>')
     return f'<section class="bp-artist"><h2>{title}</h2>' + "".join(parts) + '</section>\n'
 
-TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}#quienes{position:relative;z-index:3;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}#programa{position:relative}.prog-art{position:absolute;right:0;top:0;bottom:0;width:46%;pointer-events:none;z-index:0}.prog-art img{width:100%;height:100%;object-fit:contain;object-position:right center;opacity:.35}#programa>*:not(.prog-art){position:relative;z-index:1}"
+TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}#quienes{position:relative;z-index:3;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}#programa{position:relative}.prog-art{position:absolute;right:0;top:50%;transform:translateY(-50%);width:46%;z-index:0}.prog-art .scene-box{width:100%}#programa>*:not(.prog-art){position:relative;z-index:1}"
 
 SYNOPSIS = {
  "master-class-2027": {"es": "Una clase abierta para músicos y estudiantes de la Ribera de Chapala sobre cómo construir un pensamiento libre en la composición y la interpretación.",
@@ -1461,7 +1461,7 @@ def prog_art(body):
     body = re.sub(r'<section class="wrap rv" aria-label="Cifras">.*?</section>\n?', '', body, flags=re.S)
     m = re.search(r'<section id="programa"[^>]*>', body)
     if m:
-        body = body[:m.end()] + '<div class="prog-art" aria-hidden="true"><img src="/assets/kit/azul_hero_completo.webp" alt=""></div>' + body[m.end():]
+        body = body[:m.end()] + '<div class="prog-art hero-scene" aria-hidden="true">' + scene("encuentro") + '</div>' + body[m.end():]
     return body
 
 
