@@ -37,7 +37,7 @@ p{font-size:clamp(16px,1.6vw,18px);max-width:62ch}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .nav{position:sticky;top:0;z-index:50;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px clamp(18px,4vw,40px);background:var(--nav);color:var(--navtxt);backdrop-filter:blur(8px)}
 .nav .brand{font-family:Georgia,serif;font-style:italic;font-size:20px;color:var(--navtxt);text-decoration:none}
-.nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.act-menu{position:relative}.act-menu summary{cursor:pointer;list-style:none}.act-menu summary::-webkit-details-marker{display:none}.act-menu summary::after{content:" ▾";font-size:11px}.act-menu>div{position:absolute;top:calc(100% + 10px);left:-8px;display:grid;gap:10px;min-width:240px;padding:14px 16px;background:var(--nav);color:var(--navtx);border-radius:12px;box-shadow:0 18px 36px -18px rgba(0,0,0,.5);z-index:60}.act-menu>div a{white-space:nowrap}
 .nav a{text-decoration:none;opacity:.85}
 .nav a:hover{opacity:1;text-decoration:underline}
 .btn{min-height:44px;display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--accTxt);font-weight:700;text-decoration:none;padding:16px 28px;border-radius:999px;font-size:15px;letter-spacing:.02em;transition:transform .25s ease,box-shadow .25s ease,background .25s}
@@ -353,14 +353,27 @@ def _lang_switch_href(lang, path):
         return path.replace("/en/", "/", 1) if path.startswith("/en/") else path
     return "/en" + path if path.startswith("/") else path
 
+ACT_MENU_ES = ('<details class="act-menu"><summary>Actividades</summary><div>'
+    '<a href="/master-class-2027/">Master Class</a>'
+    '<a href="/musica-viva-2027/">Música Viva</a>'
+    '<a href="/sunset-set-2027/">The Sunset Set</a>'
+    '<a href="/sebastian-dominguez-2027/">Sebastián Domínguez</a>'
+    '</div></details>')
+ACT_MENU_EN = ('<details class="act-menu"><summary>Activities</summary><div>'
+    '<a href="/en/master-class-2027/">Master Class</a>'
+    '<a href="/en/musica-viva-2027/">Música Viva</a>'
+    '<a href="/en/sunset-set-2027/">The Sunset Set</a>'
+    '<a href="/en/sebastian-dominguez-2027/">Sebastián Domínguez</a>'
+    '</div></details>')
+
 def nav(lang="es", cur=""):
     if lang == "en":
-        links = ('<a href="/en/#programa">Program</a><a href="/en/producciones/">Productions</a>'
+        links = ('<a href="/en/#programa">Program</a>' + ACT_MENU_EN + '<a href="/en/producciones/">Productions</a>'
                  '<a href="/en/estudio/">Studio</a><a href="/en/#contacto">Contact</a>')
         brand = "4th Encounter · Ajijic 2027"; ahref = "/en/"
         es_link = cur or "/"; en_link = "/en/" + cur.lstrip("/") if cur else "/en/"
     else:
-        links = ('<a href="/#programa">Programa</a><a href="/producciones/">Producciones</a>'
+        links = ('<a href="/#programa">Programa</a>' + ACT_MENU_ES + '<a href="/producciones/">Producciones</a>'
                  '<a href="/estudio/">Estudio</a><a href="/#contacto">Contacto</a>')
         brand = "4º Encuentro · Ajijic 2027"; ahref = "/"
         es_link = cur or "/"; en_link = "/en/" + cur.lstrip("/") if cur else "/en/"

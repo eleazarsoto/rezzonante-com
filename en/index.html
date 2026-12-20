@@ -22,7 +22,7 @@ p{font-size:clamp(16px,1.6vw,18px);max-width:62ch}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .nav{position:sticky;top:0;z-index:50;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px clamp(18px,4vw,40px);background:var(--nav);color:var(--navtxt);backdrop-filter:blur(8px)}
 .nav .brand{font-family:Georgia,serif;font-style:italic;font-size:20px;color:var(--navtxt);text-decoration:none}
-.nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}.act-menu{position:relative}.act-menu summary{cursor:pointer;list-style:none}.act-menu summary::-webkit-details-marker{display:none}.act-menu summary::after{content:" ▾";font-size:11px}.act-menu>div{position:absolute;top:calc(100% + 10px);left:-8px;display:grid;gap:10px;min-width:240px;padding:14px 16px;background:var(--nav);color:var(--navtx);border-radius:12px;box-shadow:0 18px 36px -18px rgba(0,0,0,.5);z-index:60}.act-menu>div a{white-space:nowrap}
 .nav a{text-decoration:none;opacity:.85}
 .nav a:hover{opacity:1;text-decoration:underline}
 .btn{min-height:44px;display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--accTxt);font-weight:700;text-decoration:none;padding:16px 28px;border-radius:999px;font-size:15px;letter-spacing:.02em;transition:transform .25s ease,box-shadow .25s ease,background .25s}
@@ -259,7 +259,7 @@ body>.pz-stage.pz-stage{position:fixed;inset:0;z-index:0;pointer-events:none;ove
 .team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}#quienes{position:relative;z-index:3;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}#programa{position:relative}.prog-art{position:absolute;right:-48px;top:50%;transform:translateY(-18%);width:46%;z-index:0}.prog-art .scene-box{width:100%}#programa>*:not(.prog-art){position:relative;z-index:1}</style></head><body>
 <a class="skip" href="#contenido">Skip to content</a>
 <header class="nav"><a class="brand" href="/en/">4th Encounter · Ajijic 2027</a>
-<nav><a href="/en/#programa">Program</a><a href="/en/producciones/">Productions</a><a href="/en/estudio/">Studio</a><a href="/en/#contacto">Contact</a><div class="lang-sw" role="group" aria-label="Idioma / Language"><a href="/" hreflang="es">ES</a><a href="/en/" hreflang="en" class=on>EN</a></div></nav></header>
+<nav><a href="/en/#programa">Program</a><details class="act-menu"><summary>Activities</summary><div><a href="/en/master-class-2027/">Master Class</a><a href="/en/musica-viva-2027/">Música Viva</a><a href="/en/sunset-set-2027/">The Sunset Set</a><a href="/en/sebastian-dominguez-2027/">Sebastián Domínguez</a></div></details><a href="/en/producciones/">Productions</a><a href="/en/estudio/">Studio</a><a href="/en/#contacto">Contact</a><div class="lang-sw" role="group" aria-label="Idioma / Language"><a href="/" hreflang="es">ES</a><a href="/en/" hreflang="en" class=on>EN</a></div></nav></header>
 <main id="contenido">
 <section class="hero" aria-labelledby="t-home"><div class="wrap hero-grid">
  <div class="hero-copy">
