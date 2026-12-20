@@ -166,9 +166,9 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>"""
 THEMES = {
  "encuentro": dict(bg="#FAF8F2", ink="#262B80", acc="#353B94", accTxt="#FAF8F2", nav="#262B80", navtxt="#FAF8F2", card="#FFFFFF", line="#D9DBEA"),
  # Sunset Set: marino + dorado / durazno (línea a color del kit)
- "sunset": dict(bg="#0B1B2C", ink="#FFF3E0", acc="#F2B560", accTxt="#0B1B2C", nav="#071420", navtxt="#FFF3E0", card="#132A40", line="#24405C"),
+ "sunset": dict(bg="#0D3B33", ink="#F4F1E4", acc="#F3C677", accTxt="#0D3B33", nav="#082A25", navtxt="#F4F1E4", card="#14524A", line="#24685D"),
  # Viernes · Sebastián Domínguez Quartet: índigo + rosa (línea a color del kit)
- "viernes": dict(bg="#232B70", ink="#FFF3E0", acc="#E08AA0", accTxt="#1A1F55", nav="#1A1F55", navtxt="#FFF3E0", card="#2C3582", line="#3E4799"),
+ "viernes": dict(bg="#2A1747", ink="#F3EAFB", acc="#D3B3F0", accTxt="#1E1033", nav="#1A0E2E", navtxt="#F3EAFB", card="#3A2360", line="#4E3377"),
  # Música Viva: turquesa profundo + durazno (paleta del kit)
  "musica": dict(bg="#0E2F36", ink="#F4F0E6", acc="#F6A56A", accTxt="#0E2F36", nav="#0A2228", navtxt="#F4F0E6", card="#163E47", line="#24535D"),
  # Master Class: papel crema + ciruela y rosa (paleta del kit)
@@ -314,7 +314,7 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 </body></html>"""
 
 EVENTS = [
- dict(slug="musica-viva-2027", theme="musica", start="2027-01-20T18:00-06:00", end="2027-01-20T21:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=250, kicker="Miércoles 20 · Enero 2027", t="Música Viva",
+ dict(slug="musica-viva-2027", theme="encuentro", start="2027-01-20T18:00-06:00", end="2027-01-20T21:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=250, kicker="Miércoles 20 · Enero 2027", t="Música Viva",
       meta="6:00 pm · La Puerta Azul<br>Boulevard de Jin Xi 46, Ajijic", price="Preventa $250 MXN · $350 el día del evento",
       lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · bajo","Eleazar Soto · saxofón"],
       tag="Música original, una sola noche, irrepetible.", mp=MP_MUSICA, flyer="flyer-musica-viva.jpg",
@@ -329,7 +329,7 @@ EVENTS = [
       lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · bajo","Eleazar Soto · saxofón"],
       tag="Jazz para saborear. Una sola noche, irrepetible.", mp=MP_SEBAS, flyer="flyer-sebastian.jpg",
       cta="Comprar boletos", extra="Informes · WhatsApp 33 19 78 01 96"),
- dict(slug="master-class-2027", theme="master", start="2027-01-19T16:00-06:00", end="2027-01-19T18:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=0, kicker="Martes 19 · Enero 2027", t="Master Class · Armonía Modal",
+ dict(slug="master-class-2027", theme="encuentro", start="2027-01-19T16:00-06:00", end="2027-01-19T18:00-06:00", venue="La Puerta Azul", street="Boulevard de Jin Xi 46", price_num=0, kicker="Martes 19 · Enero 2027", t="Master Class · Armonía Modal",
       meta="4:00 pm – 6:00 pm · La Puerta Azul<br>Boulevard de Jin Xi 46, Ajijic", price="Entrada libre · confirma tu lugar",
       lineup=["Impartida por Sebastián Domínguez"],
       tag="Herramientas para la construcción de un pensamiento libre en la composición e interpretación.", mp=None, flyer=None,
@@ -338,7 +338,7 @@ EVENTS = [
 
 def event_page(e):
     t = e["theme"]
-    scene_key = {"musica-viva-2027":"musica","sunset-set-2027":"sunset","sebastian-dominguez-2027":"noche","master-class-2027":"master"}[e["slug"]]
+    scene_key = {"musica-viva-2027":"encuentro","sunset-set-2027":"sunset","sebastian-dominguez-2027":"noche","master-class-2027":"master"}[e["slug"]]
     img = f'<div class="hero-img hero-scene">{scene(scene_key)}</div>'
     href = e["mp"] or WA_FLYER
     cta_label = e["cta"]
