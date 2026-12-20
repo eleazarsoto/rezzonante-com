@@ -186,8 +186,8 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));</script>"""
 
 THEMES = {
  "encuentro": dict(bg="#FAF8F2", ink="#262B80", acc="#353B94", accTxt="#FAF8F2", nav="#262B80", navtxt="#FAF8F2", card="#FFFFFF", line="#D9DBEA"),
- # Sunset Set: marino + dorado / durazno (línea a color del kit)
- "sunset": dict(bg="#0D3B33", ink="#F4F1E4", acc="#F3C677", accTxt="#0D3B33", nav="#082A25", navtxt="#F4F1E4", card="#14524A", line="#24685D"),
+ # Sunset Set: turquesa profundo y verde-agua de Letra CH (sampleado del logotipo)
+ "sunset": dict(bg="#063B36", ink="#F4F1E4", acc="#2FD3B5", accTxt="#063B36", nav="#042A26", navtxt="#F4F1E4", card="#0B5049", line="#1C6E63"),
  # Viernes · Sebastián Domínguez Quartet: índigo + rosa (línea a color del kit)
  "viernes": dict(bg="#1D0B2F", ink="#F0D4FF", acc="#F0D4FF", accTxt="#1D0B2F", nav="#0C0415", navtxt="#F0D4FF", card="#3A1852", line="#4E2A6A"),
  # Música Viva: turquesa profundo + durazno (paleta del kit)
@@ -263,11 +263,11 @@ def art_musica(t):
 
 def art_sunset(t):
     return f"""<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17614B"/><stop offset=".6" stop-color="#0D3A2C"/><stop offset="1" stop-color="#082A20"/></linearGradient>
-<linearGradient id="gsun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7CF8A"/><stop offset="1" stop-color="#E9A65A"/></linearGradient></defs>
+<defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E8A7B"/><stop offset=".6" stop-color="#063B36"/><stop offset="1" stop-color="#042A26"/></linearGradient>
+<linearGradient id="gsun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FEBD8"/><stop offset="1" stop-color="#1FB8A0"/></linearGradient></defs>
 <rect width="300" height="400" fill="url(#gs)"/>
 <circle cx="150" cy="190" r="86" fill="url(#gsun)" class="drift"/>
-<g fill="#0D3A2C">{''.join(f'<rect x="60" y="{y}" width="180" height="{h}"/>' for y,h in [(196,4),(212,3),(226,3),(238,2)])}</g>
+<g fill="#063B36">{''.join(f'<rect x="60" y="{y}" width="180" height="{h}"/>' for y,h in [(196,4),(212,3),(226,3),(238,2)])}</g>
 <g stroke="#F7CF8A" stroke-opacity=".45" stroke-width="2">{''.join(f'<line x1="70" y1="{y}" x2="230" y2="{y}"/>' for y in range(262,300,10))}</g>
 <text x="150" y="346" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="30" fill="#F7EBD0">The Sunset Set</text>
 <text x="150" y="368" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10" letter-spacing="4" fill="#F7CF8A">ONE NIGHT · ONE SUNSET</text></svg>"""
