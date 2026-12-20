@@ -6,6 +6,16 @@
 <meta name="theme-color" content="#262B80">
 <link rel="preconnect" href="https://mpago.la">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Rezzonante Producciones", "url": "https://rezzonante.com/", "address": {"@type": "PostalAddress", "addressLocality": "Ajijic", "addressRegion": "Jalisco", "addressCountry": "MX"}, "email": "rezzonante@gmail.com"}</script>
+<script>(function(){try{
+ var p=location.pathname,isEn=/^\/en(\/|$)/.test(p);
+ var es=isEn?(p.replace(/^\/en/,'')||'/'):p;
+ var en=isEn?p:(p==='/'?'/en/':'/en'+p);
+ var saved=localStorage.getItem('rz-lang');
+ var want=saved||((navigator.language||'es').toLowerCase().indexOf('en')===0?'en':'es');
+ if(want==='en'&&!isEn)location.replace(en);
+ else if(want==='es'&&isEn)location.replace(es);
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-sw a');if(a){try{localStorage.setItem('rz-lang',a.getAttribute('hreflang'))}catch(x){}}});
+}catch(e){}})();</script>
 <style>:root{--bg:#FAF8F2;--ink:#262B80;--acc:#353B94;--accTxt:#FAF8F2;--nav:#262B80;--navtxt:#FAF8F2;--card:#FFFFFF;--line:#D9DBEA}
 .lang-sw{display:inline-flex;gap:4px;margin-left:14px;vertical-align:middle}.lang-sw a{padding:3px 9px;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:12px;letter-spacing:.06em;opacity:.8}.lang-sw a.on{opacity:1;background:rgba(255,255,255,.18)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -221,6 +231,8 @@ h2.in::after{width:56px}
 .js .ticket:hover .qr img{transform:scale(1.03)}
 
 @media (max-width:760px){
+ .lang-sw{display:inline-flex;margin:0 0 0 auto}
+ .lang-sw a{font-size:15px;padding:7px 14px;opacity:1;font-weight:700}
  body{font-size:21px;line-height:1.6}
  p,li{font-size:21px;line-height:1.6}
  .kicker{font-size:14px;letter-spacing:.14em}
@@ -316,7 +328,7 @@ body>.pz-stage.pz-stage{position:fixed;inset:0;z-index:0;pointer-events:none;ove
 .team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}#quienes{position:relative;z-index:3;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}#programa{position:relative}.prog-art{position:absolute;right:-48px;top:50%;transform:translateY(-18%);width:40%;z-index:0;opacity:.9}.prog-art .scene-box{width:100%}#programa>*:not(.prog-art){position:relative;z-index:1}#programa .tline{max-width:54%}#programa .prog-link{max-width:100%;padding-bottom:40px}#programa .prog-link div{padding:0 0 4px 10px}#programa .prog-go{display:block;margin:0;padding-left:10px}.logos .logo-card .lg{height:130px;display:flex;align-items:center;justify-content:center;padding:0 16px}.logos .logo-card .lg img{max-width:82%;max-height:100px;width:auto;height:auto;object-fit:contain}.logos .logo-card .lg img{filter:brightness(0)}.ticket{display:flex;flex-direction:column}.ticket figcaption{flex:1;display:flex;flex-direction:column;align-items:center}.ticket figcaption b{height:2.6em;display:flex;align-items:center;justify-content:center}.ticket figcaption .btn{margin-top:auto}@media (max-width:900px){#programa .tline{max-width:100%}.prog-art{opacity:.22;width:70%;right:-30%;top:auto;bottom:0;transform:none}}</style></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="nav"><a class="brand" href="/">4º Encuentro · Ajijic 2027</a>
-<nav><a href="/#programa">Programa</a><details class="act-menu"><summary>Actividades</summary><div><a href="/master-class-2027/">Master Class</a><a href="/musica-viva-2027/">Concierto Música Viva</a><a href="/sunset-set-2027/">Concierto The Sunset Set</a><a href="/sebastian-dominguez-2027/">Concierto Sebastián Domínguez</a></div></details><a href="/producciones/">Producciones</a><a href="/estudio/">Estudio</a><a href="/#contacto">Contacto</a><div class="lang-sw" role="group" aria-label="Idioma / Language"><a href="/" hreflang="es" class=on>ES</a><a href="/en/" hreflang="en">EN</a></div></nav></header>
+<nav><a href="/#programa">Programa</a><details class="act-menu"><summary>Actividades</summary><div><a href="/master-class-2027/">Master Class</a><a href="/musica-viva-2027/">Concierto Música Viva</a><a href="/sunset-set-2027/">Concierto The Sunset Set</a><a href="/sebastian-dominguez-2027/">Concierto Sebastián Domínguez</a></div></details><a href="/producciones/">Producciones</a><a href="/estudio/">Estudio</a><a href="/#contacto">Contacto</a></nav><div class="lang-sw" role="group" aria-label="Idioma / Language"><a href="/" hreflang="es" class=on>ES</a><a href="/en/" hreflang="en">EN</a></div></header>
 <main id="contenido">
 <section class="hero" aria-labelledby="t-home"><div class="wrap hero-grid">
  <div class="hero-copy">

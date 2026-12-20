@@ -6,6 +6,16 @@
 <meta name="theme-color" content="#262B80">
 <link rel="preconnect" href="https://mpago.la">
 
+<script>(function(){try{
+ var p=location.pathname,isEn=/^\/en(\/|$)/.test(p);
+ var es=isEn?(p.replace(/^\/en/,'')||'/'):p;
+ var en=isEn?p:(p==='/'?'/en/':'/en'+p);
+ var saved=localStorage.getItem('rz-lang');
+ var want=saved||((navigator.language||'es').toLowerCase().indexOf('en')===0?'en':'es');
+ if(want==='en'&&!isEn)location.replace(en);
+ else if(want==='es'&&isEn)location.replace(es);
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-sw a');if(a){try{localStorage.setItem('rz-lang',a.getAttribute('hreflang'))}catch(x){}}});
+}catch(e){}})();</script>
 <style>:root{--bg:#FAF8F2;--ink:#262B80;--acc:#353B94;--accTxt:#FAF8F2;--nav:#262B80;--navtxt:#FAF8F2;--card:#FFFFFF;--line:#D9DBEA}
 .lang-sw{display:inline-flex;gap:4px;margin-left:14px;vertical-align:middle}.lang-sw a{padding:3px 9px;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:12px;letter-spacing:.06em;opacity:.8}.lang-sw a.on{opacity:1;background:rgba(255,255,255,.18)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -221,6 +231,8 @@ h2.in::after{width:56px}
 .js .ticket:hover .qr img{transform:scale(1.03)}
 
 @media (max-width:760px){
+ .lang-sw{display:inline-flex;margin:0 0 0 auto}
+ .lang-sw a{font-size:15px;padding:7px 14px;opacity:1;font-weight:700}
  body{font-size:21px;line-height:1.6}
  p,li{font-size:21px;line-height:1.6}
  .kicker{font-size:14px;letter-spacing:.14em}
@@ -262,7 +274,7 @@ h2.in::after{width:56px}
 </style></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="nav"><a class="brand" href="/">4º Encuentro · Ajijic 2027</a>
-<nav><a href="/#programa">Programa</a><details class="act-menu"><summary>Actividades</summary><div><a href="/master-class-2027/">Master Class</a><a href="/musica-viva-2027/">Concierto Música Viva</a><a href="/sunset-set-2027/">Concierto The Sunset Set</a><a href="/sebastian-dominguez-2027/">Concierto Sebastián Domínguez</a></div></details><a href="/producciones/">Producciones</a><a href="/estudio/">Estudio</a><a href="/#contacto">Contacto</a><div class="lang-sw" role="group" aria-label="Idioma / Language"><a href="/producciones/" hreflang="es" class=on>ES</a><a href="/en/producciones/" hreflang="en">EN</a></div></nav></header>
+<nav><a href="/#programa">Programa</a><details class="act-menu"><summary>Actividades</summary><div><a href="/master-class-2027/">Master Class</a><a href="/musica-viva-2027/">Concierto Música Viva</a><a href="/sunset-set-2027/">Concierto The Sunset Set</a><a href="/sebastian-dominguez-2027/">Concierto Sebastián Domínguez</a></div></details><a href="/producciones/">Producciones</a><a href="/estudio/">Estudio</a><a href="/#contacto">Contacto</a></nav><div class="lang-sw" role="group" aria-label="Idioma / Language"><a href="/producciones/" hreflang="es" class=on>ES</a><a href="/en/producciones/" hreflang="en">EN</a></div></header>
 <main id="contenido">
 <main class="wrap ed">
  <section class="ed-hero">

@@ -231,6 +231,8 @@ h2.in::after{width:56px}
 
 MOBILE_CSS = """
 @media (max-width:760px){
+ .lang-sw{display:inline-flex;margin:0 0 0 auto}
+ .lang-sw a{font-size:15px;padding:7px 14px;opacity:1;font-weight:700}
  body{font-size:21px;line-height:1.6}
  p,li{font-size:21px;line-height:1.6}
  .kicker{font-size:14px;letter-spacing:.14em}
@@ -442,7 +444,7 @@ def nav(lang="es", cur=""):
           f'<a href="{es_link}" hreflang="es"{" class=on" if lang=="es" else ""}>ES</a>'
           f'<a href="{en_link}" hreflang="en"{" class=on" if lang=="en" else ""}>EN</a></div>')
     return f"""<header class="nav"><a class="brand" href="{ahref}">{brand}</a>
-<nav>{links}{sw}</nav></header>"""
+<nav>{links}</nav>{sw}</header>"""
 
 def footer(lang="es"):
     if lang == "en":
@@ -450,6 +452,17 @@ def footer(lang="es"):
 Organized by Rezzonante Producciones · <a href="{WA_STUDIO}">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com · <a href="https://www.instagram.com/rezzonante">Instagram</a> · <a href="https://www.facebook.com/rezzonantemusic">Facebook</a></footer>"""
     return f"""<footer id="contacto">4º ENCUENTRO INTERNACIONAL DE MÚSICOS DE JAZZ · AJIJIC, JALISCO<br>
 Organiza Rezzonante Producciones · <a href="{WA_STUDIO}">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com · <a href="https://www.instagram.com/rezzonante">Instagram</a> · <a href="https://www.facebook.com/rezzonantemusic">Facebook</a></footer>"""
+
+LANG_JS = r"""<script>(function(){try{
+ var p=location.pathname,isEn=/^\/en(\/|$)/.test(p);
+ var es=isEn?(p.replace(/^\/en/,'')||'/'):p;
+ var en=isEn?p:(p==='/'?'/en/':'/en'+p);
+ var saved=localStorage.getItem('rz-lang');
+ var want=saved||((navigator.language||'es').toLowerCase().indexOf('en')===0?'en':'es');
+ if(want==='en'&&!isEn)location.replace(en);
+ else if(want==='es'&&isEn)location.replace(es);
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-sw a');if(a){try{localStorage.setItem('rz-lang',a.getAttribute('hreflang'))}catch(x){}}});
+}catch(e){}})();</script>"""
 
 def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png", jsonld=None, extra="", lang="es", cur="/"):
     T = THEMES[theme]
@@ -462,6 +475,7 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 <meta name="theme-color" content="{T['nav']}">
 <link rel="preconnect" href="https://mpago.la">
 {ld}
+{LANG_JS}
 <style>{vars_(T)}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}{FLY_CSS}{MOTION_CSS}{MOBILE_CSS}{extra}</style></head><body>
 <a class="skip" href="#contenido">{"Skip to content" if lang=="en" else "Saltar al contenido"}</a>
 {nav(lang, cur)}
