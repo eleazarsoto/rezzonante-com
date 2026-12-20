@@ -45,7 +45,7 @@ p{font-size:clamp(16px,1.6vw,18px);max-width:62ch}
 .chip{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
 .hero{position:relative;z-index:1;padding:clamp(40px,8vw,96px) 0 clamp(40px,6vw,72px);overflow:hidden}
 body>*:not(.site-back):not(.site-back-img){position:relative;z-index:1}
-.site-back{position:fixed;z-index:0;top:0;right:0;height:100vh;aspect-ratio:3/4;pointer-events:none;overflow:hidden}
+.site-back{position:fixed;z-index:0;top:0;right:0;height:100vh;aspect-ratio:3/4;pointer-events:none;overflow:hidden;opacity:.22}
 .site-back::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--bg) 18%,rgba(0,0,0,0) 62%)}
 .site-parts{position:fixed;z-index:0;top:56px;right:0;width:min(62vw,980px);height:calc(100vh - 56px);pointer-events:none}
 .site-parts::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--bg) 14%,rgba(0,0,0,0) 55%)}
@@ -147,7 +147,7 @@ LOGO_CSS = """
 .portrait img{width:100%;border-radius:18px;aspect-ratio:1/1;object-fit:cover;filter:grayscale(.15) contrast(1.05);transition:transform 1s ease}
 .portrait:hover img{transform:scale(1.03)}
 .team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px;align-items:start}
-.team figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.team figure{position:relative;z-index:2;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
 .team figure:hover{transform:translateY(-6px);box-shadow:0 22px 40px -26px rgba(0,0,0,.45)}
 .team img{width:100%;height:340px;object-fit:cover;object-position:center top;transition:transform 1s ease}
 .team figure:hover img{transform:scale(1.04)}
