@@ -1279,7 +1279,8 @@ def home():
  <a class="logo-card" href="/producciones/"><div class="lg"><img src="/assets/site/speakeasy.png" alt="Lakeside Speakeasy" loading="lazy"></div><p>Lakeside Speakeasy</p></a>
 </div></section>
 """
-    body = ('<div class="pz-stage" aria-hidden="true"><img class="pz-bg" src="/assets/kit/azul_hero_completo.webp" alt="" style="object-fit:contain;object-position:right center;opacity:.35"></div>\n' + body)
+    body = ('' + body)
+    body = prog_art(body)
     return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body, extra=PZ_CSS+TICKET_CSS+TEAM_BIO_CSS, desc="Cuatro noches de jazz en Ajijic, Jalisco, del 19 al 22 de enero de 2027.", jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
 
 def home_en():
@@ -1325,7 +1326,8 @@ def home_en():
  <a class="logo-card" href="/en/producciones/"><div class="lg"><img src="/assets/site/speakeasy.png" alt="Lakeside Speakeasy" loading="lazy"></div><p>Lakeside Speakeasy</p></a>
 </div></section>
 """
-    body = ('<div class="pz-stage" aria-hidden="true"><img class="pz-bg" src="/assets/kit/azul_hero_completo.webp" alt="" style="object-fit:contain;object-position:right center;opacity:.35"></div>\n' + body)
+    body = ('' + body)
+    body = prog_art(body)
     return page("International Jazz Musicians Meeting 2027", "encuentro", body, extra=PZ_CSS+TICKET_CSS+TEAM_BIO_CSS,
                 desc="Four nights of jazz in Ajijic, Jalisco, January 19 to 22, 2027.", lang="en", cur="/",
                 jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/en/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
@@ -1424,7 +1426,7 @@ def artist_block(slug, lang):
         parts.append(f'<h3>{html.escape(bio["name"])} · {html.escape(bio["role"])}</h3><p>{html.escape(bio["intro"])}</p><ul>{lis}</ul>')
     return f'<section class="bp-artist"><h2>{title}</h2>' + "".join(parts) + '</section>\n'
 
-TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}#quienes{position:relative;z-index:3;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}"
+TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}#quienes{position:relative;z-index:3;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}#programa{position:relative}.prog-art{position:absolute;right:0;top:0;bottom:0;width:46%;pointer-events:none;z-index:0}.prog-art img{width:100%;height:100%;object-fit:contain;object-position:right center;opacity:.35}#programa>*:not(.prog-art){position:relative;z-index:1}"
 
 SYNOPSIS = {
  "master-class-2027": {"es": "Una clase abierta para músicos y estudiantes de la Ribera de Chapala sobre cómo construir un pensamiento libre en la composición y la interpretación.",
@@ -1454,6 +1456,13 @@ HOME_INTRO = {
     ("Gilberto Ríos", "es"): "Bajista y compositor mexicano de la Ribera de Chapala, activo en el jazz, el jazz flamenco y la fusión. Publicó El Paisajista (28 de abril de 2025), grabado en Loft Studio, Ajijic. En el álbum tocan Tzintzuni Varela (voz y electrónica), Eleazar Soto (saxofón), Christian Jiménez (teclado) y Guillermo Núñez (batería); Gilberto toca el bajo eléctrico, la electrónica y compone. Participa en El Instante Azul (2026). En su Bandcamp figuran también la pieza «Pequeña Canción Afro», con Tzintzuni Varela, y «Dista un pensamiento», con su cuarteto.",
     ("Gilberto Ríos", "en"): "Mexican bassist and composer from the Chapala Lakeshore, working in jazz, flamenco jazz and fusion. He released El Paisajista (April 28, 2025), recorded at Loft Studio in Ajijic. Tzintzuni Varela sings and plays electronics, Eleazar Soto plays saxophone, Christian Jiménez plays keyboards and Guillermo Núñez plays drums; Gilberto plays electric bass and electronics and composed the material. He appears on El Instante Azul (2026). His Bandcamp also lists the track «Pequeña Canción Afro» with Tzintzuni Varela, and «Dista un pensamiento» with his quartet.",
 }
+
+def prog_art(body):
+    m = re.search(r'<section id="programa"[^>]*>', body)
+    if m:
+        body = body[:m.end()] + '<div class="prog-art" aria-hidden="true"><img src="/assets/kit/azul_hero_completo.webp" alt=""></div>' + body[m.end():]
+    return body
+
 
 def _intro_for(name, lang):
     if (name, lang) in HOME_INTRO:
