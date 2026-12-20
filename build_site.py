@@ -1472,7 +1472,7 @@ def artist_block(slug, lang):
         parts.append(f'<h3>{html.escape(bio["name"])} · {html.escape(bio["role"])}</h3><p>{html.escape(bio["intro"])}</p><ul>{lis}</ul>')
     return f'<section class="bp-artist"><h2>{title}</h2>' + "".join(parts) + '</section>\n'
 
-TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}#quienes{position:relative;z-index:3;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}#programa{position:relative}.prog-art{position:absolute;right:-48px;top:50%;transform:translateY(-18%);width:40%;z-index:0;opacity:.9}.prog-art .scene-box{width:100%}#programa>*:not(.prog-art){position:relative;z-index:1}#programa .tline{max-width:54%}#programa .prog-link{max-width:100%;padding-bottom:40px}#programa .prog-link div{padding:0 0 4px 10px}#programa .prog-go{display:block;margin:0;padding-left:10px}.logos .logo-card .lg{height:130px;display:flex;align-items:center;justify-content:center;padding:0 16px}.logos .logo-card .lg img{max-width:82%;max-height:100px;width:auto;height:auto;object-fit:contain}.ticket{display:flex;flex-direction:column}.ticket figcaption{flex:1;display:flex;flex-direction:column;align-items:center}.ticket figcaption b{height:2.6em;display:flex;align-items:center;justify-content:center}.ticket figcaption .btn{margin-top:auto}@media (max-width:900px){#programa .tline{max-width:100%}.prog-art{opacity:.22;width:70%;right:-30%;top:auto;bottom:0;transform:none}}"
+TEAM_BIO_CSS = ".team figcaption .bio{font-size:14px;line-height:1.55;letter-spacing:0;text-transform:none;opacity:.85;margin:8px 0 0;font-family:inherit}#quienes{position:relative;z-index:3;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}#programa{position:relative}.prog-art{position:absolute;right:-48px;top:50%;transform:translateY(-18%);width:40%;z-index:0;opacity:.9}.prog-art .scene-box{width:100%}#programa>*:not(.prog-art){position:relative;z-index:1}#programa .tline{max-width:54%}#programa .prog-link{max-width:100%;padding-bottom:40px}#programa .prog-link div{padding:0 0 4px 10px}#programa .prog-go{display:block;margin:0;padding-left:10px}.logos .logo-card .lg{height:130px;display:flex;align-items:center;justify-content:center;padding:0 16px}.logos .logo-card .lg img{max-width:82%;max-height:100px;width:auto;height:auto;object-fit:contain}.logos .logo-card .lg img{filter:brightness(0)}.ticket{display:flex;flex-direction:column}.ticket figcaption{flex:1;display:flex;flex-direction:column;align-items:center}.ticket figcaption b{height:2.6em;display:flex;align-items:center;justify-content:center}.ticket figcaption .btn{margin-top:auto}@media (max-width:900px){#programa .tline{max-width:100%}.prog-art{opacity:.22;width:70%;right:-30%;top:auto;bottom:0;transform:none}}"
 
 SYNOPSIS = {
  "master-class-2027": {"es": "Una clase abierta para músicos y estudiantes de la Ribera de Chapala sobre cómo construir un pensamiento libre en la composición y la interpretación.",
@@ -1550,8 +1550,7 @@ def allies_html(lang):
     cards = []
     for src, name, label in ALLIES_CARDS[lang]:
         if src:
-            tile = ' style="background:#2A143F;border-radius:12px;padding:10px 14px"' if "4to_Sentido" in src else ""
-            lg = f'<img src="{src}" alt="{html.escape(name)}" loading="lazy"{tile}>'
+            lg = f'<img src="{src}" alt="{html.escape(name)}" loading="lazy">'
         else:
             lg = f'<span style="font-family:Georgia,serif;font-size:26px;line-height:1.1">{html.escape(name)}</span>'
         cards.append(f'<div class="logo-card"><div class="lg">{lg}</div><p>{html.escape(label)}</p></div>')
@@ -1589,6 +1588,8 @@ def finish_page(text, slug, lang):
     if slug == "sebastian-dominguez-2027":
         vb = f'<section class="bp-sin"><p class="kicker">{"El lugar" if lang == "es" else "The venue"}</p><p>{html.escape(VENUE_BLOCK[lang])}</p></section>'
     below = (sb or "") + vb
+    if '<main class="bp">' in text:
+        text = text.replace('<main class="bp">', '<style>.logos .logo-card .lg img{filter:brightness(0)}</style><main class="bp">', 1)
     if slug == "musica-viva-2027" and '<main class="bp">' in text:
         if lang == "es": text = text.replace('<p class="bp-eyebrow">La Puerta Azul · 4º Encuentro · Ajijic 2027</p>', '<p class="bp-eyebrow" style="font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Concierto · La Puerta Azul · 4º Encuentro · Ajijic 2027</p>', 1)
         if lang == "en":
