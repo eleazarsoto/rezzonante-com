@@ -416,7 +416,7 @@ EVENTS = [
       lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · contrabajo y bajo eléctrico","Eleazar Soto · saxofón"],
       tag="Música original, una sola noche, irrepetible.", mp=MP_MUSICA, flyer="flyer-musica-viva.jpg",
       cta="Comprar boletos · pagar con Mercado Pago", extra="Venta de boletos en Mia's Boutique y en línea · Informes · WhatsApp 33 51 22 14 00"),
- dict(slug="sunset-set-2027", theme="sunset", start="2027-01-21T18:00-06:00", end="2027-01-21T21:00-06:00", venue="Letra CH", street="Cosalá", price_num=700, kicker="Jueves 21 · Enero 2027", t="The Sunset Set",
+ dict(slug="sunset-set-2027", theme="sunset", start="2027-01-21T18:00-06:00", end="2027-01-21T21:00-06:00", venue="Letra CH", street="Carr. Jocotepec-Chapala 645, Piedra Barrenada", price_num=700, kicker="Jueves 21 · Enero 2027", t="The Sunset Set",
       meta="Cena 5:00 pm · Concierto 6:00 pm<br>Letra CH · San Juan Cosalá", price="$700 MXN · incluye cena y concierto",
       lineup=["Eleazar Soto Quartet","Cena de gala","Concierto en vivo"],
       tag="One night, one sunset, never repeated. Aforo limitado.", mp=MP_SUNSET, flyer="flyer-sunset-set.jpg",
@@ -501,14 +501,14 @@ POSTER = {
     stage="sunset", plain=True, kicker="Letra CH presenta · Música Viva 2027",
     h1="The Sunset Set", sub="Eleazar Soto Quartet",
     tag="One night · One sunset · Never repeated",
-    facts=[("Jueves 21 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("Letra CH · San Juan Cosalá, Ajijic", "Asientos limitados")],
+    facts=[("Jueves 21 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("Letra CH · Carr. Jocotepec-Chapala 645, San Juan Cosalá", "Asientos limitados")],
     price="$700", price_note="MXN · incluye cena y concierto",
     buy_note="Boletos en La Letra CH y en línea · Asientos limitados",
     phone="33 51 22 14 00", phone_href="tel:+523351221400",
     photo="/assets/photos/eleazar-color.jpg", photo_alt="Eleazar Soto con saxofón",
     seal=None, sun=True, logo=("/assets/kit/letra_ch_color.png", "Letra CH"),
     program=[("Cena de gala", "5:00 pm", "Cena incluida con tu boleto."), ("Concierto en vivo", "6:00 pm", "Eleazar Soto Quartet, en vivo, una sola noche.")],
-    org_label="Sede: Letra CH", org_text="Letra CH · San Juan Cosalá, Ajijic, Jalisco. Reserva tu mesa al 33 51 22 14 00.",
+    org_label="Sede: Letra CH", org_text="Letra CH · Carr. Jocotepec-Chapala 645, Piedra Barrenada, San Juan Cosalá 45820, Jalisco, México. Reserva tu mesa al 33 51 22 14 00.",
     faq_buy="Compra directamente en rezzonante.com. Reserva tu mesa al 33 51 22 14 00.",
   ),
   "sebastian-dominguez-2027": dict(
@@ -1001,7 +1001,7 @@ EN_EVENT = {
  "sunset-set-2027": dict(
    kicker="Letra CH presents · Música Viva 2027", sub="Eleazar Soto Quartet",
    tag="One night · One sunset · Never repeated",
-   facts=[("Thursday, January 21", "Dinner 5:00 pm · Concert 6:00 pm"), ("Letra CH · San Juan Cosalá, Ajijic", "Limited seating")],
+   facts=[("Thursday, January 21", "Dinner 5:00 pm · Concert 6:00 pm"), ("Letra CH · Carr. Jocotepec-Chapala 645, San Juan Cosalá", "Limited seating")],
    price_title="Ticket", price="$700", price_note="MXN · includes dinner and concert",
    buy_note="Tickets at La Letra CH and online · Limited seating",
    faq_buy="Buy directly at rezzonante.com. Reserve your table at 33 51 22 14 00.",
@@ -1280,7 +1280,7 @@ def home():
 <div class="tline">
  <a class="prog-link" href="/master-class-2027/"><div><b>Martes 19 de enero</b>Master Class «Armonía Modal» con Sebastián Domínguez · 4:00–6:00 pm · entrada libre</div><span class="prog-go">Ver actividad →</span></a>
  <a class="prog-link" href="/musica-viva-2027/"><div><b>Miércoles 20 de enero</b>Música Viva · 6:00 pm · La Puerta Azul</div><span class="prog-go">Ver actividad →</span></a>
- <a class="prog-link" href="/sunset-set-2027/"><div><b>Jueves 21 de enero</b>The Sunset Set · cena 5:00 pm · concierto 6:00 pm · Letra CH, Cosalá</div><span class="prog-go">Ver actividad →</span></a>
+ <a class="prog-link" href="/sunset-set-2027/"><div><b>Jueves 21 de enero</b>The Sunset Set · cena 5:00 pm · concierto 6:00 pm · Letra CH, San Juan Cosalá</div><span class="prog-go">Ver actividad →</span></a>
  <a class="prog-link" href="/sebastian-dominguez-2027/"><div><b>Viernes 22 de enero</b>Sebastián Domínguez Quartet · cena 5:00 pm · concierto 6:00 pm · 4to Sentido</div><span class="prog-go">Ver actividad →</span></a>
 </div></section>
 {tickets_html("es")}
@@ -1320,7 +1320,7 @@ def home_en():
 <div class="tline">
  <a class="prog-link" href="/en/master-class-2027/"><div><b>Tuesday, January 19Master Class «Armonía Modal» with Sebastián Domínguez · 4:00–6:00 pm · free entry</div><span class="prog-go">View event →</span></a>
  <a class="prog-link" href="/en/musica-viva-2027/"><div><b>Wednesday, January 20Música Viva · 6:00 pm · La Puerta Azul</div><span class="prog-go">View event →</span></a>
- <a class="prog-link" href="/en/sunset-set-2027/"><div><b>Thursday, January 21The Sunset Set · dinner 5:00 pm · concert 6:00 pm · Letra CH, Cosalá</div><span class="prog-go">View event →</span></a>
+ <a class="prog-link" href="/en/sunset-set-2027/"><div><b>Thursday, January 21The Sunset Set · dinner 5:00 pm · concert 6:00 pm · Letra CH, San Juan Cosalá</div><span class="prog-go">View event →</span></a>
  <a class="prog-link" href="/en/sebastian-dominguez-2027/"><div><b>Friday, January 22Sebastián Domínguez Quartet · dinner 5:00 pm · concert 6:00 pm · 4to Sentido</div><span class="prog-go">View event →</span></a>
 </div></section>
 {tickets_html("en")}
