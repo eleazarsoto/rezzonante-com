@@ -1604,6 +1604,21 @@ def buy_allies(slug, lang):
     venue = f'<div class="logos" style="margin-top:18px"><div class="logo-card"><div class="lg"><img src="{sede[0]}" alt="{html.escape(sede[1])}" loading="lazy"{imgstyle}></div><p>{html.escape(lab)}</p></div></div>'
     return venue
 
+TEAM_ORDER = ["Sebastián Domínguez", "Pablo Loaiza", "Gilberto Ríos", "Eleazar Soto"]
+
+def reorder_team(text):
+    m = re.search(r'(<div class="team"[^>]*>)(.*?)(</div>)', text, re.S)
+    if not m:
+        return text
+    figs = re.findall(r'<figure>.*?</figure>', m.group(2), re.S)
+    def key(f):
+        for i, name in enumerate(TEAM_ORDER):
+            if f"<b>{name}</b>" in f:
+                return i
+        return len(TEAM_ORDER)
+    figs.sort(key=key)
+    return text[:m.start(2)] + "".join(figs) + text[m.end(2):]
+
 def home_bios(text, lang):
     for name in ["Sebastián Domínguez", "Pablo Loaiza", "Eleazar Soto", "Gilberto Ríos"]:
         intro = _intro_for(name, lang)
@@ -1827,8 +1842,8 @@ write("producciones/index.html", prod_page("es"))
 write("estudio/index.html", estudio_page("es"))
 write("en/estudio/index.html", estudio_page("en"))
 write("en/producciones/index.html", prod_page("en"))
-write("index.html", home_bios(replace_allies(home(), "es"), "es"))
-write("en/index.html", home_bios(replace_allies(home_en(), "en"), "en"))
+write("index.html", reorder_team(home_bios(replace_allies(home(), "es"), "es")))
+write("en/index.html", reorder_team(home_bios(replace_allies(home_en(), "en"), "en")))
 for e in EVENTS:
     write(f"{e['slug']}/index.html", finish_page(event_page(e), e["slug"], "es"))
 for e in EVENTS:
