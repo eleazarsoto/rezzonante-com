@@ -904,6 +904,12 @@ TABLE_CSS = ("<style>.tmap{width:100%;max-width:440px;display:block;margin:10px 
              ".tmap .tb.on circle{fill:currentColor;fill-opacity:.9}.tmap .tb.on text{fill:var(--tb-on,#2A143F)}"
              ".tb-sel{margin:4px 0 0;font-weight:600}</style>")
 
+PAY_LINKS = {
+    "sunset-set-2027": "https://mpago.la/2SLt43t",
+    "sebastian-dominguez-2027": "https://mpago.la/2HYoY2z",
+    "musica-viva-2027": "https://mpago.la/12MWRpE",
+}
+
 NOTICE_TXT = {
     "es": "Recibirás tu boleto digital con su folio y código QR en el correo que escribas, una vez confirmado tu pago. Revisa también tu carpeta de spam.",
     "en": "You will receive your digital ticket with its ticket number and QR code at the email you enter, once your payment is confirmed. Please also check your spam folder.",
@@ -918,7 +924,7 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
                wa="https://wa.me/523351221400", head=head, tail=("" if waitlist else O["tail"]), name=U["name_lbl"], folio=U["folio_lbl"], perdish=bool(perdish and dishes_html), folios=False,
                folioTxt=("Boleto " if lang == "es" else "Ticket "), errFolio=("Escribe un folio válido del 001 al 200 para cada boleto, sin repetir." if lang == "es" else "Enter a valid ticket number from 001 to 200 for each ticket, without repeats."),
                dishTxt=U["dish_lbl"], table=(("Mesa elegida: " if lang == "es" else "Chosen table: ") if slug == "sebastian-dominguez-2027" else U["table_lbl"]), payTxt=U["pay_lbl"], sending=U["sending"],
-               errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"], errMail=("Escribe un correo electrónico válido." if lang == "es" else "Enter a valid email address."))
+               errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"], errMail=("Escribe un correo electrónico válido." if lang == "es" else "Enter a valid email address."), payLink=(PAY_LINKS.get(slug, "") if folios else ""))
     cfg_attr = html.escape(json.dumps(cfg, ensure_ascii=False), quote=True)
     parts = [f'<fieldset><label class="bp-field">{U["name"]}<input name="nombre" type="text" maxlength="80" autocomplete="name"></label></fieldset>']
     if people:
@@ -948,6 +954,16 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
             + f'<p class="bp-help">{U["help"]}</p></form>')
 
 ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
+ 'function mostrarConf(f,C,folio,msg){var es=C.idioma==="es";f.hidden=true;'
+ 'if(!document.getElementById("bpconf-css")){var st=document.createElement("style");st.id="bpconf-css";st.textContent=".bp-conf{margin:18px 0}.bp-conf-t{font-size:22px;font-weight:700;margin:0 0 8px}.bp-conf-code{font-size:34px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px}.bp-conf .bp-btn{display:block;text-align:center;text-decoration:none;margin-top:12px}";document.head.appendChild(st);}'
+ 'var box=document.createElement("div");box.className="bp-conf";'
+ 'var h=document.createElement("p");h.className="bp-conf-t";h.textContent=es?"Tu pedido está registrado":"Your order is registered";'
+ 'var c=document.createElement("p");c.className="bp-conf-code";c.textContent=folio;'
+ 'var t=document.createElement("p");t.className="bp-help";t.textContent=es?"Guarda este código. En cuanto se confirme tu pago te enviaremos tu boleto digital a tu correo.":"Save this code. Once your payment is confirmed we will send your digital ticket to your email.";'
+ 'box.appendChild(h);box.appendChild(c);box.appendChild(t);'
+ 'if(C.payLink){var a=document.createElement("a");a.className="bp-btn";a.href=C.payLink;a.target="_blank";a.rel="noopener";a.textContent=es?"Pagar ahora":"Pay now";box.appendChild(a);}'
+ 'var w=document.createElement("a");w.className="bp-btn";w.href=C.wa+"?text="+encodeURIComponent(msg);w.textContent=es?"Escribirnos por WhatsApp":"Message us on WhatsApp";box.appendChild(w);'
+ 'f.parentNode.insertBefore(box,f.nextSibling);}'
  'function fo(c){return "RZ-"+c+"-"+Date.now().toString(36).slice(-4).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();}'
  'Array.prototype.forEach.call(document.querySelectorAll("form.bp-reg"),function(f){'
  'var C=JSON.parse(f.getAttribute("data-cfg"));var btn=f.querySelector("button.bp-btn");var err=f.querySelector(".bp-err");'
@@ -964,7 +980,7 @@ ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
  'var coEl=f.querySelector("input[name=correo]");var correo=coEl?coEl.value.trim():"";if(C.folios&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(correo)){err.textContent=C.errMail;err.hidden=false;return;}'
  'var folio=fo(C.code);'
  'var UP=new URLSearchParams(window.location.search);var origen=(UP.get("utm_source")||"directo")+(UP.get("utm_campaign")?"/"+UP.get("utm_campaign"):"");var q=new URLSearchParams({evento:C.ev,folio:folio,nombre:nombre,personas:String(pers),boletos:folioVal,platillo:dishVal,mesa:mesa,pago:pay?pay.value:"",idioma:C.idioma,estado:C.estado,origen:origen,correo:correo});'
- 'var sent=false;var go=function(){if(!sent){sent=true;window.location.href=C.wa+"?text="+encodeURIComponent(msg);}};'
+ 'var sent=false;var go=function(){if(!sent){sent=true;mostrarConf(f,C,folio,msg);}};'
  'fetch(END+"?"+q.toString(),{mode:"no-cors",keepalive:true}).then(go,go);'
  'btn.disabled=true;btn.textContent=C.sending;'
  'var msg=C.head.replace("{n}",String(pers))+C.name+nombre+". "+C.folio+folio+". "+(C.folios?C.folioTxt+folioVal+". ":"")+(C.dish&&dishVal?C.dishTxt+dishVal+". ":"")+(mesa?C.table+mesa+" ("+pers+" persona(s)). ":"")+(C.pay&&pay?C.payTxt+pay.value+". ":"")+C.tail;'
