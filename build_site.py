@@ -996,8 +996,11 @@ PERDISH_JS = ('(function(){function sync(f){var pe=f.querySelector("input[name=p
  'Array.prototype.forEach.call(document.querySelectorAll("form.bp-reg"),function(f){var pe=f.querySelector("input[name=personas]");if(!pe||!f.querySelector(".bp-perdish"))return;'
  'sync(f);pe.addEventListener("input",function(){sync(f);});pe.addEventListener("change",function(){sync(f);});});})();')
 
+QTY_READ_JS = ("(function(){var n=parseInt(new URLSearchParams(window.location.search).get('boletos'),10);"
+  "if(n>=1&&n<=20){var p=document.querySelector('form.bp-reg input[name=personas]');if(p){p.value=n;p.dispatchEvent(new Event('input'));}}})();")
+
 def order_script():
-    return '<script>' + ORDER_JS + '</script><script>' + TABLE_JS + '</script><script>' + PERDISH_JS + '</script>'
+    return '<script>' + ORDER_JS + '</script><script>' + TABLE_JS + '</script><script>' + PERDISH_JS + '</script><script>' + QTY_READ_JS + '</script>'
 
 def reg_form_html(slug, lang, **kw):
     return order_form(slug, lang, **kw) + order_script()
@@ -1036,8 +1039,16 @@ BP_DESC = {
  },
 }
 
-def _buybar(title, label):
-    return f'<div class="buybar"><span class="serif">{html.escape(title)}</span><a class="btn" href="#paso-1">{label}</a></div>'
+def _qty_options():
+    return "".join('<option value="%d">%d</option>' % (i, i) for i in range(1, 21))
+
+def _buybar(title, label, lang="es"):
+    lbl = "Boletos" if lang == "es" else "Tickets"
+    js = "var p=document.querySelector('form.bp-reg input[name=personas]');if(p){p.value=this.value;p.dispatchEvent(new Event('input'));}"
+    sel = ('<label style="font-size:14px">' + lbl + ' <select class="qty" aria-label="' + lbl + '" onchange="' + js + '" '
+           'style="font-size:15px;padding:6px 8px;margin-left:4px">' + _qty_options() + '</select></label>')
+    return ('<div class="buybar"><span class="serif">' + html.escape(title) + '</span>'
+            '<span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">' + sel + '<a class="btn" href="#paso-1">' + label + '</a></span></div>')
 
 def buy_page(e):
     P = POSTER[e["slug"]]
@@ -1225,7 +1236,7 @@ def buy_page_en(e):
  {back}
 </div></main>
 """
-        return page(e["t"], t, body, _buybar(e["t"], "Confirm my spot"), desc=E["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
+        return page(e["t"], t, body, _buybar(e["t"], "Confirm my spot", lang="en"), desc=E["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
 
     price_title = E["price_title"]
     if E["program"]:
@@ -1272,7 +1283,7 @@ def buy_page_en(e):
  {back}
 </div></main>
 """
-    return page(e["t"], t, body, _buybar(e["t"], "Buy tickets"), desc=E["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
+    return page(e["t"], t, body, _buybar(e["t"], "Buy tickets", lang="en"), desc=E["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
 
 def event_page(e):
     if e["slug"] in POSTER:
@@ -1394,8 +1405,16 @@ def tickets_html(lang):
         qr, _ = BUY_QR[slug]
         name, when = TICKET_INFO[lang][slug]
         cta = T["cta_free"] if slug == "master-class-2027" else T["cta"]
+        if slug == "master-class-2027":
+            buy_btn = f'<a class="btn" href="{base}/{slug}/">{cta}</a>'
+        else:
+            lbl = "Boletos" if lang == "es" else "Tickets"
+            js = "var a=this.closest('figcaption').querySelector('a.btn');a.href=a.getAttribute('data-base')+'?boletos='+this.value+'#paso-1';"
+            buy_btn = ('<label style="display:block;margin:0 0 10px;font-size:15px">' + lbl + ' <select class="qty" aria-label="' + lbl + '" onchange="' + js + '" '
+                       'style="font-size:15px;padding:6px 8px;margin-left:4px">' + _qty_options() + '</select></label>'
+                       f'<a class="btn" data-base="{base}/{slug}/" href="{base}/{slug}/?boletos=1#paso-1">{cta}</a>')
         cards.append(f'<figure class="ticket"><a class="qr" href="{base}/{slug}/"><img src="{qr}" alt="{T["alt"]} {html.escape(name)}" loading="lazy" width="200" height="200"></a>'
-                     f'<figcaption><b>{html.escape(name)}</b><span>{when}</span><span style="display:block;margin:8px 0 12px;opacity:.9;font-size:15px;line-height:1.5;height:6.5em">{html.escape(TICKET_DESC[lang][slug])}</span><a class="btn" href="{base}/{slug}/">{cta}</a></figcaption></figure>')
+                     f'<figcaption><b>{html.escape(name)}</b><span>{when}</span><span style="display:block;margin:8px 0 12px;opacity:.9;font-size:15px;line-height:1.5;height:6.5em">{html.escape(TICKET_DESC[lang][slug])}</span>{buy_btn}</figcaption></figure>')
     return (f'<section class="wrap rv" id="boletos" style="padding-top:30px;padding-bottom:30px"><p class="kicker">{T["kicker"]}</p><h2>{T["h2"]}</h2>'
             f'<p>{T["p"]}</p><div class="tickets">' + "".join(cards) + '</div></section>')
 
