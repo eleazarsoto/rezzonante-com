@@ -1702,6 +1702,10 @@ def home_bios(text, lang):
 
 
 def finish_page(text, slug, lang):
+    if slug in ("sunset-set-2027", "sebastian-dominguez-2027", "musica-viva-2027", "master-class-2027"):
+        # Páginas de compra: sin menú ni enlaces que desvíen; el logo queda como texto y se conserva el cambio de idioma
+        text = re.sub(r'<nav>.*?</nav>', '', text, count=1, flags=re.S)
+        text = re.sub(r'<a class="brand" href="[^"]*">(.*?)</a>', r'<span class="brand">\1</span>', text, count=1)
     if slug == "master-class-2027":
         text = re.sub(r'<p class="bp-help">(Compra solo en rezzonante\.com|Buy only at rezzonante\.com)[^<]*</p>\n?', '', text)
     text = soldout_page(text, slug, lang)
