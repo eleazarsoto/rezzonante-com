@@ -1895,7 +1895,7 @@ def estudio_body(lang):
 AVISO_ES = """<section class="wrap" style="padding-top:clamp(110px,14vh,140px);padding-bottom:60px;max-width:760px">
 <p class="kicker">Rezzonante Producciones</p>
 <h1 style="font-size:clamp(36px,6vw,56px);margin-top:10px">Aviso de privacidad</h1>
-<p style="margin-top:18px">Jesús Eleazar Soto Luna, responsable de Rezzonante Producciones, con domicilio en Ajijic, Jalisco, México, es responsable del tratamiento de tus datos personales. Puedes contactarnos en rezzonante@gmail.com o por WhatsApp al 33 51 22 14 00.</p>
+<p style="margin-top:18px">Jesús Eleazar Soto Luna, responsable de Rezzonante Producciones, con domicilio en Javier Mina 37, Ajijic, Jalisco, México, es responsable del tratamiento de tus datos personales. Puedes contactarnos en rezzonante@gmail.com o por WhatsApp al 33 51 22 14 00.</p>
 <h2 style="font-size:24px;margin-top:30px">Datos que recabamos</h2>
 <p>Nombre, correo electrónico, número de WhatsApp, número de personas, platillo y mesa elegidos, forma de pago y el origen de tu compra (por ejemplo, el enlace por el que llegaste al sitio).</p>
 <h2 style="font-size:24px;margin-top:30px">Finalidades</h2>
@@ -1912,7 +1912,7 @@ AVISO_ES = """<section class="wrap" style="padding-top:clamp(110px,14vh,140px);p
 AVISO_EN = """<section class="wrap" style="padding-top:clamp(110px,14vh,140px);padding-bottom:60px;max-width:760px">
 <p class="kicker">Rezzonante Producciones</p>
 <h1 style="font-size:clamp(36px,6vw,56px);margin-top:10px">Privacy notice</h1>
-<p style="margin-top:18px">Jesús Eleazar Soto Luna, responsible for Rezzonante Producciones, based in Ajijic, Jalisco, Mexico, is responsible for the processing of your personal data. You can contact us at rezzonante@gmail.com or by WhatsApp at 33 51 22 14 00.</p>
+<p style="margin-top:18px">Jesús Eleazar Soto Luna, responsible for Rezzonante Producciones, based at Javier Mina 37, Ajijic, Jalisco, Mexico, is responsible for the processing of your personal data. You can contact us at rezzonante@gmail.com or by WhatsApp at 33 51 22 14 00.</p>
 <h2 style="font-size:24px;margin-top:30px">Data we collect</h2>
 <p>Name, email address, WhatsApp number, number of people, chosen dish and table, payment method, and the origin of your purchase (for example, the link you used to reach the site).</p>
 <h2 style="font-size:24px;margin-top:30px">Purposes</h2>
