@@ -699,7 +699,7 @@ POSTER = {
     buy_note="Boletos en La Letra CH y en línea · Asientos limitados",
     phone="33 51 22 14 00", phone_href="tel:+523351221400",
     photo="/assets/photos/eleazar-color.jpg", photo_alt="Eleazar Soto con saxofón",
-    seal=None, sun=True, logo=("/assets/kit/letra_ch_color.png", "Letra CH"),
+    seal=None, sun=True, logo=("/assets/kit/letra_ch_claro.png", "Letra CH"),
     program=[("Cena de gala", "5:00 pm", "Cena incluida con tu boleto."), ("Concierto en vivo", "6:00 pm", "Eleazar Soto Quartet, en vivo, una sola noche.")],
     org_label="Sede: Letra CH", org_text="Letra CH · Carr. Jocotepec-Chapala 645, Piedra Barrenada, San Juan Cosalá 45820, Jalisco, México. Reserva tu mesa al 33 51 22 14 00.",
     faq_buy="Compra solo en rezzonante.com o boletos físicos en Letra CH, San Juan Cosalá.",
@@ -1464,7 +1464,7 @@ def event_page(e):
     org_map = {
       "musica-viva-2027": ('/assets/kit/puerta_azul_azul_completo.png', 'Sede: La Puerta Azul'),
       "sebastian-dominguez-2027": ('/assets/kit/sebastian/logo_4to_Sentido_lila.png', 'Sede: 4to Sentido Restaurant'),
-      "sunset-set-2027": ('/assets/kit/letra_ch_color.png', 'Sede: Letra CH'),
+      "sunset-set-2027": ('/assets/kit/letra_ch_claro.png', 'Sede: Letra CH'),
       "master-class-2027": ('/assets/kit/puerta_azul_azul_completo.png', 'Sede: La Puerta Azul'),
     }
     src, label = org_map[e["slug"]]
@@ -1649,11 +1649,11 @@ def soldout_page(text, slug, lang):
 ARTIST_BIO = {
  "sebastian-dominguez-2027": {
   "es": dict(name="Sebastián Domínguez", role="Guitarra · líder del quartet",
-    intro="Guitarrista de jazz y compositor de la Ciudad de México, formado en Barcelona. Esta noche trae su experiencia internacional al Cuarto Sentido.",
+    intro="Guitarrista de jazz y compositor de la Ciudad de México, formado en Barcelona. Esta noche trae su experiencia internacional a 4to Sentido.",
     items=["Estudió guitarra de jazz en la ESMUC, en Barcelona.",
            "Ha tocado en Barcelona, Madrid, São Paulo y Panamá, y en JazzMx 2025."]),
   "en": dict(name="Sebastián Domínguez", role="Guitar · quartet leader",
-    intro="Jazz guitarist and composer from Mexico City, trained in Barcelona. Tonight he brings his international experience to Cuarto Sentido.",
+    intro="Jazz guitarist and composer from Mexico City, trained in Barcelona. Tonight he brings his international experience to 4to Sentido.",
     items=["Studied jazz guitar at ESMUC in Barcelona.",
            "Has played in Barcelona, Madrid, São Paulo and Panama, and at JazzMx 2025."]),
  },
@@ -1841,7 +1841,9 @@ def finish_page(text, slug, lang):
         vb = f'<section class="bp-sin"><p class="kicker">{"El lugar" if lang == "es" else "The venue"}</p><p>{html.escape(VENUE_BLOCK[lang])}</p></section>'
     below = (sb or "") + vb
     if '<main class="bp">' in text:
-        text = text.replace('<main class="bp">', '<style>.logos .logo-card .lg img{filter:brightness(0)}</style><main class="bp">', 1)
+        # logos en negro solo en páginas claras; en las oscuras (Sunset, 4to Sentido) se ven en su color claro
+        logo_css = 'filter:brightness(0)' if slug in ("musica-viva-2027", "master-class-2027") else 'filter:none'
+        text = text.replace('<main class="bp">', '<style>.logos .logo-card .lg img{' + logo_css + '}</style><main class="bp">', 1)
     if slug == "musica-viva-2027" and '<main class="bp">' in text:
         if lang == "es": text = text.replace('<p class="bp-eyebrow">La Puerta Azul · 4º Encuentro · Ajijic 2027</p>', '<p class="bp-eyebrow" style="font-size:17px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Concierto · La Puerta Azul · 4º Encuentro · Ajijic 2027</p>', 1)
         if lang == "en":
