@@ -947,7 +947,7 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
         btn_txt = "Anotarme en la lista de espera" if lang == "es" else "Join the waitlist"
     notice = f'<p class="bp-help bp-notice">{NOTICE_TXT[lang]}</p>' if folios else ""
     hid = " hidden" if hidden else ""
-    return (f'<form class="bp-menu bp-reg" data-lang="{lang}" data-cfg="{cfg_attr}" novalidate{hid}>' + "".join(parts)
+    return (f'<form class="bp-menu bp-reg" id="formulario-{lang}" data-lang="{lang}" data-cfg="{cfg_attr}" novalidate{hid}>' + "".join(parts)
             + notice + f'<p class="bp-err" role="alert" hidden></p><button class="bp-btn" type="button">{btn_txt}</button>'
             + f'<p class="bp-help">{U["help"]}</p></form>')
 
@@ -966,7 +966,7 @@ ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
  'var tl=document.createElement("p");tl.className="bp-help";tl.textContent=(es?"Monto: $":"Amount: $")+tot.toLocaleString("es-MX")+" MXN · CLABE: "+C.clabe+" · "+(es?"Beneficiario: ":"Account holder: ")+C.benef;'
  'var tc=document.createElement("p");tc.className="bp-help";tc.textContent=(es?"Concepto de la transferencia: tu código ":"Transfer reference: your code ")+folio;'
  'tb.appendChild(th);tb.appendChild(tl);tb.appendChild(tc);box.appendChild(tb);}'
- 'var w=document.createElement("a");w.className="bp-btn";w.href=C.wa+"?text="+encodeURIComponent(msg);w.textContent=es?"Escribirnos por WhatsApp":"Message us on WhatsApp";box.appendChild(w);'
+ 'var w=document.createElement("a");w.className="bp-btn";w.target="_blank";w.rel="noopener";w.href=C.wa+"?text="+encodeURIComponent(msg);w.textContent=es?"Escribirnos por WhatsApp":"Message us on WhatsApp";box.appendChild(w);'
  'f.parentNode.insertBefore(box,f.nextSibling);}'
  'function fo(c){return "RZ-"+c+"-"+Date.now().toString(36).slice(-4).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();}'
  'Array.prototype.forEach.call(document.querySelectorAll("form.bp-reg"),function(f){'
@@ -1137,7 +1137,7 @@ def buy_page(e):
  </div>
  <hr>
  <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Elige y paga tu boleto</h2></div>
- <a class="bp-btn" href="{href}">{html.escape(e["cta"])}</a>
+ <a class="bp-btn" href="#formulario-es">{html.escape(e["cta"])}</a>
  <p class="bp-bank-title">— o transfiere manualmente con estos datos —</p>
  <div class="bp-bank">
   <div class="bp-row"><span>Banco</span><span>Mercado Pago W</span></div>
@@ -1278,7 +1278,7 @@ def buy_page_en(e):
  </div>
  <hr>
  <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Choose and pay for your ticket</h2></div>
- <a class="bp-btn" href="{href}">{html.escape(E["cta"])}</a>
+ <a class="bp-btn" href="#formulario-en">{html.escape(E["cta"])}</a>
  <p class="bp-bank-title">— or transfer manually with these details —</p>
  <div class="bp-bank">
   <div class="bp-row"><span>Bank</span><span>Mercado Pago W</span></div>
