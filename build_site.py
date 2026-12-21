@@ -1015,21 +1015,21 @@ def order_script():
 def reg_form_html(slug, lang, **kw):
     return order_form(slug, lang, **kw) + order_script()
 
-def menus_html(kind, wa_base):
+def menus_html(kind, wa_base, lang="es"):
     slug = "sunset-set-2027" if kind == "sunset" else "sebastian-dominguez-2027"
     switch = ('<div class="bp-lang" role="group" aria-label="Idioma / Language">'
-              '<button type="button" data-set="en" class="on">English</button>'
-              '<button type="button" data-set="es">Español</button></div>')
-    forms = "".join(order_form(slug, l, dishes_html=("" if kind == "sebas" else _dishes(kind, l)), table=(kind == "sebas"), people=True, perdish=(kind == "sunset"), folios=True, hidden=(l != "en")) for l in ("es", "en"))
+              '<button type="button" data-set="en"' + (' class="on"' if lang == "en" else '') + '>English</button>'
+              '<button type="button" data-set="es"' + (' class="on"' if lang == "es" else '') + '>Español</button></div>')
+    forms = "".join(order_form(slug, l, dishes_html=("" if kind == "sebas" else _dishes(kind, l)), table=(kind == "sebas"), people=True, perdish=(kind == "sunset"), folios=True, hidden=(l != lang)) for l in ("es", "en"))
     show = ('<script>(function(){var sw=document.querySelectorAll(".bp-lang button");'
             'function show(l){Array.prototype.forEach.call(document.querySelectorAll("form.bp-menu"),function(f){f.hidden=f.getAttribute("data-lang")!==l;});'
             'Array.prototype.forEach.call(sw,function(b){b.classList.toggle("on",b.getAttribute("data-set")===l);});}'
             'Array.prototype.forEach.call(sw,function(b){b.addEventListener("click",function(){show(b.getAttribute("data-set"));});});'
-            'show("en");})();</script>')
+            'show("' + lang + '");})();</script>')
     return switch + forms + show + order_script()
 
-def sunset_menu_html(wa_base):
-    return menus_html("sunset", wa_base)
+def sunset_menu_html(wa_base, lang="es"):
+    return menus_html("sunset", wa_base, lang)
 
 def sebas_menu_html(wa_base):
     return menus_html("sebas", wa_base)
@@ -1255,7 +1255,7 @@ def buy_page_en(e):
         horario = f'<div class="bp-row"><span>Start</span><span>6:00 pm</span></div>'
     if e["slug"] == "sunset-set-2027":
         step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Choose your dish</h2></div>'
-                      + sunset_menu_html("https://wa.me/523351221400"))
+                      + sunset_menu_html("https://wa.me/523351221400", lang="en"))
     elif e["slug"] == "sebastian-dominguez-2027":
         step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Choose your table</h2></div>'
                       + sebas_menu_html("https://wa.me/523351221400"))
