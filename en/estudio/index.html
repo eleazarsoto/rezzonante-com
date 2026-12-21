@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Studio · Rezzonante · Rezzonante</title>
-<meta name="description" content="Classes, workshops and audio production in Ajijic, with more than 25 years of music teaching.">
-<meta property="og:title" content="Studio · Rezzonante · Rezzonante"><meta property="og:description" content="Classes, workshops and audio production in Ajijic, with more than 25 years of music teaching."><meta property="og:image" content="https://rezzonante.com/assets/rz-wordmark.png"><meta property="og:type" content="website">
+<meta name="description" content="Guitar, piano and saxophone lessons in Ajijic, adult workshops and audio production. More than 25 years teaching music.">
+<meta property="og:title" content="Studio · Rezzonante · Rezzonante"><meta property="og:description" content="Guitar, piano and saxophone lessons in Ajijic, adult workshops and audio production. More than 25 years teaching music."><meta property="og:image" content="https://rezzonante.com/assets/site/rz-estudio.png"><meta property="og:type" content="website">
 <meta name="theme-color" content="#262B80">
 <link rel="preconnect" href="https://mpago.la">
 
@@ -271,37 +271,138 @@ h2.in::after{width:56px}
 .ed-trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:20px}.ed-trio .ed-card p{margin:0 0 14px;opacity:.9}
 .ed-contact{margin-top:34px;padding:26px;border-radius:18px;background:var(--navbg,#252B80);color:#fff}.ed-contact a{color:#fff}
 @media (max-width:760px){.ed-next{grid-template-columns:1fr}.ed-row{grid-template-columns:1fr}.ed-two{grid-template-columns:1fr}}
+
+.es{--t:#C96A2B;--tq:#0E9594;--cr:#F6EEDF;--dk:#2B1E16;--acc:#C96A2B;--line:rgba(43,30,22,.18)}
+body:has(.es){background:#F6EEDF}
+.es{color:var(--dk)}
+.es .kicker{color:var(--t)}
+.es h1,.es h2,.es h3{color:var(--dk)}
+.es .btn{background:var(--t);color:#FFF8EE}.es .btn:hover{box-shadow:0 14px 30px -12px var(--t)}
+.es .btn.ghost{background:transparent;color:var(--dk);border:1.5px solid var(--dk)}
+.es-hero{position:relative;overflow:hidden;padding:clamp(48px,8vw,110px) 0 clamp(48px,7vw,90px)}
+.es-hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,70px);align-items:center}
+.es-hero .lockup{height:clamp(46px,5vw,64px);width:auto;margin-bottom:26px}
+.es-hero h1{font-size:clamp(50px,8.4vw,112px);line-height:.95;margin:10px 0 22px;max-width:11ch}
+.es-hero h1 em{color:var(--t)}
+.es-hero .lead{font-size:clamp(17px,1.9vw,21px);max-width:48ch}
+.es-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.es-pulse{width:100%;max-width:460px;margin-left:auto;aspect-ratio:1}
+.es-pulse circle.r{fill:none;stroke:var(--t);transform-origin:200px 200px;animation:espulse 4.8s ease-out infinite}
+.es-pulse circle.r:nth-child(2){animation-delay:1.2s}.es-pulse circle.r:nth-child(3){animation-delay:2.4s}.es-pulse circle.r:nth-child(4){animation-delay:3.6s}
+@keyframes espulse{0%{transform:scale(.25);opacity:.9;stroke-width:3}100%{transform:scale(1);opacity:0;stroke-width:1}}
+@media (prefers-reduced-motion:reduce){.es-pulse circle.r{animation:none;opacity:.35}}
+.es-inst{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--dk);border-bottom:1.5px solid var(--dk)}
+.es-inst>div{padding:26px 22px 24px 0;border-right:1px solid rgba(43,30,22,.25)}.es-inst>div:last-child{border-right:0}
+.es-inst b{display:block;font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1}
+.es-inst span{display:block;margin-top:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tq);font-weight:700}
+.es-sec{padding:clamp(56px,8vw,100px) 0 0}
+.es-sec h2{max-width:22ch}
+.es-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;counter-reset:st}
+.es-steps>div{position:relative;padding:26px 22px 8px 0;border-top:3px solid var(--t)}
+.es-steps>div:nth-child(2){border-color:#D98A54}.es-steps>div:nth-child(3){border-color:#3BA8A2}.es-steps>div:nth-child(4){border-color:var(--tq)}
+.es-steps .n{font-family:Georgia,serif;font-style:italic;font-size:44px;line-height:1;color:var(--t)}
+.es-steps>div:nth-child(n+3) .n{color:var(--tq)}
+.es-steps h3{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:10px 0 8px}
+.es-steps p{font-size:16px;opacity:.85;padding-right:12px}
+.es-progs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.es-card{display:flex;flex-direction:column;gap:10px;padding:30px;border-radius:20px;background:#FFF9F0;border:1px solid rgba(43,30,22,.12)}
+.es-card .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--tq)}
+.es-card h3{font-family:Georgia,serif;font-weight:400;font-size:28px;line-height:1.05}
+.es-card p{font-size:16px;opacity:.88;margin:0}
+.es-card ul{padding-left:18px;margin:4px 0 0;font-size:15px}.es-card li{margin:4px 0}
+.es-card .more{margin-top:auto;padding-top:10px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px;color:var(--t)}
+.es-card.hl{background:var(--t);color:#FFF8EE;border-color:var(--t)}.es-card.hl h3{color:#FFF8EE}.es-card.hl .tag{color:#FFE2C6}.es-card.hl .more{color:#FFF8EE}
+.es-card.tq{background:var(--tq);color:#F2FBFA;border-color:var(--tq)}.es-card.tq h3{color:#F2FBFA}.es-card.tq .tag{color:#CFF1EE}.es-card.tq .more{color:#F2FBFA}
+.es-band{margin-top:clamp(56px,8vw,100px);background:var(--dk);color:var(--cr);padding:clamp(48px,7vw,90px) 0;position:relative;overflow:hidden}
+.es-band h2,.es-band h3{color:var(--cr)}.es-band .kicker{color:#F0A46E}
+.es-band .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+.es-band .item{padding:20px 0;border-top:1px solid rgba(246,238,223,.22)}
+.es-band .item h3{font-family:Georgia,serif;font-weight:400;font-size:24px;margin-bottom:6px}
+.es-band .item p{opacity:.85;font-size:16px}
+.es-band a.more{color:#F0A46E;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.es-band .btn{background:var(--cr);color:var(--dk)}
+.es-faq{margin-top:26px;border-top:1.5px solid var(--dk)}
+.es-faq details{border-bottom:1px solid rgba(43,30,22,.2);padding:18px 0}
+.es-faq summary{cursor:pointer;font-family:Georgia,serif;font-size:22px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.es-faq summary::-webkit-details-marker{display:none}.es-faq summary::after{content:"+";color:var(--t);font-size:26px;line-height:1}
+.es-faq details[open] summary::after{content:"–"}
+.es-faq p{margin-top:10px;opacity:.88}
+.es-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;align-items:start}
+.es-end{margin:clamp(56px,8vw,100px) 0 60px;padding:clamp(30px,5vw,56px);border-radius:24px;background:var(--t);color:#FFF8EE;position:relative;overflow:hidden}
+.es-end h2{color:#FFF8EE;max-width:18ch}.es-end a{color:#FFF8EE}.es-end .btn{background:#FFF8EE;color:var(--t)}
+@media (max-width:860px){.es-hero .wrap,.es-band .grid,.es-two{grid-template-columns:1fr}.es-pulse{max-width:260px;margin:0 auto}
+.es-inst{grid-template-columns:1fr}.es-inst>div{border-right:0;border-bottom:1px solid rgba(43,30,22,.2)}
+.es-steps,.es-progs{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.es-steps,.es-progs{grid-template-columns:1fr}}
 </style></head><body>
 <a class="skip" href="#contenido">Skip to content</a>
 <header class="nav"><a class="brand" href="/en/">4th Encounter · Ajijic 2027</a>
 <nav><a href="/en/#programa">Program</a><a href="/en/master-class-2027/">Master Class</a><a href="/en/musica-viva-2027/">Música Viva</a><a href="/en/sunset-set-2027/">The Sunset Set</a><a href="/en/sebastian-dominguez-2027/">Sebastián Domínguez</a><a href="/en/producciones/">Productions</a><a href="/en/estudio/">Studio</a><a href="/en/#contacto">Contact</a></nav><div class="lang-sw" role="group" aria-label="Idioma / Language"><a href="/estudio/" hreflang="es">ES</a><a href="/en/estudio/" hreflang="en" class=on>EN</a></div></header>
 <main id="contenido">
-<main class="wrap ed">
- <section class="ed-hero">
-  <p class="kicker">Studio</p>
-  <h1>Learn music at Lake Chapala, at your own pace.</h1>
-  <p style="margin-top:14px;max-width:60ch">More than 25 years teaching music. Trained at UANL and certified by Mexico's SEP as a music educator.</p>
- </section>
- <section style="margin-top:28px">
-  <p class="kicker">Your path at the Studio</p>
-  <h2>Each step leads to the next, until you’re playing with other musicians.</h2>
-  <div class="ed-trio"><div class="ed-card"><p class="kicker">01</p><h3>Trial lesson</h3><p>One session to try the instrument.</p></div><div class="ed-card"><p class="kicker">02</p><h3>Never Too Late</h3><p>Start or pick up that dream again, in a group.</p></div><div class="ed-card"><p class="kicker">03</p><h3>Ongoing lessons</h3><p>Keep advancing at your own pace, group or private.</p></div><div class="ed-card"><p class="kicker">04</p><h3>Ensemble</h3><p>Active students play together every month.</p></div></div>
- </section>
- <section style="margin-top:44px">
-  <p class="kicker">Workshops</p>
-  <div class="ed-trio"><div class="ed-card"><p class="kicker">For adults</p><h3>Never Too Late</h3><p>For adults who once tried and, for one reason or another, gave it up, and for those who have always wanted to play an instrument. On guitar, piano or saxophone, we help you make that dream come true.</p></div><div class="ed-card"><p class="kicker">Body percussion and konnakol</p><h3>Tu Cuerpo Es El Ritmo</h3><p>One session to feel rhythm through your body and voice, no instrument or experience needed. Limited to 20 people.</p></div><div class="ed-card"><p class="kicker">At your own pace</p><h3>Ongoing lessons</h3><p>Keep learning at your own pace, no rush, with a plan made for you, in a small group or one-on-one.</p></div></div>
- </section>
- <section style="margin-top:44px">
-  <p class="kicker">Audio recording and production</p>
-  <h2>We give voice and sound to your projects: podcasts, audiobooks and audio for video and media, from recording to final delivery.</h2>
-  <div class="ed-trio"><div class="ed-card"><h3>Podcast</h3><p>Recording, editing and production of episodes, with intro, outro and music for your show.</p></div><div class="ed-card"><h3>Audiobooks</h3><p>Professionally recorded narration, editing and delivery ready to publish.</p></div><div class="ed-card"><h3>Audiovisual media</h3><p>Voice-over, original music and sound for video, commercials and social media.</p></div></div>
-  <p style="margin-top:16px"><a class="btn" href="https://wa.me/523351221400">Get a project quote</a></p>
- </section>
- <section class="ed-two" style="margin-top:44px">
-  <div class="ed-card"><p class="kicker">Who you learn with</p><h3>Eleazar Soto</h3><p>Eleazar Soto, saxophonist and composer, with more than 25 years of teaching. Trained at UANL and certified by Mexico's SEP as a music educator. Living in Ajijic since 2014.</p></div>
-  <div class="ed-card"><p class="kicker">WhatsApp</p><h3>Message us on WhatsApp</h3><p>Lessons, tickets, collaborations or sponsorships: it all starts with a message.</p><a class="btn ghost" href="https://wa.me/523351221400">WhatsApp +52 33 5122 1400</a></div>
- </section>
-</main></main>
+<div class="es">
+<section class="es-hero"><div class="wrap">
+ <div>
+  <img class="lockup" src="/assets/site/rz-studio.png" alt="Rezzonante Studio">
+  <p class="kicker">Lessons and workshops in Ajijic</p>
+  <h1>It's never <em>too late</em> to play.</h1>
+  <p class="lead">Learn guitar, piano or saxophone at Lake Chapala, at your own pace and in good company. More than 25 years teaching music.</p>
+  <div class="es-ctas"><a class="btn wa-trial" href="https://wa.me/523351221400">Book your trial lesson →</a><a class="btn ghost" href="#camino">See the path</a></div>
+ </div>
+ <svg class="es-pulse" viewBox="0 0 400 400" aria-hidden="true"><circle class="r" cx="200" cy="200" r="190"/><circle class="r" cx="200" cy="200" r="190"/><circle class="r" cx="200" cy="200" r="190"/><circle class="r" cx="200" cy="200" r="190"/><g fill="none" stroke="#0E9594" stroke-width="2"><path d="M200 200 C 214 168, 214 140, 200 112 C 186 140, 186 168, 200 200Z" transform="rotate(0 200 200)"/><path d="M200 200 C 214 168, 214 140, 200 112 C 186 140, 186 168, 200 200Z" transform="rotate(45 200 200)"/><path d="M200 200 C 214 168, 214 140, 200 112 C 186 140, 186 168, 200 200Z" transform="rotate(90 200 200)"/><path d="M200 200 C 214 168, 214 140, 200 112 C 186 140, 186 168, 200 200Z" transform="rotate(135 200 200)"/><path d="M200 200 C 214 168, 214 140, 200 112 C 186 140, 186 168, 200 200Z" transform="rotate(180 200 200)"/><path d="M200 200 C 214 168, 214 140, 200 112 C 186 140, 186 168, 200 200Z" transform="rotate(225 200 200)"/><path d="M200 200 C 214 168, 214 140, 200 112 C 186 140, 186 168, 200 200Z" transform="rotate(270 200 200)"/><path d="M200 200 C 214 168, 214 140, 200 112 C 186 140, 186 168, 200 200Z" transform="rotate(315 200 200)"/></g><circle cx="200" cy="200" r="16" fill="#C96A2B"/><circle cx="164" cy="352" r="3" fill="#0E9594" opacity=".7"/><circle cx="182" cy="352" r="3" fill="#0E9594" opacity=".7"/><circle cx="200" cy="352" r="3" fill="#0E9594" opacity=".7"/><circle cx="218" cy="352" r="3" fill="#0E9594" opacity=".7"/><circle cx="236" cy="352" r="3" fill="#0E9594" opacity=".7"/></svg>
+</div></section>
+<div class="wrap"><div class="es-inst"><div><b>Guitar</b><span>Your First Song</span></div><div><b>Piano and keys</b><span>Group or private</span></div><div><b>Saxophone</b><span>Your First Sound</span></div></div></div>
+
+<section class="es-sec" id="camino"><div class="wrap">
+ <p class="kicker">Your path at the Studio</p>
+ <h2>Each step leads to the next, until you are playing with other musicians.</h2>
+ <div class="es-steps"><div><div class="n">01</div><h3>Trial lesson</h3><p>A first session to get to know you, play your first notes and see if it's for you.</p></div><div><div class="n">02</div><h3>Never Too Late workshop</h3><p>Eight weeks in a group to start with solid basics and lots of practice.</p></div><div><div class="n">03</div><h3>Ongoing lessons</h3><p>Keep advancing every week, in groups of 3 to 5 people or one-on-one.</p></div><div><div class="n">04</div><h3>Ensemble</h3><p>Every month, active students play together. That's where music becomes conversation.</p></div></div>
+</div></section>
+
+<section class="es-sec"><div class="wrap">
+ <p class="kicker">Programs</p>
+ <h2>Choose where to begin.</h2>
+ <div class="es-progs">
+<div class="es-card hl"><span class="tag">For adults · 8 weeks</span><h3>Nunca Es Tarde</h3>
+<p>For those who always wanted to play an instrument and kept putting it off. Guitar, piano or saxophone, from scratch, with hands-on practice from day one.</p>
+<ul><li>Small groups</li><li>For saxophone, we lend you the instrument during the workshop</li></ul>
+<a class="more wa-trial" href="https://wa.me/523351221400">I want to start →</a></div>
+<div class="es-card tq"><span class="tag">Body percussion and konnakol</span><h3>Tu Cuerpo Es El Ritmo</h3>
+<p>One session to feel rhythm through your body and voice. No instrument or experience needed, just the wish to move with others.</p>
+<ul><li>Limited to 20 people</li><li>Great for groups, cafés and cultural spaces</li></ul>
+<a class="more wa-general" href="https://wa.me/523351221400">Tell me about the next session →</a></div>
+<div class="es-card"><span class="tag">At your own pace</span><h3>Ongoing lessons</h3>
+<p>A plan made for you, with no rush. You move forward every week in a small group or one-on-one.</p>
+<ul><li>Groups of 3 to 5 people</li><li>Private lessons</li><li>Monthly ensemble included for active students</li></ul>
+<a class="more wa-trial" href="https://wa.me/523351221400">Book a trial lesson →</a></div></div>
+</div></section>
+
+<section class="es-band"><div class="wrap"><div class="grid">
+ <div>
+  <p class="kicker">From the classroom to the stage</p>
+  <h2>Here you don’t just learn music: you live it with the musicians who come to Lakeside.</h2>
+  <p style="opacity:.85;margin-top:14px">The Studio is part of Rezzonante Producciones. That means our students are close to the concerts, the guest artists and the community around them.</p>
+ </div>
+ <div><div class="item"><h3>Master classes with the artists</h3><p>When the musicians of El Lago Suena and the Encounter come to Lakeside, they also teach. On January 19, 2027, Sebastián Domínguez gives the modal harmony Master Class, free entry.</p><a class="more" href="/en/master-class-2027/">Save my spot →</a></div><div class="item"><h3>Open jams</h3><p>After some concerts the stage opens up. If you study with us, that's where your first stage is waiting.</p><a class="more" href="/en/producciones/">See our productions →</a></div><div class="item"><h3>Young musicians</h3><p>Are you 16 to 25 and play, or want to play? Write to us: we want more young people from Lakeside to experience live music.</p><a class="more wa-general" href="https://wa.me/523351221400">Write to us →</a></div></div>
+</div></div></section>
+
+<section class="es-sec"><div class="wrap">
+ <p class="kicker">Audio recording and production</p>
+ <h2>We give voice and sound to your projects, from recording to final delivery.</h2>
+ <div class="es-progs"><div class="es-card"><h3>Podcast</h3><p>Recording, editing and production of episodes, with intro, outro and music for your show.</p></div><div class="es-card"><h3>Audiobooks</h3><p>Professionally recorded narration, editing and delivery ready to publish.</p></div><div class="es-card"><h3>Audiovisual media</h3><p>Voice-over, original music and sound for video, commercials and social media.</p></div></div>
+ <p style="margin-top:18px"><a class="btn wa-rec" href="https://wa.me/523351221400">Get a project quote →</a></p>
+</div></section>
+
+<section class="es-sec"><div class="wrap es-two">
+ <div class="es-card"><span class="tag">Who you learn with</span><h3>Eleazar Soto “Chuco”</h3><p>Saxophonist and composer with more than 25 years of teaching. Trained at UANL and certified by Mexico's SEP as a music educator. Living in Ajijic since 2014, where he also produces the El Lago Suena concerts.</p></div>
+ <div><p class="kicker">Frequently asked questions</p><div class="es-faq"><details><summary>Do I need to know anything about music?</summary><p>No. Most of our students start from scratch. All you need is the wish to play.</p></details><details><summary>Do I need my own instrument?</summary><p>Not always, to begin with. In the saxophone workshop we lend you one; for guitar and piano we help you choose before you buy.</p></details><details><summary>Are lessons in Spanish or English?</summary><p>Both. We have students from Lakeside and from many other countries.</p></details><details><summary>Does the price change if I'm from abroad?</summary><p>No. It's the same price for everyone, whether you're local or from abroad.</p></details><details><summary>Where are the lessons?</summary><p>In Ajijic. We share the address when you sign up.</p></details></div></div>
+</div></section>
+
+<div class="wrap"><section class="es-end">
+ <h2>Your first lesson starts with a message.</h2>
+ <p>Tell us which instrument calls you, and we will help you find your place at the Studio.</p>
+ <div class="es-ctas"><a class="btn wa-trial" href="https://wa.me/523351221400">WhatsApp +52 33 5122 1400</a><a href="mailto:rezzonante@gmail.com" style="align-self:center">rezzonante@gmail.com</a></div>
+</section></div>
+</div></main>
 
 <footer id="contacto">4TH INTERNATIONAL JAZZ MUSICIANS MEETING · AJIJIC, JALISCO<br>
 Organized by Rezzonante Producciones · <a href="https://wa.me/523351221400">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com · <a href="https://www.instagram.com/rezzonante">Instagram</a> · <a href="https://www.facebook.com/rezzonantemusic">Facebook</a> · <a href="/en/aviso-de-privacidad/">Privacy notice</a></footer>

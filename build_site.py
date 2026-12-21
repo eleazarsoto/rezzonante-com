@@ -1765,142 +1765,446 @@ PROD_CSS = """.ed-hero{padding:clamp(40px,7vw,80px) 0 20px}.ed-hero h1{font-size
 def _ed_wa(lang):
     return "https://wa.me/523351221400"
 
+PROD2_CSS = """
+.pz{--pz-ink:#262B80;--pz-gold:#E7B65C}
+.pz-hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#FAF8F2;overflow:hidden;background:#11143d}
+.pz-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;filter:saturate(1.05) contrast(1.05)}
+.pz-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,20,61,.25) 0%,rgba(17,20,61,.35) 40%,rgba(17,20,61,.92) 100%)}
+.pz-hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,7vw,80px)}
+.pz-hero .kicker{color:var(--pz-gold)}
+.pz-hero h1{font-size:clamp(46px,8vw,104px);line-height:.98;max-width:13ch;margin:14px 0 20px;color:#FAF8F2}
+.pz-hero p.lead{font-size:clamp(17px,1.9vw,21px);max-width:54ch;opacity:.95}
+.pz-hero .btn{background:#FAF8F2;color:var(--pz-ink)}.pz-hero .btn.ghost{background:transparent;color:#FAF8F2;border-color:rgba(250,248,242,.7)}
+.pz-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pz-stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.pz-stats>div{padding:30px 20px 26px 0;border-right:1px solid var(--line)}.pz-stats>div:last-child{border-right:0}
+.pz-stats b{display:block;font-family:Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(40px,5.4vw,68px);line-height:1;color:var(--ink)}
+.pz-stats span{display:block;margin-top:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.pz-sec{padding:clamp(56px,8vw,104px) 0 0}
+.pz-sec>.wrap>h2{max-width:22ch}
+.pz-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:end}
+.pz-intro p{opacity:.9}
+.pz-ed{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:22px;overflow:hidden;background:var(--pz-ink);color:#FAF8F2;margin-top:28px}
+.pz-ed .ed-img{position:relative;min-height:340px}.pz-ed .ed-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pz-ed .ed-txt{padding:clamp(28px,4vw,48px)}
+.pz-ed .num{font-family:Georgia,serif;font-style:italic;font-size:clamp(64px,8vw,110px);line-height:.9;color:var(--pz-gold)}
+.pz-ed h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.1;margin:8px 0 14px}
+.pz-ed ul{list-style:none;margin:18px 0 26px;border-top:1px solid rgba(250,248,242,.25)}
+.pz-ed li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(250,248,242,.25);font-size:15px}
+.pz-ed li b{letter-spacing:.12em;font-size:12px;text-transform:uppercase;color:var(--pz-gold);padding-top:3px}
+.pz-ed li a{color:#FAF8F2}
+.pz-ed .btn{background:#FAF8F2;color:var(--pz-ink)}
+.pz-gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(120px,14vw,190px);gap:12px;margin-top:30px}
+.pz-gal figure{position:relative;overflow:hidden;border-radius:14px;margin:0;background:#11143d}
+.pz-gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.pz-gal figure:hover img{transform:scale(1.04)}
+.pz-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:13px;color:#FAF8F2;background:linear-gradient(transparent,rgba(17,20,61,.85))}
+.pz-gal .g1{grid-column:span 4;grid-row:span 2}.pz-gal .g2{grid-column:span 2;grid-row:span 2}
+.pz-gal .g3{grid-column:span 2;grid-row:span 2}.pz-gal .g4{grid-column:span 2;grid-row:span 2}.pz-gal .g5{grid-column:span 2;grid-row:span 2}
+.pz-fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px}
+.pz-card{display:flex;flex-direction:column;gap:10px;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--card,#fff)}
+.pz-card .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.pz-card h3{font-family:Georgia,serif;font-weight:400;font-size:26px;line-height:1.1}
+.pz-card p{font-size:16px;opacity:.88;margin:0}
+.pz-card .more{margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.pz-card .logo{height:54px;width:auto;object-fit:contain;object-position:left;margin-bottom:6px}
+.pz-quote{margin:clamp(56px,8vw,104px) 0 0;padding:clamp(40px,6vw,72px) 0;background:var(--pz-ink);color:#FAF8F2;text-align:center}
+.pz-quote blockquote{font-family:Georgia,serif;font-style:italic;font-size:clamp(28px,4vw,48px);line-height:1.2;max-width:24ch;margin:0 auto}
+.pz-quote p{margin:18px auto 0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.8;max-width:none}
+.pz-led .ed-row h3{font-size:22px}
+.pz-build{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
+.pz-build .pz-card{background:transparent}
+.pz-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.pz-tiers .pz-card ul{padding-left:18px;margin:6px 0 0;font-size:15px}.pz-tiers .pz-card li{margin:5px 0}
+.pz-tiers .pz-card.hl{background:var(--pz-ink);color:#FAF8F2;border-color:var(--pz-ink)}.pz-tiers .pz-card.hl .tag{color:var(--pz-gold)}
+.pz-allies{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pz-allies span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
+.pz-club{display:grid;grid-template-columns:1fr 1.1fr;gap:0;border-radius:22px;overflow:hidden;margin-top:30px;border:1px solid var(--line);background:var(--card,#fff)}
+.pz-club .ci{position:relative;min-height:320px}.pz-club .ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pz-club .ct{padding:clamp(28px,4vw,48px)}
+.pz-club ul{padding-left:18px;margin:12px 0 22px}.pz-club li{margin:6px 0}
+.pz-end{margin:clamp(56px,8vw,104px) 0 60px;padding:clamp(30px,5vw,56px);border-radius:22px;background:var(--pz-ink);color:#FAF8F2}
+.pz-end h2{color:#FAF8F2;max-width:20ch}.pz-end a{color:#FAF8F2}.pz-end .btn{background:#FAF8F2;color:var(--pz-ink)}
+@media (max-width:860px){.pz-stats{grid-template-columns:1fr 1fr}.pz-stats>div:nth-child(2){border-right:0}.pz-stats>div{padding-left:0}
+.pz-intro,.pz-ed,.pz-club,.pz-tiers{grid-template-columns:1fr}.pz-ed .ed-img,.pz-club .ci{min-height:240px}
+.pz-gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.pz-gal .g1{grid-column:span 2}.pz-gal .g2,.pz-gal .g3,.pz-gal .g4,.pz-gal .g5{grid-column:span 1;grid-row:span 1}}
+"""
+
 def prod_body(lang):
     es = lang == "es"
-    T = dict(
-        kicker="Producciones" if es else "Productions",
-        h1="Conciertos, festivales y encuentros en la Ribera de Chapala desde 2017." if es else "Concerts, festivals and gatherings at Lake Chapala since 2017.",
-        lead="139 conciertos con músicos de México y de otros 16 países." if es else "139 concerts with musicians from Mexico and 16 other countries.",
-        s1=("139","conciertos desde 2017","139","concerts since 2017"),
-        stats=[("139","conciertos desde 2017","139 concerts since 2017"),("16","países en el escenario","countries on stage"),("250+","asistentes por función (2018)","attendees per show (2018)")],
-        next_dt="19 ENE" if es else "JAN 19",
-        next_h="4º Encuentro Internacional de Músicos de Jazz · Ajijic 2027" if es else "4th International Jazz Musicians Meeting · Ajijic 2027",
-        next_p="Cuatro noches de jazz del 19 al 22 de enero de 2027: master class, Música Viva, The Sunset Set y Sebastián Domínguez Quartet." if es else "Four nights of jazz from January 19 to 22, 2027: master class, Música Viva, The Sunset Set and the Sebastián Domínguez Quartet.",
-        next_cta="Ver boletos" if es else "See tickets",
-        hist_k="Historial" if es else "History",
-        hist_h="139 conciertos desde 2017, agrupados por serie." if es else "139 concerts since 2017, grouped by series.",
-        rows=[
-          ("Festivales y encuentros","2018–2026 · 21 conciertos","21","Festivales y encuentros internacionales de jazz e improvisación en la Ribera.","Festivals and encounters","International jazz and improvisation festivals and encounters at Lakeside."),
-          ("Ciclos internacionales","2018–2026 · 16 conciertos","16","Ciclos de conciertos con artistas de otros países, incluido el Ciclo El Lago Suena 2026.","International cycles","Concert cycles with artists from abroad, including the El Lago Suena 2026 cycle."),
-          ("Residencias de jazz","2018–2022 · 5 conciertos","5","Residencias artísticas de improvisación con músicos invitados.","Jazz residencies","Artistic improvisation residencies with guest musicians."),
-          ("Conciertos","2017–2025 · 45 conciertos","45","Conciertos a lo largo del año en la Ribera y Guadalajara.","Concerts","Concerts throughout the year at Lakeside and in Guadalajara."),
-          ("Tablaos y flamenco","2019–2026 · 36 conciertos","36","Noches de flamenco en tablaos locales e internacionales.","Tablaos and flamenco","Flamenco nights at local and international tablaos."),
-          ("Serie en línea","2020 · 10 conciertos","10","Sesiones en vivo en línea durante 2020.","Online series","Live online sessions during 2020."),
-          ("Lakeside Speakeasy","2024–2026 · 6 conciertos","6","Noches de música, comunidad y conciertos en una sola noche. Vol. 1–6 y Vol. 5 internacional.","Lakeside Speakeasy","Nights of music, community and concerts in one night. Vol. 1–6 and the international Vol. 5."),
-        ],
-        more_k="Lakeside Speakeasy" if es else "Lakeside Speakeasy",
-        more_h="El concepto más innovador que ha llegado a la Ribera: conciertos, música y comunidad en una sola noche." if es else "The most innovative concept to arrive at Lakeside: concerts, music and community in a single night.",
-        more_cta="Avísame de la próxima noche" if es else "Tell me about the next night",
-        ajc_h="Ajijic Jazz Club",
-        ajc_p="Una comunidad para quienes viven el jazz como experiencia y no como estilo. Nos juntamos para:" if es else "A community for people who live jazz as an experience, not a style. We get together for:",
-        ajc_items=["Sesiones de escucha y conversatorio en torno a un disco","Sesiones en vivo e íntimas","Encuentros con los artistas","Conciertos"] if es else ["Listening sessions and conversation around one album","Live and intimate sessions","Meet-the-artist gatherings","Concerts"],
-        ajc_cta="Unirme al grupo de WhatsApp" if es else "Join the WhatsApp group",
-        col_k="Colabora con nosotros" if es else "Work with us",
-        col=[("Patrocinios","Tu marca frente a un público que llena cada función de jazz en la Ribera.","Sponsorships","Put your brand in front of an audience that fills every jazz show at Lakeside."),
-             ("Venues","Llevamos conciertos y noches de jazz a tu espacio, con producción completa.","Venues","We bring concerts and jazz nights to your venue, fully produced."),
-             ("Artistas","Músicos de gira que quieran tocar y dar clases en la Ribera de Chapala.","Artists","Touring musicians who want to perform and teach at Lake Chapala.")],
-        col_cta="Proponer una colaboración" if es else "Propose a collaboration",
-        col_note="Cada concierto se hace con aliados de la Ribera y de Guadalajara." if es else "Every concert happens thanks to partners from Lakeside and Guadalajara.",
-        contact_h="Escríbenos por WhatsApp" if es else "Message us on WhatsApp",
-        contact_p="Clases, boletos, colaboraciones o patrocinios: todo empieza con un mensaje." if es else "Lessons, tickets, collaborations or sponsorships: it all starts with a message.",
-        wa_btn="WhatsApp +52 33 5122 1400",
-    )
-    st = "".join(f'<div><b>{a}</b><span>{b if es else c}</span></div>' for a,b,c in T["stats"])
-    rows = "".join(f'<div class="ed-row"><div><h3>{(h if es else he)}</h3><div class="yrs">{(y if es else y)}</div></div><p>{(d if es else de)}</p><span class="n">{n}</span></div>' for h,y,n,d,he,de in T["rows"])
-    cols = "".join(f'<div class="ed-card"><h3>{(a if es else ae)}</h3><p>{(b if es else be)}</p><a class="btn ghost" href="{_ed_wa(lang)}">{T["col_cta"]}</a></div>' for a,b,ae,be in T["col"])
-    items = "".join(f"<li>{x}</li>" for x in T["ajc_items"])
+    L = (lambda a, b: a if es else b)
+    P = "/assets/producciones/"
+    base = "" if es else "/en"
+    stats = [("139", L("conciertos desde 2017", "concerts since 2017")),
+             ("16", L("países en el escenario", "countries on stage")),
+             ("8", L("temporadas de El Lago Suena", "seasons of El Lago Suena")),
+             ("250+", L("personas por función en 2018", "people per show in 2018"))]
+    st = "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in stats)
+    prog = [
+        (L("Mar 19", "Tue 19"), L("Master Class · Armonía modal, con Sebastián Domínguez · Entrada libre", "Master Class · Modal harmony, with Sebastián Domínguez · Free entry"), f"{base}/master-class-2027/"),
+        (L("Mié 20", "Wed 20"), L("Música Viva · Concierto en La Puerta Azul", "Música Viva · Concert at La Puerta Azul"), f"{base}/musica-viva-2027/"),
+        (L("Jue 21", "Thu 21"), L("The Sunset Set · Cena y concierto en Letra CH", "The Sunset Set · Dinner and concert at Letra CH"), f"{base}/sunset-set-2027/"),
+        (L("Vie 22", "Fri 22"), L("Sebastián Domínguez Quartet · Cena y concierto en 4to Sentido", "Sebastián Domínguez Quartet · Dinner and concert at 4to Sentido"), f"{base}/sebastian-dominguez-2027/"),
+    ]
+    pl = "".join(f'<li><b>{d}</b><a href="{u}">{t}</a></li>' for d, t, u in prog)
+    gal = [
+        ("g1", "bateria-publico.webp", L("4º concierto del Ciclo Internacional de Jazz El Lago Suena, Ajijic", "4th concert of the El Lago Suena International Jazz Cycle, Ajijic")),
+        ("g2", "publico.webp", L("La gente de la Ribera, la otra mitad de cada concierto", "The people of Lakeside, the other half of every concert")),
+        ("g3", "lago-suena-guitarra-2.webp", L("Primer concierto del Ciclo El Lago Suena", "First concert of the El Lago Suena Cycle")),
+        ("g4", "bateria-escena.webp", L("El Lago Suena, en vivo", "El Lago Suena, live")),
+        ("g5", "lago-suena-guitarra-1.webp", L("Músicos de otros países, tocando en la Ribera", "Musicians from abroad, playing at Lakeside")),
+    ]
+    gl = "".join(f'<figure class="{c}"><img src="{P}{f}" alt="{t}" loading="lazy"><figcaption>{t}</figcaption></figure>' for c, f, t in gal)
+    fmts = [
+        ("/assets/site/ciclo-jazz-2026.png", L("Festival y ciclo · desde 2018", "Festival and cycle · since 2018"), "El Lago Suena",
+         L("Nuestra serie principal: festivales y ciclos de jazz y música improvisada con artistas de otros países. Ocho temporadas consecutivas con el Istituto Italiano di Cultura.",
+           "Our main series: jazz and improvised music festivals and cycles with artists from abroad. Eight consecutive seasons with the Istituto Italiano di Cultura."),
+         None, None),
+        (None, L("Encuentro anual · 4ª edición", "Annual encounter · 4th edition"), L("Encuentro Internacional de Músicos de Jazz", "International Jazz Musicians' Encounter"),
+         L("Una residencia artística de cuatro días: los músicos crean, enseñan y tocan música original en distintos espacios de la Ribera.",
+           "A four-day artistic residency: musicians create, teach and play original music in different spaces around Lakeside."),
+         L("Ver el programa 2027", "See the 2027 program"), f"{base}/"),
+        ("/assets/site/speakeasy.png", L("Noches de comunidad · desde 2024", "Community nights · since 2024"), "Lakeside Speakeasy",
+         L("Música, conversación y buena compañía en una sola noche. Seis volúmenes, uno de ellos con músicos internacionales.",
+           "Music, conversation and good company in a single night. Six volumes so far, one of them with international musicians."),
+         L("Avísame de la próxima noche", "Tell me about the next night"), "wa-speak"),
+        (None, L("Formación", "Learning"), L("Master classes y talleres", "Master classes and workshops"),
+         L("Cada músico invitado comparte lo que sabe. Las clases conectan a los artistas con alumnos y músicos de la Ribera.",
+           "Every guest musician shares what they know. The classes connect artists with students and musicians from Lakeside."),
+         L("Conoce el Estudio", "Visit the Studio"), f"{base}/estudio/"),
+    ]
+    def fcard(logo, tag, h, p, cta, href):
+        lg = f'<img class="logo" src="{logo}" alt="{h}" loading="lazy">' if logo else ""
+        if cta and href and href.startswith("wa-"):
+            link = f'<a class="more {href}" href="https://wa.me/523351221400">{cta} →</a>'
+        elif cta:
+            link = f'<a class="more" href="{href}">{cta} →</a>'
+        else:
+            link = ""
+        return f'<div class="pz-card">{lg}<span class="tag">{tag}</span><h3>{h}</h3><p>{p}</p>{link}</div>'
+    fc = "".join(fcard(*f) for f in fmts)
+    rows = [
+        (L("Festivales y encuentros", "Festivals and encounters"), "2018–2026", "21"),
+        (L("Ciclos internacionales", "International cycles"), "2018–2026", "16"),
+        (L("Residencias de jazz", "Jazz residencies"), "2018–2022", "5"),
+        (L("Conciertos", "Concerts"), "2017–2025", "45"),
+        (L("Tablaos y flamenco", "Tablaos and flamenco"), "2019–2026", "36"),
+        (L("Serie en línea", "Online series"), "2020", "10"),
+        ("Lakeside Speakeasy", "2024–2026", "6"),
+    ]
+    rw = "".join(f'<div class="ed-row" style="grid-template-columns:1fr auto auto"><h3>{h}</h3><div class="yrs">{y}</div><span class="n">{n}</span></div>' for h, y, n in rows)
+    build = [
+        (L("Bandas de la Ribera", "Lakeside bands"), L("¿Tienes un grupo en la Ribera? Queremos escucharte. Buscamos músicos locales para abrir noches del Encuentro y de El Lago Suena.",
+          "Do you have a band at Lakeside? We want to hear you. We're looking for local musicians to open nights of the Encounter and El Lago Suena."), L("Enviar mi música", "Send my music")),
+        (L("Jam y convivencia", "Jam and get-together"), L("Después de los conciertos, el escenario se abre: músicos invitados y de la Ribera tocan juntos, y el público se queda a convivir.",
+          "After the concerts, the stage opens up: guest and local musicians play together, and the audience stays to hang out."), L("Quiero tocar en la jam", "I want to play at the jam")),
+        (L("Música en tu espacio", "Music in your space"), L("Llevamos el jazz a cafés, galerías, restaurantes y jardines de la Ribera, con producción completa. Tu negocio se vuelve parte del festival.",
+          "We bring jazz to cafés, galleries, restaurants and gardens around Lakeside, fully produced. Your business becomes part of the festival."), L("Proponer mi espacio", "Propose my space")),
+    ]
+    bc = "".join(f'<div class="pz-card"><h3>{h}</h3><p>{p}</p><a class="more wa-collab" href="https://wa.me/523351221400">{c} →</a></div>' for h, p, c in build)
+    tiers = [
+        ("", L("Aliado de una noche", "One-night partner"), L("Para negocios que quieren acompañar un concierto.", "For businesses that want to support one concert."),
+         [L("Tu marca en el cartel y en redes del concierto", "Your brand on the concert poster and social posts"), L("Mención desde el escenario", "A mention from the stage"), L("Boletos para tu equipo o tus clientes", "Tickets for your team or clients")]),
+        ("hl", L("Aliado de temporada", "Season partner"), L("Para quienes quieren crecer con la Ribera todo el año.", "For those who want to grow with Lakeside all year round."),
+         [L("Presencia en todos los conciertos de la temporada", "Presence at every concert of the season"), L("Tu logo en este sitio y en los boletos digitales", "Your logo on this site and on digital tickets"), L("Una noche privada o experiencia para tu comunidad", "A private night or experience for your community")]),
+        ("", L("Aliado del Encuentro", "Encounter partner"), L("Para marcas que quieren estar con los artistas.", "For brands that want to be with the artists."),
+         [L("Presentas una noche del Encuentro", "You present one night of the Encounter"), L("Encuentro con los músicos", "Meet-the-musicians gathering"), L("Contenido en video del Encuentro", "Video content from the Encounter")]),
+    ]
+    tc = "".join(f'<div class="pz-card {k}"><span class="tag">{h}</span><p>{s}</p><ul>' + "".join(f"<li>{i}</li>" for i in it) + '</ul></div>' for k, h, s, it in tiers)
+    allies = ["Istituto Italiano di Cultura", "Lakeside News", "La Puerta Azul", "Letra CH", "4to Sentido", "Garden of Dreams", "Mía's Boutique", "Sonido Ideal", "Queen Bucha", "Ajijic Cares", "Poco a Poco"]
+    al = "".join(f"<span>{a}</span>" for a in allies)
+    club_items = [L("Sesiones de escucha y conversación en torno a un disco", "Listening sessions and conversation around one album"),
+                  L("Sesiones íntimas en vivo", "Intimate live sessions"),
+                  L("Encuentros con los artistas", "Meet-the-artist gatherings"),
+                  L("Primeros en enterarse de cada concierto", "First to hear about every concert")]
+    ci = "".join(f"<li>{x}</li>" for x in club_items)
     return f"""
-<main class="wrap ed">
- <section class="ed-hero">
-  <p class="kicker">{T["kicker"]}</p>
-  <h1>{T["h1"]}</h1>
-  <p style="margin-top:14px;max-width:60ch">{T["lead"]}</p>
-  <div class="ed-stats">{st}</div>
- </section>
- <section class="ed-next">
-  <div class="dt">{T["next_dt"]}</div>
-  <div><h3>{T["next_h"]}</h3><p>{T["next_p"]}</p></div>
-  <a class="btn" href="/#programa">{T["next_cta"]}</a>
- </section>
- <section>
-  <p class="kicker">{T["hist_k"]}</p>
-  <h2>{T["hist_h"]}</h2>
-  <div class="ed-ledger">{rows}</div>
- </section>
- <section class="ed-two" style="margin-top:44px">
-  <div class="ed-card"><p class="kicker">Lakeside Speakeasy</p><h3>{T["more_h"]}</h3><a class="btn" href="{_ed_wa(lang)}">{T["more_cta"]}</a></div>
-  <div class="ed-card"><p class="kicker">Ajijic Jazz Club</p><h3>{T["ajc_h"]}</h3><p>{T["ajc_p"]}</p><ul>{items}</ul><a class="btn ghost" href="{_ed_wa(lang)}">{T["ajc_cta"]}</a></div>
- </section>
- <section style="margin-top:44px">
-  <p class="kicker">{T["col_k"]}</p>
-  <div class="ed-trio">{cols}</div>
-  <p style="margin-top:14px;opacity:.85">{T["col_note"]}</p>
- </section>
- <section class="ed-contact">
-  <h2 style="color:#fff">{T["contact_h"]}</h2>
-  <p>{T["contact_p"]}</p>
-  <p><a href="{_ed_wa(lang)}">{T["wa_btn"]}</a> · <a href="mailto:rezzonante@gmail.com">rezzonante@gmail.com</a></p>
- </section>
-</main>"""
+<div class="pz">
+<section class="pz-hero">
+ <img src="{P}bateria-publico.webp" alt="{L('Concierto de jazz con público en Ajijic', 'Jazz concert with an audience in Ajijic')}" fetchpriority="high">
+ <div class="wrap">
+  <img src="{L('/assets/site/rz-producciones.png', '/assets/site/rz-production.png')}" alt="Rezzonante {L('Producciones', 'Production')}" style="height:clamp(44px,5vw,62px);width:auto;filter:invert(1);margin-bottom:22px">
+  <p class="kicker">{L('Ribera de Chapala, desde 2017', 'Lake Chapala, since 2017')}</p>
+  <h1>{L('La música se vive en comunidad.', 'Music is meant to be lived together.')}</h1>
+  <p class="lead">{L('Desde 2017 creamos noches donde músicos de México y de otros 16 países se encuentran con la gente de la Ribera. Conciertos, festivales y encuentros hechos para compartir.', 'Since 2017 we have created nights where musicians from Mexico and 16 other countries meet the people of Lakeside. Concerts, festivals and gatherings made to be shared.')}</p>
+  <div class="pz-ctas"><a class="btn" href="#encuentro">{L('Ver el 4º Encuentro', 'See the 4th Encounter')} →</a><a class="btn ghost" href="#comunidad">{L('Súmate a la comunidad', 'Join the community')}</a></div>
+ </div>
+</section>
+<div class="wrap"><div class="pz-stats">{st}</div></div>
+
+<section class="pz-sec" id="encuentro"><div class="wrap">
+ <div class="pz-intro">
+  <div><p class="kicker">{L('Lo que viene', 'Coming up')}</p><h2>{L('Cuatro días de música original en la Ribera.', 'Four days of original music at Lakeside.')}</h2></div>
+  <p>{L('Del 19 al 22 de enero de 2027, cuatro músicos de Costa Rica y México viven, crean y tocan en Ajijic. Cada noche tiene su propio lugar y su propia personalidad.', 'From January 19 to 22, 2027, four musicians from Costa Rica and Mexico live, create and play in Ajijic. Each night has its own venue and its own personality.')}</p>
+ </div>
+ <div class="pz-ed">
+  <div class="ed-img"><img src="{P}lago-suena-guitarra-2.webp" alt="{L('Guitarrista en concierto', 'Guitarist in concert')}" loading="lazy"></div>
+  <div class="ed-txt">
+   <div class="num">{L('4º', '4th')}</div>
+   <h3>{L('Encuentro Internacional de Músicos de Jazz · Música Viva', "International Jazz Musicians' Encounter · Música Viva")}</h3>
+   <p style="opacity:.9">Sebastián Domínguez · Pablo Loaiza · Gilberto Ríos · Eleazar Soto</p>
+   <ul>{pl}</ul>
+   <a class="btn" href="{base}/#programa">{L('Elige tu noche', 'Choose your night')} →</a>
+  </div>
+ </div>
+</div></section>
+
+<section class="pz-sec"><div class="wrap">
+ <p class="kicker">{L('Así se vive', 'How it feels')}</p>
+ <h2>{L('Cada concierto lo hacen dos: quienes tocan y quienes escuchan.', 'Every concert is made by two: those who play and those who listen.')}</h2>
+ <div class="pz-gal">{gl}</div>
+</div></section>
+
+<section class="pz-sec"><div class="wrap">
+ <p class="kicker">{L('Nuestras series', 'Our series')}</p>
+ <h2>{L('Distintas formas de reunirnos alrededor de la música.', 'Different ways of gathering around music.')}</h2>
+ <div class="pz-fmt">{fc}</div>
+</div></section>
+
+<section class="pz-quote"><div class="wrap">
+ <blockquote>{L('“Juntos hacemos que el Lago suene.”', '“Together we make the lake sound.”')}</blockquote>
+ <p>Rezzonante Producciones</p>
+</div></section>
+
+<section class="pz-sec pz-led"><div class="wrap">
+ <p class="kicker">{L('Nuestra historia', 'Our story')}</p>
+ <h2>{L('139 conciertos desde 2017.', '139 concerts since 2017.')}</h2>
+ <p>{L('Todo empezó con un concierto en 2017. En 2018 llegó el primer Festival Internacional de Jazz y Música Improvisada de Ajijic, y de ahí crecieron los ciclos, los encuentros y El Lago Suena.', 'It all started with one concert in 2017. In 2018 came the first International Jazz and Improvised Music Festival in Ajijic, and from there grew the cycles, the encounters and El Lago Suena.')}</p>
+ <div class="ed-ledger">{rw}</div>
+</div></section>
+
+<section class="pz-sec"><div class="wrap">
+ <p class="kicker">{L('Lo que estamos construyendo', "What we're building")}</p>
+ <h2>{L('Más escenarios para la gente de la Ribera.', 'More stages for the people of Lakeside.')}</h2>
+ <div class="pz-build">{bc}</div>
+</div></section>
+
+<section class="pz-sec" id="aliados"><div class="wrap">
+ <p class="kicker">{L('Aliados', 'Partners')}</p>
+ <h2>{L('Ningún concierto se hace solo.', 'No concert happens alone.')}</h2>
+ <p>{L('Negocios, instituciones y causas de la Ribera hacen posible cada noche. Si quieres sumarte, hay un lugar para ti.', 'Businesses, institutions and causes from Lakeside make every night possible. If you want to join, there is a place for you.')}</p>
+ <div class="pz-tiers">{tc}</div>
+ <p style="margin-top:22px"><a class="btn wa-collab" href="https://wa.me/523351221400">{L('Quiero ser aliado', 'I want to be a partner')} →</a></p>
+ <p class="kicker" style="margin-top:44px">{L('Han caminado con nosotros', 'They have walked with us')}</p>
+ <div class="pz-allies">{al}</div>
+</div></section>
+
+<section class="pz-sec" id="comunidad"><div class="wrap">
+ <div class="pz-club">
+  <div class="ci"><img src="{P}publico.webp" alt="{L('Público disfrutando un concierto', 'Audience enjoying a concert')}" loading="lazy"></div>
+  <div class="ct">
+   <p class="kicker">Ajijic Jazz Club</p>
+   <h2 style="font-size:clamp(28px,3.6vw,44px)">{L('Una comunidad para vivir el jazz, no solo escucharlo.', 'A community to live jazz, not just listen to it.')}</h2>
+   <p>{L('Es nuestro grupo de WhatsApp: ahí nos encontramos quienes queremos la música cerca.', "It's our WhatsApp group, where everyone who wants music close by finds each other.")}</p>
+   <ul>{ci}</ul>
+   <a class="btn wa-general" href="https://wa.me/523351221400">{L('Unirme a la comunidad', 'Join the community')} →</a>
+  </div>
+ </div>
+</div></section>
+
+<div class="wrap"><section class="pz-end">
+ <h2>{L('Hagamos que el Lago suene, juntos.', "Let's make the lake sound, together.")}</h2>
+ <p>{L('Boletos, colaboraciones, patrocinios o una idea para tu espacio: todo empieza con un mensaje.', 'Tickets, collaborations, sponsorships or an idea for your space: it all starts with a message.')}</p>
+ <div class="pz-ctas"><a class="btn wa-general" href="https://wa.me/523351221400">WhatsApp +52 33 5122 1400</a><a href="mailto:rezzonante@gmail.com" style="align-self:center">rezzonante@gmail.com</a></div>
+</section></div>
+</div>"""
 
 def prod_page(lang):
     es = lang == "es"
     title = "Producciones · Rezzonante" if es else "Productions · Rezzonante"
-    desc = "Conciertos y festivales de jazz en la Ribera de Chapala desde 2017." if es else "Jazz concerts and festivals at Lake Chapala since 2017."
-    return page(title, "encuentro", prod_body(lang), extra=PROD_CSS, desc=desc, lang=lang, cur=("/producciones/" if es else "/en/producciones/"))
+    desc = ("Conciertos, festivales y encuentros de jazz en la Ribera de Chapala desde 2017: El Lago Suena, Lakeside Speakeasy y el Encuentro Internacional de Músicos de Jazz." if es
+            else "Jazz concerts, festivals and gatherings at Lake Chapala since 2017: El Lago Suena, Lakeside Speakeasy and the International Jazz Musicians' Encounter.")
+    return page(title, "encuentro", prod_body(lang), extra=PROD_CSS + PROD2_CSS, desc=desc, image="/assets/producciones/bateria-publico.webp", lang=lang, cur=("/producciones/" if es else "/en/producciones/"))
+
+EST_CSS = """
+.es{--t:#C96A2B;--tq:#0E9594;--cr:#F6EEDF;--dk:#2B1E16;--acc:#C96A2B;--line:rgba(43,30,22,.18)}
+body:has(.es){background:#F6EEDF}
+.es{color:var(--dk)}
+.es .kicker{color:var(--t)}
+.es h1,.es h2,.es h3{color:var(--dk)}
+.es .btn{background:var(--t);color:#FFF8EE}.es .btn:hover{box-shadow:0 14px 30px -12px var(--t)}
+.es .btn.ghost{background:transparent;color:var(--dk);border:1.5px solid var(--dk)}
+.es-hero{position:relative;overflow:hidden;padding:clamp(48px,8vw,110px) 0 clamp(48px,7vw,90px)}
+.es-hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,70px);align-items:center}
+.es-hero .lockup{height:clamp(46px,5vw,64px);width:auto;margin-bottom:26px}
+.es-hero h1{font-size:clamp(50px,8.4vw,112px);line-height:.95;margin:10px 0 22px;max-width:11ch}
+.es-hero h1 em{color:var(--t)}
+.es-hero .lead{font-size:clamp(17px,1.9vw,21px);max-width:48ch}
+.es-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.es-pulse{width:100%;max-width:460px;margin-left:auto;aspect-ratio:1}
+.es-pulse circle.r{fill:none;stroke:var(--t);transform-origin:200px 200px;animation:espulse 4.8s ease-out infinite}
+.es-pulse circle.r:nth-child(2){animation-delay:1.2s}.es-pulse circle.r:nth-child(3){animation-delay:2.4s}.es-pulse circle.r:nth-child(4){animation-delay:3.6s}
+@keyframes espulse{0%{transform:scale(.25);opacity:.9;stroke-width:3}100%{transform:scale(1);opacity:0;stroke-width:1}}
+@media (prefers-reduced-motion:reduce){.es-pulse circle.r{animation:none;opacity:.35}}
+.es-inst{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--dk);border-bottom:1.5px solid var(--dk)}
+.es-inst>div{padding:26px 22px 24px 0;border-right:1px solid rgba(43,30,22,.25)}.es-inst>div:last-child{border-right:0}
+.es-inst b{display:block;font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1}
+.es-inst span{display:block;margin-top:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tq);font-weight:700}
+.es-sec{padding:clamp(56px,8vw,100px) 0 0}
+.es-sec h2{max-width:22ch}
+.es-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;counter-reset:st}
+.es-steps>div{position:relative;padding:26px 22px 8px 0;border-top:3px solid var(--t)}
+.es-steps>div:nth-child(2){border-color:#D98A54}.es-steps>div:nth-child(3){border-color:#3BA8A2}.es-steps>div:nth-child(4){border-color:var(--tq)}
+.es-steps .n{font-family:Georgia,serif;font-style:italic;font-size:44px;line-height:1;color:var(--t)}
+.es-steps>div:nth-child(n+3) .n{color:var(--tq)}
+.es-steps h3{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:10px 0 8px}
+.es-steps p{font-size:16px;opacity:.85;padding-right:12px}
+.es-progs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.es-card{display:flex;flex-direction:column;gap:10px;padding:30px;border-radius:20px;background:#FFF9F0;border:1px solid rgba(43,30,22,.12)}
+.es-card .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--tq)}
+.es-card h3{font-family:Georgia,serif;font-weight:400;font-size:28px;line-height:1.05}
+.es-card p{font-size:16px;opacity:.88;margin:0}
+.es-card ul{padding-left:18px;margin:4px 0 0;font-size:15px}.es-card li{margin:4px 0}
+.es-card .more{margin-top:auto;padding-top:10px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px;color:var(--t)}
+.es-card.hl{background:var(--t);color:#FFF8EE;border-color:var(--t)}.es-card.hl h3{color:#FFF8EE}.es-card.hl .tag{color:#FFE2C6}.es-card.hl .more{color:#FFF8EE}
+.es-card.tq{background:var(--tq);color:#F2FBFA;border-color:var(--tq)}.es-card.tq h3{color:#F2FBFA}.es-card.tq .tag{color:#CFF1EE}.es-card.tq .more{color:#F2FBFA}
+.es-band{margin-top:clamp(56px,8vw,100px);background:var(--dk);color:var(--cr);padding:clamp(48px,7vw,90px) 0;position:relative;overflow:hidden}
+.es-band h2,.es-band h3{color:var(--cr)}.es-band .kicker{color:#F0A46E}
+.es-band .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
+.es-band .item{padding:20px 0;border-top:1px solid rgba(246,238,223,.22)}
+.es-band .item h3{font-family:Georgia,serif;font-weight:400;font-size:24px;margin-bottom:6px}
+.es-band .item p{opacity:.85;font-size:16px}
+.es-band a.more{color:#F0A46E;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.es-band .btn{background:var(--cr);color:var(--dk)}
+.es-faq{margin-top:26px;border-top:1.5px solid var(--dk)}
+.es-faq details{border-bottom:1px solid rgba(43,30,22,.2);padding:18px 0}
+.es-faq summary{cursor:pointer;font-family:Georgia,serif;font-size:22px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.es-faq summary::-webkit-details-marker{display:none}.es-faq summary::after{content:"+";color:var(--t);font-size:26px;line-height:1}
+.es-faq details[open] summary::after{content:"–"}
+.es-faq p{margin-top:10px;opacity:.88}
+.es-two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;align-items:start}
+.es-end{margin:clamp(56px,8vw,100px) 0 60px;padding:clamp(30px,5vw,56px);border-radius:24px;background:var(--t);color:#FFF8EE;position:relative;overflow:hidden}
+.es-end h2{color:#FFF8EE;max-width:18ch}.es-end a{color:#FFF8EE}.es-end .btn{background:#FFF8EE;color:var(--t)}
+@media (max-width:860px){.es-hero .wrap,.es-band .grid,.es-two{grid-template-columns:1fr}.es-pulse{max-width:260px;margin:0 auto}
+.es-inst{grid-template-columns:1fr}.es-inst>div{border-right:0;border-bottom:1px solid rgba(43,30,22,.2)}
+.es-steps,.es-progs{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.es-steps,.es-progs{grid-template-columns:1fr}}
+"""
 
 def estudio_body(lang):
     es = lang == "es"
-    path = [
-      ("Clase muestra","Una sesión para probar el instrumento.","Trial lesson","One session to try the instrument."),
-      ("Nunca Es Tarde","Empiezas o retomas ese sueño, en grupo.","Never Too Late","Start or pick up that dream again, in a group."),
-      ("Clases regulares","Avanzas a tu ritmo, en grupo o individual.","Ongoing lessons","Keep advancing at your own pace, group or private."),
-      ("Ensamble","Los alumnos activos tocan juntos cada mes.","Ensemble","Active students play together every month."),
-    ]
-    steps = "".join(f'<div class="ed-card"><p class="kicker">{i+1:02d}</p><h3>{(a if es else ae)}</h3><p>{(b if es else be)}</p></div>' for i,(a,b,ae,be) in enumerate(path))
-    prods = [
-      ("Podcast","Grabación, edición y producción de episodios, con entrada, salida y música para tu programa.","Podcast","Recording, editing and production of episodes, with intro, outro and music for your show."),
-      ("Audiolibros","Narración grabada con calidad profesional, edición y entrega lista para publicar.","Audiobooks","Professionally recorded narration, editing and delivery ready to publish."),
-      ("Medios audiovisuales","Voz en off, música original y sonido para video, comerciales y redes sociales.","Audiovisual media","Voice-over, original music and sound for video, commercials and social media."),
-    ]
-    pcards = "".join(f'<div class="ed-card"><h3>{(a if es else ae)}</h3><p>{(b if es else be)}</p></div>' for a,b,ae,be in prods)
-    wk = "".join([
-      f'<div class="ed-card"><p class="kicker">{"Para adultos" if es else "For adults"}</p><h3>Never Too Late</h3><p>' + ("Para adultos que alguna vez lo intentaron y por alguna razón lo dejaron, y para quienes siempre han querido tocar un instrumento. En guitarra, piano o saxofón, te acompañamos a cumplir ese sueño." if es else "For adults who once tried and, for one reason or another, gave it up, and for those who have always wanted to play an instrument. On guitar, piano or saxophone, we help you make that dream come true.") + '</p></div>',
-      f'<div class="ed-card"><p class="kicker">{"Percusión corporal y konnakol" if es else "Body percussion and konnakol"}</p><h3>Tu Cuerpo Es El Ritmo</h3><p>' + ("Una sesión para sentir el ritmo con el cuerpo y la voz, sin instrumento ni experiencia previa. Cupo de 20 personas." if es else "One session to feel rhythm through your body and voice, no instrument or experience needed. Limited to 20 people.") + '</p></div>',
-      f'<div class="ed-card"><p class="kicker">{"A tu ritmo" if es else "At your own pace"}</p><h3>{"Clases regulares" if es else "Ongoing lessons"}</h3><p>' + ("Sigue aprendiendo a tu ritmo, sin prisa y con un plan hecho para ti, en grupo pequeño o de forma individual." if es else "Keep learning at your own pace, no rush, with a plan made for you, in a small group or one-on-one.") + '</p></div>',
-    ])
-    kick = "Estudio" if es else "Studio"
-    h1 = "Aprende música en la Ribera de Chapala, a tu ritmo." if es else "Learn music at Lake Chapala, at your own pace."
-    lead = "Más de 25 años enseñando música. Formado en la UANL y certificado por la SEP como educador musical." if es else "More than 25 years teaching music. Trained at UANL and certified by Mexico's SEP as a music educator."
-    teacher_p = "Eleazar Soto, saxofonista y compositor, con más de 25 años dando clases. Formado en la UANL y certificado por la SEP como educador musical. Vive en Ajijic desde 2014." if es else "Eleazar Soto, saxophonist and composer, with more than 25 years of teaching. Trained at UANL and certified by Mexico's SEP as a music educator. Living in Ajijic since 2014."
+    L = (lambda a, b: a if es else b)
+    base = "" if es else "/en"
     wa = "https://wa.me/523351221400"
+    pulse = ('<svg class="es-pulse" viewBox="0 0 400 400" aria-hidden="true">'
+             '<circle class="r" cx="200" cy="200" r="190"/><circle class="r" cx="200" cy="200" r="190"/><circle class="r" cx="200" cy="200" r="190"/><circle class="r" cx="200" cy="200" r="190"/>'
+             '<g fill="none" stroke="#0E9594" stroke-width="2">' +
+             "".join(f'<path d="M200 200 C 214 168, 214 140, 200 112 C 186 140, 186 168, 200 200Z" transform="rotate({i*45} 200 200)"/>' for i in range(8)) +
+             '</g><circle cx="200" cy="200" r="16" fill="#C96A2B"/>' +
+             "".join(f'<circle cx="{200+dx*18}" cy="{352+dy*0}" r="3" fill="#0E9594" opacity=".7"/>' for dx, dy in [(-2,0),(-1,0),(0,0),(1,0),(2,0)]) +
+             '</svg>')
+    lock = "/assets/site/rz-estudio.png" if es else "/assets/site/rz-studio.png"
+    inst = [(L("Guitarra", "Guitar"), L("Tu Primera Canción", "Your First Song")),
+            (L("Piano y teclado", "Piano and keys"), L("En grupo o individual", "Group or private")),
+            (L("Saxofón", "Saxophone"), L("Tu Primer Sonido", "Your First Sound"))]
+    ins = "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in inst)
+    steps = [
+        (L("Clase muestra", "Trial lesson"), L("Una primera sesión para conocerte, tocar tus primeras notas y ver si es para ti.", "A first session to get to know you, play your first notes and see if it's for you.")),
+        (L("Taller Nunca Es Tarde", "Never Too Late workshop"), L("Ocho semanas en grupo para arrancar con bases sólidas y mucha práctica.", "Eight weeks in a group to start with solid basics and lots of practice.")),
+        (L("Clases regulares", "Ongoing lessons"), L("Sigues avanzando cada semana, en grupos de 3 a 5 personas o de forma individual.", "Keep advancing every week, in groups of 3 to 5 people or one-on-one.")),
+        (L("Ensamble", "Ensemble"), L("Cada mes, los alumnos activos tocan juntos. Ahí la música se vuelve conversación.", "Every month, active students play together. That's where music becomes conversation.")),
+    ]
+    st = "".join(f'<div><div class="n">0{i+1}</div><h3>{a}</h3><p>{b}</p></div>' for i, (a, b) in enumerate(steps))
+    progs = f"""
+<div class="es-card hl"><span class="tag">{L('Para adultos · 8 semanas', 'For adults · 8 weeks')}</span><h3>Nunca Es Tarde</h3>
+<p>{L('Para quienes siempre quisieron tocar un instrumento y lo fueron dejando para después. Guitarra, piano o saxofón, desde cero y con práctica desde el primer día.', 'For those who always wanted to play an instrument and kept putting it off. Guitar, piano or saxophone, from scratch, with hands-on practice from day one.')}</p>
+<ul><li>{L('Grupos pequeños', 'Small groups')}</li><li>{L('En saxofón te prestamos el instrumento durante el taller', 'For saxophone, we lend you the instrument during the workshop')}</li></ul>
+<a class="more wa-trial" href="{wa}">{L('Quiero empezar', 'I want to start')} →</a></div>
+<div class="es-card tq"><span class="tag">{L('Percusión corporal y konnakol', 'Body percussion and konnakol')}</span><h3>Tu Cuerpo Es El Ritmo</h3>
+<p>{L('Una sesión para sentir el ritmo con el cuerpo y la voz. No necesitas instrumento ni experiencia: solo ganas de moverte con otros.', 'One session to feel rhythm through your body and voice. No instrument or experience needed, just the wish to move with others.')}</p>
+<ul><li>{L('Cupo de 20 personas', 'Limited to 20 people')}</li><li>{L('Ideal para grupos, cafés y espacios culturales', 'Great for groups, cafés and cultural spaces')}</li></ul>
+<a class="more wa-general" href="{wa}">{L('Avísame de la próxima sesión', 'Tell me about the next session')} →</a></div>
+<div class="es-card"><span class="tag">{L('A tu ritmo', 'At your own pace')}</span><h3>{L('Clases regulares', 'Ongoing lessons')}</h3>
+<p>{L('Un plan hecho para ti, sin prisa. Avanzas cada semana en grupo pequeño o de forma individual.', 'A plan made for you, with no rush. You move forward every week in a small group or one-on-one.')}</p>
+<ul><li>{L('Grupos de 3 a 5 personas', 'Groups of 3 to 5 people')}</li><li>{L('Clases individuales', 'Private lessons')}</li><li>{L('Ensamble mensual incluido para alumnos activos', 'Monthly ensemble included for active students')}</li></ul>
+<a class="more wa-trial" href="{wa}">{L('Agendar clase muestra', 'Book a trial lesson')} →</a></div>"""
+    band_items = [
+        (L("Master classes con los artistas", "Master classes with the artists"),
+         L("Cuando los músicos de El Lago Suena y del Encuentro llegan a la Ribera, también enseñan. El 19 de enero de 2027, Sebastián Domínguez da la Master Class de armonía modal, con entrada libre.",
+           "When the musicians of El Lago Suena and the Encounter come to Lakeside, they also teach. On January 19, 2027, Sebastián Domínguez gives the modal harmony Master Class, free entry."),
+         L("Reservar mi lugar", "Save my spot"), f"{base}/master-class-2027/"),
+        (L("Jams abiertas", "Open jams"),
+         L("Después de algunos conciertos el escenario se abre. Si estudias con nosotros, ahí está tu primera tarima.",
+           "After some concerts the stage opens up. If you study with us, that's where your first stage is waiting."),
+         L("Ver las producciones", "See our productions"), f"{base}/producciones/"),
+        (L("Jóvenes músicos", "Young musicians"),
+         L("¿Tienes entre 16 y 25 años y tocas o quieres tocar? Escríbenos: queremos que más jóvenes de la Ribera vivan la música en vivo.",
+           "Are you 16 to 25 and play, or want to play? Write to us: we want more young people from Lakeside to experience live music."),
+         L("Escribirnos", "Write to us"), "wa"),
+    ]
+    def bi(h, p, c, href):
+        a = f'<a class="more wa-general" href="{wa}">{c} →</a>' if href == "wa" else f'<a class="more" href="{href}">{c} →</a>'
+        return f'<div class="item"><h3>{h}</h3><p>{p}</p>{a}</div>'
+    band = "".join(bi(*x) for x in band_items)
+    prods = [
+        (L("Podcast", "Podcast"), L("Grabación, edición y producción de episodios, con entrada, salida y música para tu programa.", "Recording, editing and production of episodes, with intro, outro and music for your show.")),
+        (L("Audiolibros", "Audiobooks"), L("Narración grabada con calidad profesional, edición y entrega lista para publicar.", "Professionally recorded narration, editing and delivery ready to publish.")),
+        (L("Medios audiovisuales", "Audiovisual media"), L("Voz en off, música original y sonido para video, comerciales y redes sociales.", "Voice-over, original music and sound for video, commercials and social media.")),
+    ]
+    pc = "".join(f'<div class="es-card"><h3>{a}</h3><p>{b}</p></div>' for a, b in prods)
+    faq = [
+        (L("¿Necesito saber algo de música?", "Do I need to know anything about music?"), L("No. La mayoría de nuestros alumnos empieza desde cero. Lo único que necesitas son ganas de tocar.", "No. Most of our students start from scratch. All you need is the wish to play.")),
+        (L("¿Necesito tener instrumento?", "Do I need my own instrument?"), L("Para empezar no siempre. En el taller de saxofón te prestamos uno; para guitarra y piano te orientamos antes de comprar.", "Not always, to begin with. In the saxophone workshop we lend you one; for guitar and piano we help you choose before you buy.")),
+        (L("¿Las clases son en español o en inglés?", "Are lessons in Spanish or English?"), L("En los dos idiomas. Tenemos alumnos de la Ribera y de muchos otros países.", "Both. We have students from Lakeside and from many other countries.")),
+        (L("¿El precio cambia si soy extranjero?", "Does the price change if I'm from abroad?"), L("No. Es el mismo precio para todos, seas de aquí o de fuera.", "No. It's the same price for everyone, whether you're local or from abroad.")),
+        (L("¿Dónde son las clases?", "Where are the lessons?"), L("En Ajijic. Te compartimos la dirección al inscribirte.", "In Ajijic. We share the address when you sign up.")),
+    ]
+    fq = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq)
+    teacher = L("Saxofonista y compositor, con más de 25 años dando clases. Formado en la UANL y certificado por la SEP como educador musical. Vive en Ajijic desde 2014, donde además produce los conciertos de El Lago Suena.",
+                "Saxophonist and composer with more than 25 years of teaching. Trained at UANL and certified by Mexico's SEP as a music educator. Living in Ajijic since 2014, where he also produces the El Lago Suena concerts.")
     return f"""
-<main class="wrap ed">
- <section class="ed-hero">
-  <p class="kicker">{kick}</p>
-  <h1>{h1}</h1>
-  <p style="margin-top:14px;max-width:60ch">{lead}</p>
- </section>
- <section style="margin-top:28px">
-  <p class="kicker">{"Tu camino en el Estudio" if es else "Your path at the Studio"}</p>
-  <h2>{"Cada paso te lleva al siguiente, hasta tocar con otros músicos." if es else "Each step leads to the next, until you’re playing with other musicians."}</h2>
-  <div class="ed-trio">{steps}</div>
- </section>
- <section style="margin-top:44px">
-  <p class="kicker">{"Talleres" if es else "Workshops"}</p>
-  <div class="ed-trio">{wk}</div>
- </section>
- <section style="margin-top:44px">
-  <p class="kicker">{"Grabación y producción de audio" if es else "Audio recording and production"}</p>
-  <h2>{"Damos voz y sonido a tus proyectos: podcasts, audiolibros y audio para medios audiovisuales, de la grabación a la entrega final." if es else "We give voice and sound to your projects: podcasts, audiobooks and audio for video and media, from recording to final delivery."}</h2>
-  <div class="ed-trio">{pcards}</div>
-  <p style="margin-top:16px"><a class="btn" href="{wa}">{"Cotizar mi proyecto" if es else "Get a project quote"}</a></p>
- </section>
- <section class="ed-two" style="margin-top:44px">
-  <div class="ed-card"><p class="kicker">{"Con quién aprendes" if es else "Who you learn with"}</p><h3>Eleazar Soto</h3><p>{teacher_p}</p></div>
-  <div class="ed-card"><p class="kicker">WhatsApp</p><h3>{"Escríbenos por WhatsApp" if es else "Message us on WhatsApp"}</h3><p>{"Clases, boletos, colaboraciones o patrocinios: todo empieza con un mensaje." if es else "Lessons, tickets, collaborations or sponsorships: it all starts with a message."}</p><a class="btn ghost" href="{wa}">WhatsApp +52 33 5122 1400</a></div>
- </section>
-</main>"""
+<div class="es">
+<section class="es-hero"><div class="wrap">
+ <div>
+  <img class="lockup" src="{lock}" alt="Rezzonante {L('Estudio', 'Studio')}">
+  <p class="kicker">{L('Clases y talleres en Ajijic', 'Lessons and workshops in Ajijic')}</p>
+  <h1>{L('Nunca es <em>tarde</em> para tocar.', "It's never <em>too late</em> to play.")}</h1>
+  <p class="lead">{L('Aprende guitarra, piano o saxofón en la Ribera de Chapala, a tu ritmo y en compañía. Más de 25 años enseñando música.', 'Learn guitar, piano or saxophone at Lake Chapala, at your own pace and in good company. More than 25 years teaching music.')}</p>
+  <div class="es-ctas"><a class="btn wa-trial" href="{wa}">{L('Agenda tu clase muestra', 'Book your trial lesson')} →</a><a class="btn ghost" href="#camino">{L('Ver el camino', 'See the path')}</a></div>
+ </div>
+ {pulse}
+</div></section>
+<div class="wrap"><div class="es-inst">{ins}</div></div>
+
+<section class="es-sec" id="camino"><div class="wrap">
+ <p class="kicker">{L('Tu camino en el Estudio', 'Your path at the Studio')}</p>
+ <h2>{L('Cada paso te lleva al siguiente, hasta tocar con otros músicos.', 'Each step leads to the next, until you are playing with other musicians.')}</h2>
+ <div class="es-steps">{st}</div>
+</div></section>
+
+<section class="es-sec"><div class="wrap">
+ <p class="kicker">{L('Programas', 'Programs')}</p>
+ <h2>{L('Elige por dónde empezar.', 'Choose where to begin.')}</h2>
+ <div class="es-progs">{progs}</div>
+</div></section>
+
+<section class="es-band"><div class="wrap"><div class="grid">
+ <div>
+  <p class="kicker">{L('Del aula al escenario', 'From the classroom to the stage')}</p>
+  <h2>{L('Aquí no solo aprendes música: la vives con los músicos que llegan a la Ribera.', 'Here you don’t just learn music: you live it with the musicians who come to Lakeside.')}</h2>
+  <p style="opacity:.85;margin-top:14px">{L('El Estudio es parte de Rezzonante Producciones. Eso significa que nuestros alumnos están cerca de los conciertos, de los artistas invitados y de la comunidad que los rodea.', 'The Studio is part of Rezzonante Producciones. That means our students are close to the concerts, the guest artists and the community around them.')}</p>
+ </div>
+ <div>{band}</div>
+</div></div></section>
+
+<section class="es-sec"><div class="wrap">
+ <p class="kicker">{L('Grabación y producción de audio', 'Audio recording and production')}</p>
+ <h2>{L('Damos voz y sonido a tus proyectos, de la grabación a la entrega final.', 'We give voice and sound to your projects, from recording to final delivery.')}</h2>
+ <div class="es-progs">{pc}</div>
+ <p style="margin-top:18px"><a class="btn wa-rec" href="{wa}">{L('Cotizar mi proyecto', 'Get a project quote')} →</a></p>
+</div></section>
+
+<section class="es-sec"><div class="wrap es-two">
+ <div class="es-card"><span class="tag">{L('Con quién aprendes', 'Who you learn with')}</span><h3>Eleazar Soto “Chuco”</h3><p>{teacher}</p></div>
+ <div><p class="kicker">{L('Preguntas frecuentes', 'Frequently asked questions')}</p><div class="es-faq">{fq}</div></div>
+</div></section>
+
+<div class="wrap"><section class="es-end">
+ <h2>{L('Tu primera clase empieza con un mensaje.', 'Your first lesson starts with a message.')}</h2>
+ <p>{L('Cuéntanos qué instrumento te llama y te ayudamos a encontrar tu lugar en el Estudio.', 'Tell us which instrument calls you, and we will help you find your place at the Studio.')}</p>
+ <div class="es-ctas"><a class="btn wa-trial" href="{wa}">WhatsApp +52 33 5122 1400</a><a href="mailto:rezzonante@gmail.com" style="align-self:center">rezzonante@gmail.com</a></div>
+</section></div>
+</div>"""
 
 AVISO_ES = """<section class="wrap" style="padding-top:clamp(110px,14vh,140px);padding-bottom:60px;max-width:760px">
 <p class="kicker">Rezzonante Producciones</p>
@@ -1947,8 +2251,9 @@ def aviso_page(lang):
 def estudio_page(lang):
     es = lang == "es"
     title = "Estudio · Rezzonante" if es else "Studio · Rezzonante"
-    desc = "Clases, talleres y producción de audio en Ajijic, con más de 25 años de enseñanza musical." if es else "Classes, workshops and audio production in Ajijic, with more than 25 years of music teaching."
-    return page(title, "encuentro", estudio_body(lang), extra=PROD_CSS, desc=desc, lang=lang, cur=("/estudio/" if es else "/en/estudio/"))
+    desc = ("Clases de guitarra, piano y saxofón en Ajijic, talleres para adultos y producción de audio. Más de 25 años enseñando música." if es
+            else "Guitar, piano and saxophone lessons in Ajijic, adult workshops and audio production. More than 25 years teaching music.")
+    return page(title, "encuentro", estudio_body(lang), extra=PROD_CSS + EST_CSS, desc=desc, image="/assets/site/rz-estudio.png", lang=lang, cur=("/estudio/" if es else "/en/estudio/"))
 
 
 def write(path, text):
