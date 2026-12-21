@@ -27,7 +27,7 @@ var EVENTOS = {
     lugar: "Letra CH · Carr. Jocotepec-Chapala 645, Piedra Barrenada"
   },
   "sebastian-dominguez-2027": {
-    titulo: "Sebastián Domínguez Quartet", fecha: "Viernes 22 de enero de 2027 · 6:00 p. m.",
+    titulo: "Sebastián Domínguez Quartet", fecha: "Viernes 22 de enero de 2027 · Cena 4:30 p. m. · Concierto 5:30 p. m.",
     lugar: "4to Sentido Restaurant · Chulavista 89, San Antonio Tlayacapan"
   },
   "musica-viva-2027": {
