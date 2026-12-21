@@ -1831,6 +1831,14 @@ PROD2_CSS = """
 .pz-intro,.pz-ed,.pz-club,.pz-tiers{grid-template-columns:1fr}.pz-ed .ed-img,.pz-club .ci{min-height:240px}
 .pz-gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.pz-gal .g1,.pz-gal .g6{grid-column:span 2}.pz-gal .g2,.pz-gal .g3,.pz-gal .g4,.pz-gal .g5{grid-column:span 1;grid-row:span 1}}
 .pz-quote p{color:#0F0E0C}.pz-led .ed-row h3,.pz-led .ed-row .n{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-variation-settings:"wdth" 82;letter-spacing:-.02em}.pz-led .ed-row .n{color:var(--acc);font-size:44px}
+.pz .pz-gal{display:block;columns:3 300px;column-gap:14px;margin-top:30px}
+.pz .pz-gal figure{break-inside:avoid;margin:0 0 14px;display:block;border-radius:14px;overflow:hidden;position:relative}
+.pz .pz-gal img{width:100%;height:auto;display:block}
+.pz-gal-k{margin-top:56px}
+.pz-quote{position:relative;overflow:hidden;background:#0F0E0C url(/assets/producciones/atardecer-lago.webp) center 42%/cover no-repeat!important;color:#F3ECDF!important;padding:clamp(120px,16vw,220px) 0!important}
+.pz-quote::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,12,.55),rgba(15,14,12,.35) 45%,rgba(15,14,12,.8))}
+.pz-quote .wrap{position:relative}.pz-quote blockquote{color:#F3ECDF}.pz-quote p{color:#F2A93B!important}
+@media (max-width:860px){.pz .pz-gal{columns:2 150px;column-gap:10px}.pz .pz-gal figure{margin-bottom:10px}.pz .pz-gal figcaption{display:none}}
 """
 
 FONTS_FACE = """
@@ -1929,12 +1937,21 @@ def prod_body(lang):
     ]
     pl = "".join(f'<li><b>{d}</b><a href="{u}">{t}</a></li>' for d, t, u in prog)
     gal = [
-        ("g1", "speakeasy-vol1.webp", L("Lakeside Speakeasy Vol. 1: el patio lleno, bajo las luces", "Lakeside Speakeasy Vol. 1: a full patio under the lights")),
-        ("g2", "festival-contrabajo.webp", L("4º concierto del Ciclo Internacional de Jazz El Lago Suena", "4th concert of the El Lago Suena International Jazz Cycle")),
-        ("g3", "speakeasy-vol2.webp", L("Lakeside Speakeasy Vol. 2, en Garden of Dreams", "Lakeside Speakeasy Vol. 2, at Garden of Dreams")),
-        ("g4", "bateria-publico.webp", L("Ciclo Internacional de Jazz El Lago Suena, Ajijic", "El Lago Suena International Jazz Cycle, Ajijic")),
-        ("g5", "publico.webp", L("La gente de la Ribera, la otra mitad de cada concierto", "The people of Lakeside, the other half of every concert")),
-        ("g6", "publico-jardin.webp", L("Una tarde de concierto en el jardín: la Ribera escucha", "An afternoon concert in the garden: Lakeside listens")),
+        ("banda-escenario.webp", L("Una noche de jazz y música improvisada bajo los árboles", "A night of jazz and improvised music under the trees")),
+        ("piano.webp", L("Nuevas voces en el escenario", "New voices on stage")),
+        ("speakeasy-vol1.webp", L("Lakeside Speakeasy Vol. 1: el patio lleno, bajo las luces", "Lakeside Speakeasy Vol. 1: a full patio under the lights")),
+        ("publico-arcos.webp", L("La Ribera escucha", "Lakeside listens")),
+        ("sax-luz-verde.webp", L("Ciclo Internacional de Jazz El Lago Suena", "El Lago Suena International Jazz Cycle")),
+        ("festival-contrabajo.webp", L("4º concierto del Ciclo Internacional de Jazz El Lago Suena", "4th concert of the El Lago Suena International Jazz Cycle")),
+        ("percusiones.webp", L("Percusiones, cuerdas y vientos en una misma noche", "Percussion, strings and winds in a single night")),
+        ("contrabajo-espalda.webp", L("Desde el escenario", "From the stage")),
+        ("speakeasy-vol2.webp", L("Lakeside Speakeasy Vol. 2, en Garden of Dreams", "Lakeside Speakeasy Vol. 2, at Garden of Dreams")),
+        ("aplauso-arcos.webp", L("El aplauso, entre los arcos", "Applause, among the arches")),
+        ("bateria-publico.webp", L("Ciclo Internacional de Jazz El Lago Suena, Ajijic", "El Lago Suena International Jazz Cycle, Ajijic")),
+        ("piano-publico.webp", L("Música de cerca, sin distancia con el público", "Music up close, no distance from the audience")),
+        ("publico-atardecer.webp", L("Cae la tarde y empieza el concierto", "Dusk falls and the concert begins")),
+        ("publico.webp", L("La gente de la Ribera, la otra mitad de cada concierto", "The people of Lakeside, the other half of every concert")),
+        ("publico-jardin.webp", L("Una tarde de concierto en el jardín", "An afternoon concert in the garden")),
     ]
     def rv(src, poster, kicker, text):
         on = L("Escuchar con sonido", "Play with sound"); off = L("Silenciar", "Mute")
@@ -1947,7 +1964,7 @@ def prod_body(lang):
         rv("lago-suena-vol5.mp4", "lago-suena-vol5.jpg", "El Lago Suena Vol. 5", L("En La Puerta Azul, Ajijic", "At La Puerta Azul, Ajijic")),
         rv("instante-azul.mp4", "instante-azul.jpg", "El Instante Azul", L("Sesión de grabación del álbum colectivo", "Recording session of the collective album")),
     ])
-    gl = "".join(f'<figure class="{c}"><img src="{P}{f}" alt="{t}" loading="lazy"><figcaption>{t}</figcaption></figure>' for c, f, t in gal)
+    gl = "".join(f'<figure><img src="{P}{f}" alt="{t}" loading="lazy"><figcaption>{t}</figcaption></figure>' for f, t in gal)
     fmts = [
         ("/assets/site/ciclo-jazz-2026.png", L("Festival y ciclo · desde 2018", "Festival and cycle · since 2018"), "El Lago Suena",
          L("Nuestra serie principal: festivales y ciclos de jazz y música improvisada con artistas de otros países. Ocho temporadas consecutivas con el Istituto Italiano di Cultura.",
@@ -2050,6 +2067,7 @@ def prod_body(lang):
  <figure class="pz-vfeat"><video src="/assets/video/ciclo-jazz-2026-recap.mp4" poster="/assets/video/ciclo-jazz-2026-recap.jpg" controls playsinline preload="none"></video>
   <figcaption class="cap"><b>{L('Ciclo Internacional de Jazz El Lago Suena 2026', 'El Lago Suena International Jazz Cycle 2026')}</b><span>{L('Recap oficial', 'Official recap')}</span></figcaption></figure>
  <div class="pz-reels">{reels}</div>
+ <p class="kicker pz-gal-k">{L('Galería', 'Gallery')}</p>
  <div class="pz-gal">{gl}</div>
 </div></section>
 
@@ -2089,7 +2107,7 @@ def prod_body(lang):
 
 <section class="pz-sec" id="comunidad"><div class="wrap">
  <div class="pz-club">
-  <div class="ci"><img src="{P}publico.webp" alt="{L('Público disfrutando un concierto', 'Audience enjoying a concert')}" loading="lazy"></div>
+  <div class="ci"><img src="{P}publico-aplausos.webp" alt="{L('Público aplaudiendo en un concierto', 'Audience applauding at a concert')}" loading="lazy" style="object-position:50% 40%"></div>
   <div class="ct">
    <p class="kicker">Ajijic Jazz Club</p>
    <h2 style="font-size:clamp(28px,3.6vw,44px)">{L('Una comunidad para <em>vivir</em> el jazz, no solo escucharlo.', 'A community to <em>live</em> jazz, not just listen to it.')}</h2>
