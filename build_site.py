@@ -1202,6 +1202,10 @@ def help_line(lang):
     t = "¿Necesitas ayuda? Escríbenos por WhatsApp" if es else "Need help? Message us on WhatsApp"
     return f'<p class="bp-helpwa"><a href="https://wa.me/523351221400" target="_blank" rel="noopener">{t}: 33 5122 1400</a></p>'
 
+def og_img(slug, lang):
+    k = {"sunset-set-2027": "sunset", "sebastian-dominguez-2027": "sebastian"}.get(slug, "encuentro")
+    return f"/assets/site/og-{k}-{lang}.jpg"
+
 def buy_page(e):
     P = POSTER[e["slug"]]
     href = e["mp"] or WA_FLYER
@@ -1241,7 +1245,7 @@ def buy_page(e):
  </div>
 </div></main>
 """
-        return page(e["t"], t, body, _buybar(e["t"], "Confirmar mi lugar"), desc=BP_DESC["es"][e["slug"]], image="/assets/site/og-encuentro-es.jpg", jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
+        return page(e["t"], t, body, _buybar(e["t"], "Confirmar mi lugar"), desc=BP_DESC["es"][e["slug"]], image=og_img(e["slug"], "es"), jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
 
     price_title = "Boleto" if e["slug"] != "musica-viva-2027" else "Entrada"
     if P["program"]:
@@ -1277,7 +1281,7 @@ def buy_page(e):
  </div>
 </div></main>
 """
-    return page(e["t"], t, body, _buybar(e["t"], "Comprar boletos"), desc=BP_DESC["es"][e["slug"]], image="/assets/site/og-encuentro-es.jpg", jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
+    return page(e["t"], t, body, _buybar(e["t"], "Comprar boletos"), desc=BP_DESC["es"][e["slug"]], image=og_img(e["slug"], "es"), jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
 
 EN_EVENT = {
  "musica-viva-2027": dict(
@@ -1362,7 +1366,7 @@ def buy_page_en(e):
  {back}
 </div></main>
 """
-        return page(e["t"], t, body, _buybar(e["t"], "Confirm my spot", lang="en"), desc=BP_DESC["en"][e["slug"]], image="/assets/site/og-encuentro-en.jpg", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
+        return page(e["t"], t, body, _buybar(e["t"], "Confirm my spot", lang="en"), desc=BP_DESC["en"][e["slug"]], image=og_img(e["slug"], "en"), jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
 
     price_title = E["price_title"]
     if E["program"]:
@@ -1394,7 +1398,7 @@ def buy_page_en(e):
  {back}
 </div></main>
 """
-    return page(e["t"], t, body, _buybar(e["t"], "Buy tickets", lang="en"), desc=BP_DESC["en"][e["slug"]], image="/assets/site/og-encuentro-en.jpg", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
+    return page(e["t"], t, body, _buybar(e["t"], "Buy tickets", lang="en"), desc=BP_DESC["en"][e["slug"]], image=og_img(e["slug"], "en"), jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
 
 def event_page(e):
     if e["slug"] in POSTER:
