@@ -837,13 +837,13 @@ ORDER_TXT = {
 }
 UI_TXT = {
  "es": dict(name="Tu nombre completo", people="¿Cuántas personas?", dish="Elige tu platillo", table="¿Con quién quieres sentarte? (opcional)",
-            pay="¿Cómo vas a pagar?", pays=[("Mercado Pago", "Mercado Pago"), ("Transferencia", "Transferencia"), ("En taquilla", "En taquilla")],
+            pay="¿Cómo vas a pagar?", pays=[("Mercado Pago", "Mercado Pago"), ("En taquilla", "En taquilla")],
             btn_free="Confirmar mi lugar", btn="Registrar y continuar por WhatsApp", sending="Enviando…",
             help="Solo te pedimos tu nombre y cuántas personas van. Al continuar se genera tu folio y se abre WhatsApp con tu mensaje listo.",
             errName="Escribe tu nombre para continuar.", errDish="Elige un platillo.", errPay="Elige cómo vas a pagar.",
             name_lbl="Mi nombre es ", folio_lbl="Folio: ", dish_lbl="Mi platillo es: ", table_lbl="Prefiero sentarme con: ", pay_lbl="Pago: "),
  "en": dict(name="Your full name", people="How many people?", dish="Choose your dish", table="Who would you like to sit with? (optional)",
-            pay="How will you pay?", pays=[("Mercado Pago", "Mercado Pago"), ("Transferencia", "Bank transfer"), ("En taquilla", "At the door")],
+            pay="How will you pay?", pays=[("Mercado Pago", "Mercado Pago"), ("En taquilla", "At the door")],
             btn_free="Confirm my spot", btn="Register and continue on WhatsApp", sending="Sending…",
             help="We only ask for your name and how many people are coming. Continuing creates your folio and opens WhatsApp with your message ready.",
             errName="Please write your name to continue.", errDish="Choose a dish.", errPay="Choose how you will pay.",
@@ -901,8 +901,6 @@ TABLE_CSS = ("<style>.tmap{width:100%;max-width:440px;display:block;margin:10px 
              ".tb-sel{margin:4px 0 0;font-weight:600}</style>")
 
 PRECIO_BOLETO = {"sunset-set-2027": 700, "sebastian-dominguez-2027": 700, "musica-viva-2027": 250}
-TRANSFER_CLABE = "722969010055966236"
-TRANSFER_BENEF = "Jesus Eleazar Soto Luna"
 
 NOTICE_TXT = {
     "es": "Recibirás tu boleto digital con su folio y código QR en el correo que escribas, una vez confirmado tu pago. Revisa también tu carpeta de spam.",
@@ -918,7 +916,7 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
                wa="https://wa.me/523351221400", head=head, tail=("" if waitlist else O["tail"]), name=U["name_lbl"], folio=U["folio_lbl"], perdish=bool(perdish and dishes_html), folios=False,
                folioTxt=("Boleto " if lang == "es" else "Ticket "), errFolio=("Escribe un folio válido del 001 al 200 para cada boleto, sin repetir." if lang == "es" else "Enter a valid ticket number from 001 to 200 for each ticket, without repeats."),
                dishTxt=U["dish_lbl"], table=(("Mesa elegida: " if lang == "es" else "Chosen table: ") if slug == "sebastian-dominguez-2027" else U["table_lbl"]), payTxt=U["pay_lbl"], sending=U["sending"],
-               errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"], errMail=("Escribe un correo electrónico válido." if lang == "es" else "Enter a valid email address."), precio=(PRECIO_BOLETO.get(slug, 0) if folios else 0), clabe=(TRANSFER_CLABE if folios else ""), benef=(TRANSFER_BENEF if folios else ""))
+               errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"], errMail=("Escribe un correo electrónico válido." if lang == "es" else "Enter a valid email address."), precio=(PRECIO_BOLETO.get(slug, 0) if folios else 0), )
     cfg_attr = html.escape(json.dumps(cfg, ensure_ascii=False), quote=True)
     parts = [f'<fieldset><label class="bp-field">{U["name"]}<input name="nombre" type="text" maxlength="80" autocomplete="name"></label></fieldset>']
     if people:
@@ -956,12 +954,6 @@ ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
  'var t=document.createElement("p");t.className="bp-help";t.textContent=es?"Guarda este código. En cuanto se confirme tu pago te enviaremos tu boleto digital a tu correo.":"Save this code. Once your payment is confirmed we will send your digital ticket to your email.";'
  'box.appendChild(h);box.appendChild(c);box.appendChild(t);'
  'if(u){var a=document.createElement("a");a.className="bp-btn";a.href=u;a.target="_blank";a.rel="noopener";a.textContent=es?"Pagar ahora":"Pay now";box.appendChild(a);}'
- 'if(C.precio){var pe=f.querySelector("input[name=personas]");var n=pe?(parseInt(pe.value,10)||1):1;var tot=C.precio*n;'
- 'var tb=document.createElement("div");tb.className="bp-conf-tr";'
- 'var th=document.createElement("p");th.className="bp-conf-t";th.style.fontSize="18px";th.textContent=es?"O paga por transferencia":"Or pay by bank transfer";'
- 'var tl=document.createElement("p");tl.className="bp-help";tl.textContent=(es?"Monto: $":"Amount: $")+tot.toLocaleString("es-MX")+" MXN · CLABE: "+C.clabe+" · "+(es?"Beneficiario: ":"Account holder: ")+C.benef;'
- 'var tc=document.createElement("p");tc.className="bp-help";tc.textContent=(es?"Concepto de la transferencia: tu código ":"Transfer reference: your code ")+folio;'
- 'tb.appendChild(th);tb.appendChild(tl);tb.appendChild(tc);box.appendChild(tb);}'
  'var w=document.createElement("a");w.className="bp-btn";w.target="_blank";w.rel="noopener";w.href=C.wa+"?text="+encodeURIComponent(msg);w.textContent=es?"Escribirnos por WhatsApp":"Message us on WhatsApp";box.appendChild(w);'
  'f.parentNode.insertBefore(box,f.nextSibling);}'
  'function fo(c){return "RZ-"+c+"-"+Date.now().toString(36).slice(-4).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();}'
@@ -1134,13 +1126,6 @@ def buy_page(e):
  <hr>
  <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Elige y paga tu boleto</h2></div>
  <a class="bp-btn" href="#formulario-es">{html.escape(e["cta"])}</a>
- <p class="bp-bank-title">— o transfiere manualmente con estos datos —</p>
- <div class="bp-bank">
-  <div class="bp-row"><span>Banco</span><span>Mercado Pago W</span></div>
-  <div class="bp-row"><span>CLABE</span><span>722969010055966236</span></div>
-  <div class="bp-row"><span>Beneficiario</span><span>Jesus Eleazar Soto Luna</span></div>
-  <div class="bp-row"><span>Concepto</span><span>{html.escape(P["h1"])}</span></div>
- </div>
  <p class="bp-help">{html.escape(P["faq_buy"])}</p>
 <p class="bp-policy"><b>Cambios y reembolsos:</b> Boletos no reembolsables. Puedes cambiar el nombre del asistente avisando con 48 horas de anticipación.</p>
  <hr>
@@ -1275,13 +1260,6 @@ def buy_page_en(e):
  <hr>
  <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Choose and pay for your ticket</h2></div>
  <a class="bp-btn" href="#formulario-en">{html.escape(E["cta"])}</a>
- <p class="bp-bank-title">— or transfer manually with these details —</p>
- <div class="bp-bank">
-  <div class="bp-row"><span>Bank</span><span>Mercado Pago W</span></div>
-  <div class="bp-row"><span>CLABE</span><span>722969010055966236</span></div>
-  <div class="bp-row"><span>Beneficiary</span><span>Jesus Eleazar Soto Luna</span></div>
-  <div class="bp-row"><span>Concept</span><span>{html.escape(P["h1"])}</span></div>
- </div>
  <p class="bp-help">{html.escape(E["faq_buy"])}</p>
 <p class="bp-policy"><b>Changes and refunds:</b> Tickets are non-refundable. You may change the attendee's name by notifying us at least 48 hours in advance.</p>
  <hr>
