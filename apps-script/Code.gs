@@ -42,6 +42,13 @@ var COL_ESTADO = 10;   // J
 var COL_BOLETOS = 11;  // K
 var COL_CORREO = 13;   // M
 
+// Precio por boleto en MXN (mismo que la página)
+var PRECIOS = {
+  "sunset-set-2027": 700,
+  "sebastian-dominguez-2027": 700,
+  "musica-viva-2027": 250
+};
+
 // El formulario envía sus datos como parámetros de la URL (GET).
 function doGet(e) {
   return guardar(e && e.parameter ? e.parameter : {});
@@ -146,7 +153,13 @@ function guardar(d) {
         limpiar(d.origen, 80),
         correo
       ]);
-      return respuesta({ ok: true, folio: folio, boletos: numeros.map(pad3) });
+      var pagoUrl = "";
+      var errorPago = "";
+      if (EVENTOS[evento]) {
+        try { pagoUrl = crearPreferenciaPago(evento, nombre, correo, personas, folio); }
+        catch (errPago) { errorPago = String(errPago); }
+      }
+      return respuesta({ ok: true, folio: folio, boletos: numeros.map(pad3), pagoUrl: pagoUrl, errorPago: errorPago });
     } finally {
       lock.releaseLock();
     }
@@ -275,6 +288,32 @@ function docHtml(cuerpo) {
     'img{width:200px;height:200px;display:block;margin:14px auto 6px}' +
     '.pie{font-size:12px;color:#666;text-align:center}' +
     '</style></head><body>' + cuerpo + '</body></html>';
+}
+
+// Crea un pago en Mercado Pago por el total de boletos del pedido
+function crearPreferenciaPago(evento, nombre, correo, cantidad, codigo) {
+  var token = PropertiesService.getScriptProperties().getProperty("MP_ACCESS_TOKEN");
+  if (!token) throw new Error("Falta la propiedad MP_ACCESS_TOKEN");
+  var body = {
+    items: [{
+      title: EVENTOS[evento].titulo + " · " + cantidad + " boleto(s)",
+      quantity: cantidad,
+      unit_price: PRECIOS[evento],
+      currency_id: "MXN"
+    }],
+    payer: { name: nombre, email: correo },
+    external_reference: codigo
+  };
+  var res = UrlFetchApp.fetch("https://api.mercadopago.com/checkout/preferences", {
+    method: "post",
+    contentType: "application/json",
+    muteHttpExceptions: true,
+    headers: { Authorization: "Bearer " + token },
+    payload: JSON.stringify(body)
+  });
+  var code = res.getResponseCode();
+  if (code >= 300) throw new Error("Mercado Pago respondió " + code + ": " + res.getContentText().slice(0, 200));
+  return JSON.parse(res.getContentText()).init_point;
 }
 
 function respuesta(obj) {
