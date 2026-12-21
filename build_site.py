@@ -471,6 +471,106 @@ LANG_JS = r"""<script>(function(){try{
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.lang-sw a');if(a){try{localStorage.setItem('rz-lang',a.getAttribute('hreflang'))}catch(x){}}});
 }catch(e){}})();</script>"""
 
+READ_CSS = """
+/* ===== Lectura cómoda en todos los dispositivos (público mayor) ===== */
+body{line-height:1.6}
+p{font-size:clamp(18px,1.6vw,19px)}
+.kicker{font-size:14px;letter-spacing:.14em}
+.js .kicker.in::before{width:22px}
+.nav .brand{font-size:21px}
+.nav nav{font-size:16px}
+.lang-sw a{font-size:15px;padding:8px 14px;opacity:1}
+.btn{font-size:17px;padding:17px 28px;min-height:54px}
+.buybar .btn{font-size:17px;padding:13px 22px;min-height:48px}
+.buybar label{font-size:16px!important}
+select.qty{font-size:18px!important;min-height:44px;padding:6px 10px!important;border-radius:6px}
+footer{font-size:16px;line-height:1.9}
+.prog-go{font-size:15px}
+.tag,span.tag{font-size:14px!important}
+.chip{font-size:16px}
+.meta{font-size:17px;opacity:1}
+.stats span{font-size:16px;opacity:1}
+.faq details p{font-size:18px}
+.bio{font-size:17px!important;line-height:1.6}
+.team figcaption span{font-size:16px}
+.ticket figcaption span{font-size:17px!important;line-height:1.5}
+.logo-card p{font-size:16px}
+/* Producciones y Estudio */
+.pz figcaption,.pz .tag,.es .tag,.es figcaption{font-size:15px}
+.pz figcaption b,.es figcaption b{font-size:13px!important}
+.pz .more,.es .more{font-size:17px!important}
+.pz-stats span{font-size:14px!important}
+.pz .yrs{font-size:15px}
+.pz li,.es li{font-size:17px;line-height:1.55}
+.pz-card p,.es-card p,.es-steps p,.es .item p,.pz-build p{font-size:18px!important;line-height:1.6}
+.es-inst span{font-size:15px}
+.es-faq summary{font-size:20px}
+.es-faq p{font-size:18px}
+.pz-ed li a,.pz-ed li{font-size:17px}
+.pz-ed li b{font-size:15px!important}
+.pz-quote p{font-size:15px}
+.pz .pz-allies span{font-size:16px}
+.rz-snd{min-width:44px;min-height:44px}
+/* Páginas de compra: letra grande, controles grandes, alto contraste */
+.bp{font-size:19px}
+.bp .bp-eyebrow{font-size:15px}
+.bp h1{line-height:1.08}
+.bp .bp-desc{font-size:21px;line-height:1.55}
+.bp .bp-meta{margin-top:20px}
+.bp .bp-row{font-size:19px;padding:14px 0}
+.bp .bp-row span:first-child{font-weight:700}
+.bp .bp-row span:last-child{font-size:19px;opacity:1;text-align:left}
+.bp .bp-prices{margin:26px 0 8px}
+.bp .bp-price{padding:20px 22px}
+.bp .bp-price small{font-size:16px;opacity:1;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.bp .bp-price strong{font-size:48px}
+.bp .bp-price em{font-size:17px}
+.bp h2{font-size:clamp(28px,3.4vw,36px)!important;margin:34px 0 14px}
+.bp .bp-how{margin:0;padding:0;list-style:none;counter-reset:paso}
+.bp .bp-how li{counter-increment:paso;position:relative;padding:4px 0 14px 52px;font-size:19px;line-height:1.5;max-width:none}
+.bp .bp-how li::before{content:counter(paso);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--accTxt,var(--bg));font-weight:700;font-size:19px}
+.bp .bp-policy{font-size:18px;opacity:1;margin:10px 0 0;line-height:1.5}
+.bp .bp-field{font-size:19px;font-weight:700;margin:22px 0 0}
+.bp-field input{font-size:20px!important;padding:14px 16px;min-height:58px;border-width:2px;margin-top:8px}
+.bp-field input::placeholder{color:var(--ink);opacity:.6}
+.js .bp h2,.js .bp .bp-sin,.js .bp .bp-art,.js .bp .kicker{opacity:1!important;transform:none!important;letter-spacing:normal}
+.bp-consent{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.5;margin:22px 0 4px;cursor:pointer}
+.bp-consent input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.bp .bp-btn,.bp-menu button.bp-btn{font-size:21px!important;min-height:62px;padding:18px;border-radius:8px}
+.bp .bp-help,.bp .bp-hint{font-size:18px!important;opacity:1;line-height:1.55}
+.bp .bp-notice{font-weight:600}
+.bp .bp-err{font-size:19px}
+.bp legend,.bp-menu legend{font-size:19px!important;opacity:1;font-weight:700}
+.bp-dish{padding:16px;gap:14px}
+.bp-dish input{width:24px;height:24px;margin-top:3px}
+.bp-dish b{font-size:20px}
+.bp-dish small{font-size:17px;opacity:1}
+.bp-lang button{font-size:17px;padding:10px 20px;min-height:46px}
+.bp .bp-foot{font-size:16px;opacity:1}
+.bp .bp-back{font-size:17px}
+.bp .bp-helpwa{margin:26px 0 0;font-size:19px}
+.bp .bp-helpwa a{color:var(--acc);font-weight:700;text-underline-offset:4px}
+.bp-conf-t{font-size:26px!important}
+.bp-conf-code{font-size:38px!important}
+.tb-sel{font-size:18px}
+@media (max-width:760px){
+ p,li{font-size:19px}
+ .pz p:not(.kicker),.es p:not(.kicker){font-size:19px}
+ .pz-stats span{font-size:14px!important;letter-spacing:.08em!important}
+ .btn{font-size:19px;padding:16px 24px}
+ .buybar{padding:12px 14px}
+ .buybar .serif{font-size:18px}
+ .buybar .btn{font-size:17px;padding:12px 18px}
+ footer{font-size:16px}
+ .bp .bp-desc{font-size:20px!important}
+ .bp .bp-row span{font-size:19px!important}
+ .bp .bp-field{font-size:19px!important}
+ .bp .bp-help,.bp .bp-hint{font-size:18px!important}
+ .bp .bp-price strong{font-size:48px}
+ .bp .bp-row{flex-direction:column;gap:2px}
+}
+"""
+
 def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png", jsonld=None, extra="", lang="es", cur="/"):
     T = THEMES[theme]
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
@@ -483,7 +583,7 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 <link rel="preconnect" href="https://mpago.la">
 {ld}
 {LANG_JS}
-<style>{vars_(T)}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}{FLY_CSS}{MOTION_CSS}{MOBILE_CSS}{extra}</style></head><body>
+<style>{vars_(T)}{BASE}{ART_CSS}{LOGO_CSS}{SCENE_CSS}{FLY_CSS}{MOTION_CSS}{MOBILE_CSS}{extra}{READ_CSS}</style></head><body>
 <a class="skip" href="#contenido">{"Skip to content" if lang=="en" else "Saltar al contenido"}</a>
 {nav(lang, cur)}
 <main id="contenido">{body}</main>
@@ -617,7 +717,7 @@ POSTER["musica-viva-2027"] = dict(
     buy_note="Venta de boletos en Mia's Boutique y en línea",
     phone="33 51 22 14 00", phone_href="https://wa.me/523351221400",
     photo="", photo_alt="", seal=None, sun=False, logo=("/assets/kit/puerta_azul_azul_completo.png", "La Puerta Azul"),
-    program=[], org_label="", org_text="", faq_buy="Compra solo en rezzonante.com o boletos físicos en Mías Boutique.",
+    program=[], org_label="", org_text="", faq_buy="Compra solo en rezzonante.com o boletos físicos en Mía's Boutique.",
 )
 POSTER["master-class-2027"] = dict(
     stage="none", plain=True, free=True, kicker="La Puerta Azul · 4º Encuentro · Ajijic 2027",
@@ -849,14 +949,14 @@ ORDER_TXT = {
 UI_TXT = {
  "es": dict(name="Tu nombre completo", people="¿Cuántas personas?", dish="Elige tu platillo", table="¿Con quién quieres sentarte? (opcional)",
             pay="¿Cómo vas a pagar?", pays=[("Mercado Pago", "Mercado Pago"), ("En taquilla", "En taquilla")],
-            btn_free="Confirmar mi lugar", btn="Registrar y continuar por WhatsApp", sending="Enviando…",
-            help="Solo te pedimos tu nombre y cuántas personas van. Al continuar se genera tu folio y se abre WhatsApp con tu mensaje listo.",
+            btn_free="Confirmar mi lugar", btn="Continuar al pago", sending="Enviando…",
+            help="Después verás tu código de pedido y el botón para pagar.", help_free="Después verás tu código de confirmación.",
             errName="Escribe tu nombre para continuar.", errDish="Elige un platillo.", errPay="Elige cómo vas a pagar.",
             name_lbl="Mi nombre es ", folio_lbl="Folio: ", dish_lbl="Mi platillo es: ", table_lbl="Prefiero sentarme con: ", pay_lbl="Pago: "),
  "en": dict(name="Your full name", people="How many people?", dish="Choose your dish", table="Who would you like to sit with? (optional)",
             pay="How will you pay?", pays=[("Mercado Pago", "Mercado Pago"), ("En taquilla", "At the door")],
-            btn_free="Confirm my spot", btn="Register and continue on WhatsApp", sending="Sending…",
-            help="We only ask for your name and how many people are coming. Continuing creates your folio and opens WhatsApp with your message ready.",
+            btn_free="Confirm my spot", btn="Continue to payment", sending="Sending…",
+            help="Next you will see your order code and the button to pay.", help_free="Next you will see your confirmation code.",
             errName="Please write your name to continue.", errDish="Choose a dish.", errPay="Choose how you will pay.",
             name_lbl="My name is ", folio_lbl="Folio: ", dish_lbl="My dish is: ", table_lbl="I'd prefer to sit with: ", pay_lbl="Payment: "),
 }
@@ -903,10 +1003,10 @@ def table_map_html(lang):
 
 TABLE_CSS = ("<style>.tmap{width:100%;max-width:440px;display:block;margin:10px 0 6px}"
              ".tmap .stg{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-dasharray:4 4}"
-             ".tmap .stt{fill:currentColor;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}"
+             ".tmap .stt{fill:currentColor;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}"
              ".tmap .tb{cursor:pointer;color:currentColor}"
              ".tmap .tb circle{fill:none;stroke:currentColor;stroke-width:1.6;transition:all .2s}"
-             ".tmap .tb text{fill:currentColor;font-size:11px}.tmap .tb .tn{font-size:17px;font-family:Georgia,serif}"
+             ".tmap .tb text{fill:currentColor;font-size:12.5px}.tmap .tb .tn{font-size:21px;font-family:Georgia,serif}"
              ".tmap .tb:hover circle,.tmap .tb:focus circle{fill:currentColor;fill-opacity:.15}"
              ".tmap .tb.on circle{fill:currentColor;fill-opacity:.9}.tmap .tb.on text{fill:var(--tb-on,#2A143F)}"
              ".tb-sel{margin:4px 0 0;font-weight:600}</style>")
@@ -914,15 +1014,19 @@ TABLE_CSS = ("<style>.tmap{width:100%;max-width:440px;display:block;margin:10px 
 PRECIO_BOLETO = {"sunset-set-2027": 700, "sebastian-dominguez-2027": 700, "musica-viva-2027": 250}
 
 NOTICE_TXT = {
-    "es": "Recibirás tu boleto digital con su folio y código QR en el correo que escribas, una vez confirmado tu pago. Revisa también tu carpeta de spam.",
-    "en": "You will receive your digital ticket with its ticket number and QR code at the email you enter, once your payment is confirmed. Please also check your spam folder.",
+    "es": "Tu boleto llega a tu correo cuando se confirma el pago. Si no lo ves, revisa la carpeta de spam.",
+    "en": "Your ticket arrives by email once your payment is confirmed. If you don't see it, check your spam folder.",
+}
+NOTICE_FREE = {
+    "es": "Tu confirmación llega a tu correo. Si no la ves, revisa la carpeta de spam.",
+    "en": "Your confirmation arrives by email. If you don't see it, check your spam folder.",
 }
 
 def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, free=False, hidden=False, waitlist=False, perdish=False, folios=False):
     U = UI_TXT[lang]; O = ORDER_TXT[slug][lang]
     head = (f"Hola, quiero anotarme en la lista de espera de {WAIT_TITLE[slug]}. Somos {{n}} persona(s). " if lang == "es"
             else f"Hi, I would like to join the waitlist for {WAIT_TITLE[slug]}. We are {{n}} person(s). ") if waitlist else O["head"]
-    cfg = dict(code=EVENT_CODE[slug], ev=slug, idioma=lang, dish=bool(dishes_html), pay=pay,
+    cfg = dict(code=EVENT_CODE[slug], ev=slug, idioma=lang, free=bool(free), dish=bool(dishes_html), pay=pay,
                estado=("Lista de espera" if waitlist else "Pendiente de confirmar"),
                wa="https://wa.me/523351221400", head=head, tail=("" if waitlist else O["tail"]), name=U["name_lbl"], folio=U["folio_lbl"], perdish=bool(perdish and dishes_html), folios=False,
                folioTxt=("Boleto " if lang == "es" else "Ticket "), errFolio=("Escribe un folio válido del 001 al 200 para cada boleto, sin repetir." if lang == "es" else "Enter a valid ticket number from 001 to 200 for each ticket, without repeats."),
@@ -933,13 +1037,13 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
     if people:
         parts.append(f'<fieldset><label class="bp-field">{U["people"]}<input name="personas" type="number" min="1" max="20" value="1" inputmode="numeric"></label></fieldset>')
     if folios:
-        em_lbl, em_ph = ("Correo electrónico", "tu@correo.com") if lang == "es" else ("Email", "you@email.com")
+        em_lbl, em_ph = ("Tu correo electrónico (ahí te llega el boleto)", "tu@correo.com") if lang == "es" else ("Your email (your ticket is sent here)", "you@email.com")
         parts.append(f'<fieldset><label class="bp-field">{em_lbl}<input name="correo" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="{em_ph}"></label></fieldset>')
-        wa_lbl = "WhatsApp (10 dígitos)" if lang == "es" else "WhatsApp (10 digits)"
+        wa_lbl = "Tu WhatsApp (10 dígitos)" if lang == "es" else "Your WhatsApp (10 digits)"
         parts.append(f'<fieldset><label class="bp-field">{wa_lbl}<input name="whatsapp" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="33 1234 5678"></label></fieldset>')
-        consent = ("Acepto que Rezzonante Producciones me envíe información de futuros eventos por correo y WhatsApp. Puedo darme de baja cuando quiera. <a href='/aviso-de-privacidad/' target='_blank' rel='noopener'>Aviso de privacidad</a>." if lang == "es"
-                   else "I agree that Rezzonante Producciones may send me information about future events by email and WhatsApp. I can unsubscribe at any time. <a href='/en/aviso-de-privacidad/' target='_blank' rel='noopener'>Privacy notice</a>.")
-        parts.append(f'<fieldset><label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;margin:6px 0"><input type="checkbox" name="acepta" value="si" style="margin-top:4px"><span>{consent}</span></label></fieldset>')
+        consent = ("Quiero recibir avisos de próximos conciertos por correo y WhatsApp. Puedo darme de baja cuando quiera. <a href='/aviso-de-privacidad/' target='_blank' rel='noopener'>Aviso de privacidad</a>." if lang == "es"
+                   else "Send me news about upcoming concerts by email and WhatsApp. I can unsubscribe at any time. <a href='/en/aviso-de-privacidad/' target='_blank' rel='noopener'>Privacy notice</a>.")
+        parts.append(f'<fieldset><label class="bp-consent"><input type="checkbox" name="acepta" value="si"><span>{consent}</span></label></fieldset>')
     if perdish and dishes_html:
         persona, dish_lbl = ("Persona", U["dish"]) if lang == "es" else ("Guest", U["dish"])
         parts.append(f'<div class="bp-perdish" data-persona="{persona}" data-dish-label="{html.escape(dish_lbl)}"><template class="bp-dtpl">{dishes_html}</template><div class="bp-slots"></div></div>')
@@ -955,19 +1059,19 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
     btn_txt = U["btn_free"] if free else U["btn"]
     if waitlist:
         btn_txt = "Anotarme en la lista de espera" if lang == "es" else "Join the waitlist"
-    notice = f'<p class="bp-help bp-notice">{NOTICE_TXT[lang]}</p>' if folios else ""
+    notice = f'<p class="bp-help bp-notice">{(NOTICE_FREE if free else NOTICE_TXT)[lang]}</p>' if folios else ""
     hid = " hidden" if hidden else ""
     return (f'<form class="bp-menu bp-reg" id="formulario-{lang}" data-lang="{lang}" data-cfg="{cfg_attr}" novalidate{hid}>' + "".join(parts)
             + notice + f'<p class="bp-err" role="alert" hidden></p><button class="bp-btn" type="button">{btn_txt}</button>'
-            + f'<p class="bp-help">{U["help"]}</p></form>')
+            + f'<p class="bp-help">{U["help_free"] if free else U["help"]}</p></form>')
 
 ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
  'function mostrarConf(f,C,folio,msg,u){var es=C.idioma==="es";f.hidden=true;'
  'if(!document.getElementById("bpconf-css")){var st=document.createElement("style");st.id="bpconf-css";st.textContent=".bp-conf{margin:18px 0}.bp-conf-t{font-size:22px;font-weight:700;margin:0 0 8px}.bp-conf-code{font-size:34px;font-weight:700;letter-spacing:.06em;margin:4px 0 12px}.bp-conf .bp-btn{display:block;text-align:center;text-decoration:none;margin-top:12px}";document.head.appendChild(st);}'
  'var box=document.createElement("div");box.className="bp-conf";'
- 'var h=document.createElement("p");h.className="bp-conf-t";h.textContent=es?"Tu pedido está registrado":"Your order is registered";'
+ 'var h=document.createElement("p");h.className="bp-conf-t";h.textContent=C.free?(es?"¡Listo! Tu lugar está registrado":"Done! Your spot is registered"):(es?"Tu pedido está registrado":"Your order is registered");'
  'var c=document.createElement("p");c.className="bp-conf-code";c.textContent=folio;'
- 'var t=document.createElement("p");t.className="bp-help";t.textContent=es?"Guarda este código. En cuanto se confirme tu pago te enviaremos tu boleto digital a tu correo.":"Save this code. Once your payment is confirmed we will send your digital ticket to your email.";'
+ 'var t=document.createElement("p");t.className="bp-help";t.textContent=C.free?(es?"Guarda este código. Te enviaremos tu confirmación a tu correo.":"Save this code. We will send your confirmation to your email."):(es?"Guarda este código. Toca «Pagar ahora». Cuando se confirme tu pago, te llega tu boleto al correo.":"Save this code. Tap “Pay now”. Once your payment is confirmed, your ticket arrives by email.");'
  'box.appendChild(h);box.appendChild(c);box.appendChild(t);'
  'if(u){var a=document.createElement("a");a.className="bp-btn";a.href=u;a.target="_blank";a.rel="noopener";a.textContent=es?"Pagar ahora":"Pay now";box.appendChild(a);}'
  'var w=document.createElement("a");w.className="bp-btn";w.target="_blank";w.rel="noopener";w.href=C.wa+"?text="+encodeURIComponent(msg);w.textContent=es?"Escribirnos por WhatsApp":"Message us on WhatsApp";box.appendChild(w);'
@@ -1033,7 +1137,7 @@ def menus_html(kind, wa_base, lang="es"):
             'Array.prototype.forEach.call(sw,function(b){b.classList.toggle("on",b.getAttribute("data-set")===l);});}'
             'Array.prototype.forEach.call(sw,function(b){b.addEventListener("click",function(){show(b.getAttribute("data-set"));});});'
             'show("' + lang + '");})();</script>')
-    return switch + forms + show + order_script()
+    return forms + show + order_script()  # sin selector de idioma: el ES/EN del encabezado cambia toda la página
 
 def sunset_menu_html(wa_base, lang="es"):
     return menus_html("sunset", wa_base, lang)
@@ -1067,6 +1171,35 @@ def _buybar(title, label, lang="es"):
     return ('<div class="buybar"><span class="serif">' + html.escape(title) + '</span>'
             '<span style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">' + sel + '<a class="btn" href="#paso-1">' + label + '</a></span></div>')
 
+PAPER_AT = {"musica-viva-2027": "Mía's Boutique, Ajijic", "sunset-set-2027": "Letra CH, San Juan Cosalá", "sebastian-dominguez-2027": "4to Sentido, Tlayacapan"}
+
+def how_block(slug, lang, free=False):
+    """Pasos claros y breves para comprar (o confirmar) el boleto."""
+    es = lang == "es"
+    if free:
+        steps = (["Escribe tus datos en el formulario de abajo.", "Toca el botón «Confirmar mi lugar».", "Recibe tu confirmación en tu correo."] if es else
+                 ["Fill in your details in the form below.", "Tap the “Confirm my spot” button.", "Get your confirmation by email."])
+        title = "Así confirmas tu lugar" if es else "How to confirm your spot"
+    else:
+        steps = (["Escribe tus datos en el formulario de abajo.", "Toca «Continuar al pago» y paga con Mercado Pago: tarjeta o transferencia.", "Recibe tu boleto con código QR en tu correo."] if es else
+                 ["Fill in your details in the form below.", "Tap “Continue to payment” and pay with Mercado Pago: card or bank transfer.", "Get your ticket with a QR code by email."])
+        title = "Así compras tu boleto" if es else "How to buy your ticket"
+    ol = "".join(f"<li>{html.escape(x)}</li>" for x in steps)
+    extra = ""
+    if not free:
+        paper = PAPER_AT.get(slug)
+        pol = ("<b>Sin reembolsos.</b> Puedes cambiar el nombre del asistente hasta 48 horas antes." if es else
+               "<b>No refunds.</b> You can change the attendee's name up to 48 hours before.")
+        extra = f'<p class="bp-policy">{pol}</p>'
+        if paper:
+            extra += f'<p class="bp-policy">' + (f"¿Prefieres boleto en papel? Cómpralo en {html.escape(paper)}." if es else f"Prefer a paper ticket? Buy it at {html.escape(paper)}.") + '</p>'
+    return f'<h2>{title}</h2><ol class="bp-how">{ol}</ol>{extra}'
+
+def help_line(lang):
+    es = lang == "es"
+    t = "¿Necesitas ayuda? Escríbenos por WhatsApp" if es else "Need help? Message us on WhatsApp"
+    return f'<p class="bp-helpwa"><a href="https://wa.me/523351221400" target="_blank" rel="noopener">{t}: 33 5122 1400</a></p>'
+
 def buy_page(e):
     P = POSTER[e["slug"]]
     href = e["mp"] or WA_FLYER
@@ -1091,20 +1224,14 @@ def buy_page(e):
  <h1>{html.escape(P["h1"])}<br>{html.escape(P["sub"])}</h1>
  <p class="bp-desc">{html.escape(DESC)}</p>{venue_block(e["slug"], "es")}
  <div class="bp-meta">{meta_rows}</div>
- <hr>
- <h2>Horario</h2>
- <div class="bp-row"><span>Inicio</span><span>4:00 pm</span></div>
- <div class="bp-row"><span>Fin</span><span>6:00 pm</span></div>
- <hr>
- <h2>Entrada</h2>
  <div class="bp-prices">
   <div class="bp-price on"><small>Entrada</small><strong>{html.escape(P["price"])}</strong><em>{html.escape(P["price_note"])}</em></div>
  </div>
+ {how_block(e["slug"], "es", free=True)}
  <hr>
- <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Confirma tu lugar</h2></div>
+ <h2 id="paso-1">Tus datos</h2>
  {free_form}
- <p class="bp-hint">{html.escape(P["buy_note"])}</p>
- <p class="bp-help">{html.escape(P["tag"])}</p>
+ {help_line("es")}
  <div class="bp-foot">
   Una producción de Rezzonante Producciones · 4º Encuentro Internacional de Músicos de Jazz 2027<br>
   <a href="mailto:rezzonante@gmail.com">rezzonante@gmail.com</a> · <a href="{P["phone_href"]}">{html.escape(P["phone"])}</a>
@@ -1120,13 +1247,13 @@ def buy_page(e):
     else:
         horario = '<div class="bp-row"><span>Inicio</span><span>6:00 pm</span></div>'
     if e["slug"] == "sunset-set-2027":
-        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Elige tu platillo</h2></div>'
+        step2_html = ('<h2 id="paso-1">Tus datos y tu platillo</h2>'
                       + sunset_menu_html("https://wa.me/523351221400"))
     elif e["slug"] == "sebastian-dominguez-2027":
-        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Elige tu platillo y tu mesa</h2></div>'
+        step2_html = ('<h2 id="paso-1">Tus datos y tu mesa</h2>'
                       + sebas_menu_html("https://wa.me/523351221400"))
     else:
-        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Registra tu boleto</h2></div>'
+        step2_html = ('<h2 id="paso-1">Tus datos</h2>'
                       + reg_form_html(e["slug"], "es", people=True, folios=(e["slug"] == "musica-viva-2027")))
     body = f"""
 <main class="bp"><div class="bp-in">
@@ -1134,21 +1261,13 @@ def buy_page(e):
  <h1>{html.escape(P["h1"])}<br>{html.escape(P["sub"])}</h1>
  <p class="bp-desc">{html.escape(DESC)}</p>{venue_block(e["slug"], "es")}
  <div class="bp-meta">{meta_rows}</div>
- <hr>
- <h2>Horario</h2>
- {horario}
- <hr>
- <h2>Boletos</h2>
  <div class="bp-prices">
   <div class="bp-price on"><small>{price_title}</small><strong>{html.escape(P["price"])}</strong><em>{html.escape(P["price_note"])}</em></div>
  </div>
- <hr>
- <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Elige y paga tu boleto</h2></div>
- <a class="bp-btn" href="#formulario-es">{html.escape(e["cta"])}</a>
- <p class="bp-help">{html.escape(P["faq_buy"])}</p>
-<p class="bp-policy"><b>Cambios y reembolsos:</b> Boletos no reembolsables. Puedes cambiar el nombre del asistente avisando con 48 horas de anticipación.</p>
+ {how_block(e["slug"], "es")}
  <hr>
  {step2_html}
+ {help_line("es")}
  <div class="bp-foot">
   Una producción de Rezzonante Producciones · 4º Encuentro Internacional de Músicos de Jazz 2027<br>
   <a href="mailto:rezzonante@gmail.com">rezzonante@gmail.com</a> · <a href="{P["phone_href"]}">{html.escape(P["phone"])}</a>
@@ -1232,17 +1351,12 @@ def buy_page_en(e):
  <h1>{html.escape(P["h1"])}<br>{html.escape(E["sub"])}</h1>
  <p class="bp-desc">{html.escape(DESC)}</p>{venue_block(e["slug"], "en")}
  <div class="bp-meta">{meta_rows}</div>
- <hr>
- <h2>Schedule</h2>
- <div class="bp-row"><span>Start</span><span>4:00 pm</span></div>
- <div class="bp-row"><span>End</span><span>6:00 pm</span></div>
- <hr>
- <h2>Admission</h2>
  <div class="bp-prices"><div class="bp-price on"><small>Admission</small><strong>{html.escape(E["price"])}</strong><em>{html.escape(E["price_note"])}</em></div></div>
+ {how_block(e["slug"], "en", free=True)}
  <hr>
- <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Confirm your spot</h2></div>
+ <h2 id="paso-1">Your details</h2>
  {free_form}
- <p class="bp-help">{html.escape(E["tag"])}</p>
+ {help_line("en")}
  {back}
 </div></main>
 """
@@ -1254,13 +1368,13 @@ def buy_page_en(e):
     else:
         horario = f'<div class="bp-row"><span>Start</span><span>6:00 pm</span></div>'
     if e["slug"] == "sunset-set-2027":
-        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Choose your dish</h2></div>'
+        step2_html = ('<h2 id="paso-1">Your details and your dish</h2>'
                       + sunset_menu_html("https://wa.me/523351221400", lang="en"))
     elif e["slug"] == "sebastian-dominguez-2027":
-        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Choose your table</h2></div>'
+        step2_html = ('<h2 id="paso-1">Your details and your table</h2>'
                       + sebas_menu_html("https://wa.me/523351221400", lang="en"))
     else:
-        step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Register your ticket</h2></div>'
+        step2_html = ('<h2 id="paso-1">Your details</h2>'
                       + reg_form_html(e["slug"], "en", people=True, folios=(e["slug"] == "musica-viva-2027")))
     body = f"""
 <main class="bp"><div class="bp-in">
@@ -1268,21 +1382,13 @@ def buy_page_en(e):
  <h1>{html.escape(P["h1"])}<br>{html.escape(E["sub"])}</h1>
  <p class="bp-desc">{html.escape(DESC)}</p>{venue_block(e["slug"], "en")}
  <div class="bp-meta">{meta_rows}</div>
- <hr>
- <h2>Schedule</h2>
- {horario}
- <hr>
- <h2>Tickets</h2>
  <div class="bp-prices">
   <div class="bp-price on"><small>{price_title}</small><strong>{html.escape(E["price"])}</strong><em>{html.escape(E["price_note"])}</em></div>
  </div>
- <hr>
- <div class="bp-step" id="paso-1"><span class="bp-num">1</span><h2>Choose and pay for your ticket</h2></div>
- <a class="bp-btn" href="#formulario-en">{html.escape(E["cta"])}</a>
- <p class="bp-help">{html.escape(E["faq_buy"])}</p>
-<p class="bp-policy"><b>Changes and refunds:</b> Tickets are non-refundable. You may change the attendee's name by notifying us at least 48 hours in advance.</p>
+ {how_block(e["slug"], "en")}
  <hr>
  {step2_html}
+ {help_line("en")}
  {back}
 </div></main>
 """

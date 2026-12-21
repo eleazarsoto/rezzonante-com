@@ -370,6 +370,104 @@ h1{font-weight:600}
 .nav nav a:hover{color:#C96A2B}
 .lang-sw a{border-color:rgba(43,30,22,.35)}.lang-sw a.on{background:rgba(201,106,43,.15)}
 footer{background:#2B1E16;color:#F6EEDF}footer a{color:#F6EEDF}
+
+/* ===== Lectura cómoda en todos los dispositivos (público mayor) ===== */
+body{line-height:1.6}
+p{font-size:clamp(18px,1.6vw,19px)}
+.kicker{font-size:14px;letter-spacing:.14em}
+.js .kicker.in::before{width:22px}
+.nav .brand{font-size:21px}
+.nav nav{font-size:16px}
+.lang-sw a{font-size:15px;padding:8px 14px;opacity:1}
+.btn{font-size:17px;padding:17px 28px;min-height:54px}
+.buybar .btn{font-size:17px;padding:13px 22px;min-height:48px}
+.buybar label{font-size:16px!important}
+select.qty{font-size:18px!important;min-height:44px;padding:6px 10px!important;border-radius:6px}
+footer{font-size:16px;line-height:1.9}
+.prog-go{font-size:15px}
+.tag,span.tag{font-size:14px!important}
+.chip{font-size:16px}
+.meta{font-size:17px;opacity:1}
+.stats span{font-size:16px;opacity:1}
+.faq details p{font-size:18px}
+.bio{font-size:17px!important;line-height:1.6}
+.team figcaption span{font-size:16px}
+.ticket figcaption span{font-size:17px!important;line-height:1.5}
+.logo-card p{font-size:16px}
+/* Producciones y Estudio */
+.pz figcaption,.pz .tag,.es .tag,.es figcaption{font-size:15px}
+.pz figcaption b,.es figcaption b{font-size:13px!important}
+.pz .more,.es .more{font-size:17px!important}
+.pz-stats span{font-size:14px!important}
+.pz .yrs{font-size:15px}
+.pz li,.es li{font-size:17px;line-height:1.55}
+.pz-card p,.es-card p,.es-steps p,.es .item p,.pz-build p{font-size:18px!important;line-height:1.6}
+.es-inst span{font-size:15px}
+.es-faq summary{font-size:20px}
+.es-faq p{font-size:18px}
+.pz-ed li a,.pz-ed li{font-size:17px}
+.pz-ed li b{font-size:15px!important}
+.pz-quote p{font-size:15px}
+.pz .pz-allies span{font-size:16px}
+.rz-snd{min-width:44px;min-height:44px}
+/* Páginas de compra: letra grande, controles grandes, alto contraste */
+.bp{font-size:19px}
+.bp .bp-eyebrow{font-size:15px}
+.bp h1{line-height:1.08}
+.bp .bp-desc{font-size:21px;line-height:1.55}
+.bp .bp-meta{margin-top:20px}
+.bp .bp-row{font-size:19px;padding:14px 0}
+.bp .bp-row span:first-child{font-weight:700}
+.bp .bp-row span:last-child{font-size:19px;opacity:1;text-align:left}
+.bp .bp-prices{margin:26px 0 8px}
+.bp .bp-price{padding:20px 22px}
+.bp .bp-price small{font-size:16px;opacity:1;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.bp .bp-price strong{font-size:48px}
+.bp .bp-price em{font-size:17px}
+.bp h2{font-size:clamp(28px,3.4vw,36px)!important;margin:34px 0 14px}
+.bp .bp-how{margin:0;padding:0;list-style:none;counter-reset:paso}
+.bp .bp-how li{counter-increment:paso;position:relative;padding:4px 0 14px 52px;font-size:19px;line-height:1.5;max-width:none}
+.bp .bp-how li::before{content:counter(paso);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--accTxt,var(--bg));font-weight:700;font-size:19px}
+.bp .bp-policy{font-size:18px;opacity:1;margin:10px 0 0;line-height:1.5}
+.bp .bp-field{font-size:19px;font-weight:700;margin:22px 0 0}
+.bp-field input{font-size:20px!important;padding:14px 16px;min-height:58px;border-width:2px;margin-top:8px}
+.bp-field input::placeholder{color:var(--ink);opacity:.6}
+.js .bp h2,.js .bp .bp-sin,.js .bp .bp-art,.js .bp .kicker{opacity:1!important;transform:none!important;letter-spacing:normal}
+.bp-consent{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.5;margin:22px 0 4px;cursor:pointer}
+.bp-consent input{width:26px;height:26px;flex:none;margin-top:2px;accent-color:var(--acc)}
+.bp .bp-btn,.bp-menu button.bp-btn{font-size:21px!important;min-height:62px;padding:18px;border-radius:8px}
+.bp .bp-help,.bp .bp-hint{font-size:18px!important;opacity:1;line-height:1.55}
+.bp .bp-notice{font-weight:600}
+.bp .bp-err{font-size:19px}
+.bp legend,.bp-menu legend{font-size:19px!important;opacity:1;font-weight:700}
+.bp-dish{padding:16px;gap:14px}
+.bp-dish input{width:24px;height:24px;margin-top:3px}
+.bp-dish b{font-size:20px}
+.bp-dish small{font-size:17px;opacity:1}
+.bp-lang button{font-size:17px;padding:10px 20px;min-height:46px}
+.bp .bp-foot{font-size:16px;opacity:1}
+.bp .bp-back{font-size:17px}
+.bp .bp-helpwa{margin:26px 0 0;font-size:19px}
+.bp .bp-helpwa a{color:var(--acc);font-weight:700;text-underline-offset:4px}
+.bp-conf-t{font-size:26px!important}
+.bp-conf-code{font-size:38px!important}
+.tb-sel{font-size:18px}
+@media (max-width:760px){
+ p,li{font-size:19px}
+ .pz p:not(.kicker),.es p:not(.kicker){font-size:19px}
+ .pz-stats span{font-size:14px!important;letter-spacing:.08em!important}
+ .btn{font-size:19px;padding:16px 24px}
+ .buybar{padding:12px 14px}
+ .buybar .serif{font-size:18px}
+ .buybar .btn{font-size:17px;padding:12px 18px}
+ footer{font-size:16px}
+ .bp .bp-desc{font-size:20px!important}
+ .bp .bp-row span{font-size:19px!important}
+ .bp .bp-field{font-size:19px!important}
+ .bp .bp-help,.bp .bp-hint{font-size:18px!important}
+ .bp .bp-price strong{font-size:48px}
+ .bp .bp-row{flex-direction:column;gap:2px}
+}
 </style></head><body>
 <a class="skip" href="#contenido">Skip to content</a>
 <header class="nav"><a class="brand" href="/en/estudio/"><img src="/assets/site/rz-studio.png" alt="Rezzonante Studio"></a>
