@@ -904,6 +904,10 @@ TABLE_CSS = ("<style>.tmap{width:100%;max-width:440px;display:block;margin:10px 
              ".tmap .tb.on circle{fill:currentColor;fill-opacity:.9}.tmap .tb.on text{fill:var(--tb-on,#2A143F)}"
              ".tb-sel{margin:4px 0 0;font-weight:600}</style>")
 
+PRECIO_BOLETO = {"sunset-set-2027": 700, "sebastian-dominguez-2027": 700, "musica-viva-2027": 250}
+TRANSFER_CLABE = "722969010055966236"
+TRANSFER_BENEF = "Jesus Eleazar Soto Luna"
+
 NOTICE_TXT = {
     "es": "Recibirás tu boleto digital con su folio y código QR en el correo que escribas, una vez confirmado tu pago. Revisa también tu carpeta de spam.",
     "en": "You will receive your digital ticket with its ticket number and QR code at the email you enter, once your payment is confirmed. Please also check your spam folder.",
@@ -918,7 +922,7 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
                wa="https://wa.me/523351221400", head=head, tail=("" if waitlist else O["tail"]), name=U["name_lbl"], folio=U["folio_lbl"], perdish=bool(perdish and dishes_html), folios=False,
                folioTxt=("Boleto " if lang == "es" else "Ticket "), errFolio=("Escribe un folio válido del 001 al 200 para cada boleto, sin repetir." if lang == "es" else "Enter a valid ticket number from 001 to 200 for each ticket, without repeats."),
                dishTxt=U["dish_lbl"], table=(("Mesa elegida: " if lang == "es" else "Chosen table: ") if slug == "sebastian-dominguez-2027" else U["table_lbl"]), payTxt=U["pay_lbl"], sending=U["sending"],
-               errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"], errMail=("Escribe un correo electrónico válido." if lang == "es" else "Enter a valid email address."),)
+               errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"], errMail=("Escribe un correo electrónico válido." if lang == "es" else "Enter a valid email address."), precio=(PRECIO_BOLETO.get(slug, 0) if folios else 0), clabe=(TRANSFER_CLABE if folios else ""), benef=(TRANSFER_BENEF if folios else ""))
     cfg_attr = html.escape(json.dumps(cfg, ensure_ascii=False), quote=True)
     parts = [f'<fieldset><label class="bp-field">{U["name"]}<input name="nombre" type="text" maxlength="80" autocomplete="name"></label></fieldset>']
     if people:
@@ -956,6 +960,12 @@ ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
  'var t=document.createElement("p");t.className="bp-help";t.textContent=es?"Guarda este código. En cuanto se confirme tu pago te enviaremos tu boleto digital a tu correo.":"Save this code. Once your payment is confirmed we will send your digital ticket to your email.";'
  'box.appendChild(h);box.appendChild(c);box.appendChild(t);'
  'if(u){var a=document.createElement("a");a.className="bp-btn";a.href=u;a.target="_blank";a.rel="noopener";a.textContent=es?"Pagar ahora":"Pay now";box.appendChild(a);}'
+ 'if(C.precio){var pe=f.querySelector("input[name=personas]");var n=pe?(parseInt(pe.value,10)||1):1;var tot=C.precio*n;'
+ 'var tb=document.createElement("div");tb.className="bp-conf-tr";'
+ 'var th=document.createElement("p");th.className="bp-conf-t";th.style.fontSize="18px";th.textContent=es?"O paga por transferencia":"Or pay by bank transfer";'
+ 'var tl=document.createElement("p");tl.className="bp-help";tl.textContent=(es?"Monto: $":"Amount: $")+tot.toLocaleString("es-MX")+" MXN · CLABE: "+C.clabe+" · "+(es?"Beneficiario: ":"Account holder: ")+C.benef;'
+ 'var tc=document.createElement("p");tc.className="bp-help";tc.textContent=(es?"Concepto de la transferencia: tu código ":"Transfer reference: your code ")+folio;'
+ 'tb.appendChild(th);tb.appendChild(tl);tb.appendChild(tc);box.appendChild(tb);}'
  'var w=document.createElement("a");w.className="bp-btn";w.href=C.wa+"?text="+encodeURIComponent(msg);w.textContent=es?"Escribirnos por WhatsApp":"Message us on WhatsApp";box.appendChild(w);'
  'f.parentNode.insertBefore(box,f.nextSibling);}'
  'function fo(c){return "RZ-"+c+"-"+Date.now().toString(36).slice(-4).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();}'
