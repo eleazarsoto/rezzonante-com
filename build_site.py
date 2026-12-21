@@ -2033,7 +2033,6 @@ def prod_body(lang):
 <section class="pz-hero">
  <video src="/assets/video/hero-speakeasy.mp4" poster="/assets/video/hero-speakeasy.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
  <div class="wrap">
-  <img src="{L('/assets/site/rz-producciones.png', '/assets/site/rz-production.png')}" alt="Rezzonante {L('Producciones', 'Production')}" style="height:clamp(44px,5vw,62px);width:auto;filter:invert(1);margin-bottom:22px">
   <p class="kicker">{L('Ribera de Chapala · desde 2017', 'Lake Chapala · since 2017')}</p>
   <h1>{L('La música se vive <em>en comunidad.</em>', 'Music is meant to be <em>lived together.</em>')}</h1>
   <p class="lead">{L('Músicos de México y del mundo, frente a la gente de la Ribera.', 'Musicians from Mexico and the world, face to face with Lakeside.')}</p>
@@ -2273,7 +2272,6 @@ def estudio_body(lang):
 <div class="es">
 <section class="es-hero"><div class="wrap">
  <div>
-  <img class="lockup" src="{lock}" alt="Rezzonante {L('Estudio', 'Studio')}">
   <p class="kicker">{L('Clases y talleres en Ajijic', 'Lessons and workshops in Ajijic')}</p>
   <h1>{L('Nunca es <em>tarde</em> para tocar.', "It's never <em>too late</em> to play.")}</h1>
   <p class="lead">{L('Guitarra, piano o saxofón. A tu ritmo, en compañía y con más de 25 años de oficio.', 'Guitar, piano or saxophone. At your pace, in good company, backed by 25+ years of teaching.')}</p>
