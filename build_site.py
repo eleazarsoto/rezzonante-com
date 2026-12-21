@@ -425,17 +425,26 @@ ACT_MENU_EN = ('<a href="/en/master-class-2027/">Master Class</a>'
     '<a href="/en/sunset-set-2027/">The Sunset Set</a>'
     '<a href="/en/sebastian-dominguez-2027/">Sebastián Domínguez</a>')
 
+def _lang_links(cur):
+    # Ruta sin prefijo de idioma, luego se arman ES y EN sin duplicar /en/
+    p = cur or "/"
+    if p == "/en" or p == "/en/": p = "/"
+    elif p.startswith("/en/"): p = p[3:]
+    es = p
+    en = "/en" + (p if p.startswith("/") else "/" + p)
+    return es, en
+
 def nav(lang="es", cur=""):
     if lang == "en":
         links = ('<a href="/en/#programa">Program</a>' + ACT_MENU_EN + '<a href="/en/producciones/">Productions</a>'
                  '<a href="/en/estudio/">Studio</a><a href="/en/#contacto">Contact</a>')
         brand = "4th Encounter · Ajijic 2027"; ahref = "/en/"
-        es_link = cur or "/"; en_link = "/en/" + cur.lstrip("/") if cur else "/en/"
+        es_link, en_link = _lang_links(cur)
     else:
         links = ('<a href="/#programa">Programa</a>' + ACT_MENU_ES + '<a href="/producciones/">Producciones</a>'
                  '<a href="/estudio/">Estudio</a><a href="/#contacto">Contacto</a>')
         brand = "4º Encuentro · Ajijic 2027"; ahref = "/"
-        es_link = cur or "/"; en_link = "/en/" + cur.lstrip("/") if cur else "/en/"
+        es_link, en_link = _lang_links(cur)
     sw = (f'<div class="lang-sw" role="group" aria-label="Idioma / Language">'
           f'<a href="{es_link}" hreflang="es"{" class=on" if lang=="es" else ""}>ES</a>'
           f'<a href="{en_link}" hreflang="en"{" class=on" if lang=="en" else ""}>EN</a></div>')
