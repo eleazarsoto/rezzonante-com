@@ -1787,7 +1787,7 @@ PROD2_CSS = """
 .pz-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:end}
 .pz-intro p{opacity:.9}
 .pz-ed{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:22px;overflow:hidden;background:var(--pz-ink);border:1px solid var(--line);color:#FAF8F2;margin-top:28px}
-.pz-ed .ed-img{position:relative;min-height:340px}.pz-ed .ed-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pz-ed .ed-img{position:relative;min-height:340px;margin:0;border-radius:0;aspect-ratio:auto}.pz-ed .ed-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pz-ed .ed-txt{padding:clamp(28px,4vw,48px)}
 .pz-ed .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-variation-settings:"wdth" 75;letter-spacing:-.04em;font-size:clamp(84px,10vw,140px);line-height:.85;color:var(--pz-gold)}
 .pz-ed h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:8px 0 14px}
@@ -2030,7 +2030,9 @@ def prod_body(lang):
   <p>{L('Del 19 al 22 de enero de 2027, cuatro músicos de Costa Rica y México viven, crean y tocan en Ajijic. Cada noche tiene su propio lugar y su propia personalidad.', 'From January 19 to 22, 2027, four musicians from Costa Rica and Mexico live, create and play in Ajijic. Each night has its own venue and its own personality.')}</p>
  </div>
  <div class="pz-ed">
-  <div class="ed-img"><img src="{P}lago-suena-guitarra-2.webp" alt="{L('Guitarrista en concierto', 'Guitarist in concert')}" loading="lazy"></div>
+  <figure class="ed-img rz-v"><video src="/assets/video/encuentro-jazz-2025.mp4" poster="/assets/video/encuentro-jazz-2025.jpg" muted loop playsinline preload="none" data-auto></video>
+   <button class="rz-snd" type="button" aria-label="{L('Escuchar con sonido', 'Play with sound')}" data-on="{L('Escuchar con sonido', 'Play with sound')}" data-off="{L('Silenciar', 'Mute')}">🔇</button>
+   <figcaption class="tag"><b>{L('Así lo vivimos', 'How it felt')}</b>{L('Encuentro Internacional de Jazz Ajijic 2025', 'International Jazz Encounter Ajijic 2025')}</figcaption></figure>
   <div class="ed-txt">
    <div class="num">{L('4º', '4th')}</div>
    <h3>{L('Encuentro Internacional de Músicos de Jazz · Música Viva', "International Jazz Musicians' Encounter · Música Viva")}</h3>
