@@ -614,8 +614,8 @@ EVENTS = [
       lineup=["Eleazar Soto Quartet","Cena de gala","Concierto en vivo"],
       tag="One night, one sunset, never repeated. Aforo limitado.", mp=MP_SUNSET, flyer="flyer-sunset-set.jpg",
       cta="Comprar boletos", extra="Boletos en La Letra CH y en línea · Reserva tu mesa al 33 51 22 14 00 · Asientos limitados"),
- dict(slug="sebastian-dominguez-2027", theme="viernes", start="2027-01-22T18:00-06:00", end="2027-01-22T21:00-06:00", venue="4to Sentido Restaurant", street="Chulavista 89, San Antonio Tlayacapan", price_num=700, kicker="Viernes 22 · Enero 2027", t="Sebastián Domínguez Quartet",
-      meta="Cena 5:00 pm · Concierto 6:00 pm<br>4to Sentido Restaurant · Chulavista 89, San Antonio Tlayacapan", price="$700 MXN · incluye cena de tres tiempos y concierto · bebidas aparte",
+ dict(slug="sebastian-dominguez-2027", theme="viernes", start="2027-01-22T16:30-06:00", end="2027-01-22T20:30-06:00", venue="4to Sentido Restaurant", street="Chulavista 89, San Antonio Tlayacapan", price_num=700, kicker="Viernes 22 · Enero 2027", t="Sebastián Domínguez Quartet",
+      meta="Cena 4:30 pm · Concierto 5:30 pm<br>4to Sentido Restaurant · Chulavista 89, San Antonio Tlayacapan", price="$700 MXN · incluye entrada, plato fuerte y concierto · bebidas aparte",
       lineup=["Sebastián Domínguez · guitarra","Pablo Loaiza · batería","Gilberto Ríos · contrabajo y bajo eléctrico","Eleazar Soto · saxofón"],
       tag="Una sola noche, irrepetible.", mp=MP_SEBAS, flyer="flyer-sebastian.jpg",
       cta="Comprar boletos", extra="Reservaciones y boletos en 4to Sentido · 33 51 22 14 00"),
@@ -708,13 +708,13 @@ POSTER = {
     stage="sebas", plain=True, kicker="Música Viva · 4º Encuentro · Ajijic 2027",
     h1="Sebastián Domínguez", sub="Quartet", tag_wa="¡Bienvenido al Viernes 22 · Sebastián Domínguez Quartet!", tag_wa_en="Welcome to Friday 22 · Sebastián Domínguez Quartet!",
     tag="One night only · Never repeated",
-    facts=[("Viernes 22 de enero", "Cena 5:00 pm · Concierto 6:00 pm"), ("4to Sentido Restaurant", "Chulavista 89, San Antonio Tlayacapan")],
-    price="$700", price_note="MXN · incluye cena de tres tiempos y concierto · bebidas aparte",
+    facts=[("Viernes 22 de enero", "Cena 4:30 pm · Concierto 5:30 pm"), ("4to Sentido Restaurant", "Chulavista 89, San Antonio Tlayacapan")],
+    price="$700", price_note="MXN · incluye entrada, plato fuerte y concierto · bebidas aparte",
     buy_note="Reservaciones y boletos en 4to Sentido · 33 51 22 14 00",
     phone="33 51 22 14 00", phone_href="tel:+523351221400",
     photo="/assets/kit/sebastian/web/12_retrato_Sebastian_Dominguez.webp", photo_alt="Sebastián Domínguez con guitarra",
     seal=("VIERNES", "22", "ENERO"), sun=False, logo=("/assets/kit/sebastian/logo_4to_Sentido_lila.png", "4to Sentido Restaurant"),
-    program=[("Cena", "5:00 pm", "Cena incluida con tu boleto."), ("Concierto", "6:00 pm", "Sebastián Domínguez Quartet en vivo.")],
+    program=[("Cena", "4:30 pm", "Entrada y plato fuerte incluidos con tu boleto."), ("Concierto", "5:30 pm", "Sebastián Domínguez Quartet en vivo.")],
     org_label="Sede: 4to Sentido Restaurant", org_text="Chulavista 89, San Antonio Tlayacapan, Ajijic, Jalisco.",
     faq_buy="Compra solo en rezzonante.com o boletos físicos en 4to Sentido, Tlayacapan.",
   ),
@@ -1161,13 +1161,13 @@ BP_DESC = {
   "master-class-2027": "Una clase abierta para pensar con libertad la composición y la interpretación.",
   "musica-viva-2027": "Un concierto de música original, creada y tocada aquí, en La Puerta Azul.",
   "sunset-set-2027": "Jazz al atardecer, con cena y concierto frente al Lago de Chapala.",
-  "sebastian-dominguez-2027": "Cena de tres tiempos y concierto del Sebastián Domínguez Quartet en 4to Sentido.",
+  "sebastian-dominguez-2027": "Cena y concierto del Sebastián Domínguez Quartet en 4to Sentido.",
  },
  "en": {
   "master-class-2027": "An open class on thinking freely about composition and performance.",
   "musica-viva-2027": "A concert of original music, created and performed here at La Puerta Azul.",
   "sunset-set-2027": "Jazz at sunset, with dinner and concert facing Lake Chapala.",
-  "sebastian-dominguez-2027": "A three-course dinner and concert with the Sebastián Domínguez Quartet at 4to Sentido.",
+  "sebastian-dominguez-2027": "Dinner and concert with the Sebastián Domínguez Quartet at 4to Sentido.",
  },
 }
 
@@ -1313,11 +1313,11 @@ EN_EVENT = {
  "sebastian-dominguez-2027": dict(
    kicker="Música Viva · 4th Encounter · Ajijic 2027", sub="Quartet",
    tag="One night only · Never repeated",
-   facts=[("Friday, January 22", "Dinner 5:00 pm · Concert 6:00 pm"), ("4to Sentido Restaurant", "Chulavista 89, San Antonio Tlayacapan")],
-   price_title="Ticket", price="$700", price_note="MXN · includes a three-course dinner and the concert · drinks not included",
+   facts=[("Friday, January 22", "Dinner 4:30 pm · Concert 5:30 pm"), ("4to Sentido Restaurant", "Chulavista 89, San Antonio Tlayacapan")],
+   price_title="Ticket", price="$700", price_note="MXN · includes starter, main course and the concert · drinks not included",
    buy_note="Reservations and tickets at 4to Sentido · 33 51 22 14 00",
    faq_buy="Buy only at rezzonante.com or physical tickets at 4to Sentido, Tlayacapan.",
-   program=[("Dinner", "5:00 pm", "Three-course dinner included with your ticket."), ("Concert", "6:00 pm", "Sebastián Domínguez Quartet, live.")],
+   program=[("Dinner", "4:30 pm", "Starter and main course included with your ticket."), ("Concert", "5:30 pm", "Sebastián Domínguez Quartet, live.")],
    start_line="", cta="Buy tickets", wa_en="Welcome to Friday 22 · Sebastián Domínguez Quartet!", wa_phrase="4to Sentido, Friday, January 22"),
  "master-class-2027": dict(
    kicker="La Puerta Azul · 4th Encounter · Ajijic 2027", sub="Armonía Modal · Sebastián Domínguez",
@@ -1520,7 +1520,7 @@ TICKET_INFO = {
  "en": {"musica-viva-2027": ("Música Viva", "Jan 20 · $250 MXN"), "sunset-set-2027": ("The Sunset Set", "Jan 21 · $700 MXN"),
         "sebastian-dominguez-2027": ("Sebastián Domínguez Quartet", "Jan 22 · $700 MXN"), "master-class-2027": ("Master Class · Armonía Modal", "Jan 19 · Free")},
 }
-TICKET_DESC = {"es": {"master-class-2027": "Una clase para músicos sobre pensar con libertad la composición y la interpretación.", "musica-viva-2027": "Un concierto de música original, creada y tocada aquí, en La Puerta Azul.", "sunset-set-2027": "Jazz al atardecer, con cena y concierto frente al lago, en Letra CH.", "sebastian-dominguez-2027": "Cena de tres tiempos y concierto del Sebastián Domínguez Quartet en 4to Sentido."}, "en": {"master-class-2027": "An open class on thinking freely about composition, improvisation and performance for musicians.", "musica-viva-2027": "A concert of original music, created and performed here at La Puerta Azul.", "sunset-set-2027": "Jazz at sunset, with dinner and concert facing Lake Chapala, at Letra CH.", "sebastian-dominguez-2027": "A three-course dinner and concert with the Sebastián Domínguez Quartet at 4to Sentido."}}
+TICKET_DESC = {"es": {"master-class-2027": "Una clase para músicos sobre pensar con libertad la composición y la interpretación.", "musica-viva-2027": "Un concierto de música original, creada y tocada aquí, en La Puerta Azul.", "sunset-set-2027": "Jazz al atardecer, con cena y concierto frente al lago, en Letra CH.", "sebastian-dominguez-2027": "Cena y concierto del Sebastián Domínguez Quartet en 4to Sentido."}, "en": {"master-class-2027": "An open class on thinking freely about composition, improvisation and performance for musicians.", "musica-viva-2027": "A concert of original music, created and performed here at La Puerta Azul.", "sunset-set-2027": "Jazz at sunset, with dinner and concert facing Lake Chapala, at Letra CH.", "sebastian-dominguez-2027": "Dinner and concert with the Sebastián Domínguez Quartet at 4to Sentido."}}
 
 def tickets_html(lang):
     T = TICKET_T[lang]; base = "/en" if lang == "en" else ""
@@ -1570,7 +1570,7 @@ def home():
  <a class="prog-link" href="/master-class-2027/"><div><b>Martes 19 de enero</b>Master Class «Armonía Modal» con Sebastián Domínguez · 4:00–6:00 pm · entrada libre</div><span class="prog-go">Ver actividad →</span></a>
  <a class="prog-link" href="/musica-viva-2027/"><div><b>Miércoles 20 de enero</b>Música Viva · 6:00 pm · La Puerta Azul</div><span class="prog-go">Ver actividad →</span></a>
  <a class="prog-link" href="/sunset-set-2027/"><div><b>Jueves 21 de enero</b>The Sunset Set · cena 5:00 pm · concierto 6:00 pm · Letra CH, San Juan Cosalá</div><span class="prog-go">Ver actividad →</span></a>
- <a class="prog-link" href="/sebastian-dominguez-2027/"><div><b>Viernes 22 de enero</b>Sebastián Domínguez Quartet · cena 5:00 pm · concierto 6:00 pm · 4to Sentido</div><span class="prog-go">Ver actividad →</span></a>
+ <a class="prog-link" href="/sebastian-dominguez-2027/"><div><b>Viernes 22 de enero</b>Sebastián Domínguez Quartet · cena 4:30 pm · concierto 5:30 pm · 4to Sentido</div><span class="prog-go">Ver actividad →</span></a>
 </div></section>
 {tickets_html("es")}
 <section class="wrap rv" style="padding-top:30px;padding-bottom:60px"><p class="kicker">Aliados y proyectos</p><h2>Quiénes nos acompañan</h2>
@@ -1608,7 +1608,7 @@ def home_en():
  <a class="prog-link" href="/en/master-class-2027/"><div><b>Tuesday, January 19Master Class «Armonía Modal» with Sebastián Domínguez · 4:00–6:00 pm · free entry</div><span class="prog-go">View event →</span></a>
  <a class="prog-link" href="/en/musica-viva-2027/"><div><b>Wednesday, January 20Música Viva · 6:00 pm · La Puerta Azul</div><span class="prog-go">View event →</span></a>
  <a class="prog-link" href="/en/sunset-set-2027/"><div><b>Thursday, January 21The Sunset Set · dinner 5:00 pm · concert 6:00 pm · Letra CH, San Juan Cosalá</div><span class="prog-go">View event →</span></a>
- <a class="prog-link" href="/en/sebastian-dominguez-2027/"><div><b>Friday, January 22Sebastián Domínguez Quartet · dinner 5:00 pm · concert 6:00 pm · 4to Sentido</div><span class="prog-go">View event →</span></a>
+ <a class="prog-link" href="/en/sebastian-dominguez-2027/"><div><b>Friday, January 22Sebastián Domínguez Quartet · dinner 4:30 pm · concert 5:30 pm · 4to Sentido</div><span class="prog-go">View event →</span></a>
 </div></section>
 {tickets_html("en")}
 <section class="wrap rv" style="padding-top:30px;padding-bottom:60px"><p class="kicker">Partners and projects</p><h2>Who supports us</h2>
