@@ -416,18 +416,14 @@ def _lang_switch_href(lang, path):
         return path.replace("/en/", "/", 1) if path.startswith("/en/") else path
     return "/en" + path if path.startswith("/") else path
 
-ACT_MENU_ES = ('<details class="act-menu"><summary>Actividades</summary><div>'
-    '<a href="/master-class-2027/">Master Class</a>'
-    '<a href="/musica-viva-2027/">Concierto Música Viva</a>'
-    '<a href="/sunset-set-2027/">Concierto The Sunset Set</a>'
-    '<a href="/sebastian-dominguez-2027/">Concierto Sebastián Domínguez</a>'
-    '</div></details>')
-ACT_MENU_EN = ('<details class="act-menu"><summary>Activities</summary><div>'
-    '<a href="/en/master-class-2027/">Master Class</a>'
-    '<a href="/en/musica-viva-2027/">Concert Música Viva</a>'
-    '<a href="/en/sunset-set-2027/">Concert The Sunset Set</a>'
-    '<a href="/en/sebastian-dominguez-2027/">Concert Sebastián Domínguez</a>'
-    '</div></details>')
+ACT_MENU_ES = ('<a href="/master-class-2027/">Master Class</a>'
+    '<a href="/musica-viva-2027/">Música Viva</a>'
+    '<a href="/sunset-set-2027/">The Sunset Set</a>'
+    '<a href="/sebastian-dominguez-2027/">Sebastián Domínguez</a>')
+ACT_MENU_EN = ('<a href="/en/master-class-2027/">Master Class</a>'
+    '<a href="/en/musica-viva-2027/">Música Viva</a>'
+    '<a href="/en/sunset-set-2027/">The Sunset Set</a>'
+    '<a href="/en/sebastian-dominguez-2027/">Sebastián Domínguez</a>')
 
 def nav(lang="es", cur=""):
     if lang == "en":
