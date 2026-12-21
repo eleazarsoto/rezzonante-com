@@ -452,6 +452,14 @@ footer{font-size:16px;line-height:1.9}
 .bp-conf-t{font-size:26px!important}
 .bp-conf-code{font-size:38px!important}
 .tb-sel{font-size:18px}
+/* Encuentro: video horizontal a lo ancho, datos debajo */
+.pz .pz-ed{grid-template-columns:1fr}
+.pz .pz-ed .ed-img{aspect-ratio:16/9;min-height:0;height:auto}
+.pz .pz-ed .ed-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pz .pz-ed .ed-txt{display:grid;grid-template-columns:1fr 1.15fr;column-gap:clamp(28px,5vw,64px);align-items:start}
+.pz .pz-ed .ed-txt>*{grid-column:1}
+.pz .pz-ed .ed-txt ul{grid-column:2;grid-row:1 / span 3;margin-top:6px}
+.pz .pz-ed .ed-txt .btn{grid-column:2;grid-row:4;justify-self:start}
 @media (max-width:760px){
  p,li{font-size:19px}
  .pz p:not(.kicker),.es p:not(.kicker){font-size:19px}
@@ -467,6 +475,7 @@ footer{font-size:16px;line-height:1.9}
  .bp .bp-help,.bp .bp-hint{font-size:18px!important}
  .bp .bp-price strong{font-size:48px}
  .bp .bp-row{flex-direction:column;gap:2px}
+ .pz .pz-ed .ed-txt{display:block}
 }
 </style></head><body>
 <a class="skip" href="#contenido">Skip to content</a>
