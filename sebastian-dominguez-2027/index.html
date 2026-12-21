@@ -128,12 +128,12 @@ ART_CSS_PLACEHOLDER
 .portrait{display:grid;grid-template-columns:minmax(200px,.8fr) 1.2fr;gap:clamp(20px,4vw,40px);align-items:center;margin-top:34px}
 .portrait img{width:100%;border-radius:18px;aspect-ratio:1/1;object-fit:cover;filter:grayscale(.15) contrast(1.05);transition:transform 1s ease}
 .portrait:hover img{transform:scale(1.03)}
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px;align-items:start}
-.team figure{position:relative;z-index:2;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px;align-items:stretch}
+.team figure{position:relative;z-index:2;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease}
 .team figure:hover{transform:translateY(-6px);box-shadow:0 22px 40px -26px rgba(0,0,0,.45)}
 .team img{width:100%;height:340px;object-fit:cover;object-position:center top;transition:transform 1s ease}
 .team figure:hover img{transform:scale(1.04)}
-.team figcaption{padding:14px 16px 18px;display:flex;flex-direction:column;gap:2px}
+.team figcaption{padding:14px 16px 18px;display:flex;flex-direction:column;gap:2px;flex:1}
 .team figcaption b{font-family:Georgia,serif;font-weight:400;font-size:20px}
 .team figcaption span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
 @media (max-width:820px){.portrait{grid-template-columns:1fr}}
@@ -315,8 +315,8 @@ h2.in::after{width:56px}
 @media (max-width:520px){.bp .bp-prices{grid-template-columns:1fr}}
 </style></head><body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="nav"><a class="brand" href="/">4º Encuentro · Ajijic 2027</a>
-<nav><a href="/#programa">Programa</a><details class="act-menu"><summary>Actividades</summary><div><a href="/master-class-2027/">Master Class</a><a href="/musica-viva-2027/">Concierto Música Viva</a><a href="/sunset-set-2027/">Concierto The Sunset Set</a><a href="/sebastian-dominguez-2027/">Concierto Sebastián Domínguez</a></div></details><a href="/producciones/">Producciones</a><a href="/estudio/">Estudio</a><a href="/#contacto">Contacto</a></nav><div class="lang-sw" role="group" aria-label="Idioma / Language"><a href="/sebastian-dominguez-2027/" hreflang="es" class=on>ES</a><a href="/en/sebastian-dominguez-2027/" hreflang="en">EN</a></div></header>
+<header class="nav"><span class="brand">4º Encuentro · Ajijic 2027</span>
+<div class="lang-sw" role="group" aria-label="Idioma / Language"><a href="/sebastian-dominguez-2027/" hreflang="es" class=on>ES</a><a href="/en/sebastian-dominguez-2027/" hreflang="en">EN</a></div></header>
 <main id="contenido">
 <style>.logos .logo-card .lg img{filter:brightness(0)}</style><style>.tmap{width:100%;max-width:440px;display:block;margin:10px 0 6px}.tmap .stg{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-dasharray:4 4}.tmap .stt{fill:currentColor;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}.tmap .tb{cursor:pointer;color:currentColor}.tmap .tb circle{fill:none;stroke:currentColor;stroke-width:1.6;transition:all .2s}.tmap .tb text{fill:currentColor;font-size:11px}.tmap .tb .tn{font-size:17px;font-family:Georgia,serif}.tmap .tb:hover circle,.tmap .tb:focus circle{fill:currentColor;fill-opacity:.15}.tmap .tb.on circle{fill:currentColor;fill-opacity:.9}.tmap .tb.on text{fill:var(--tb-on,#2A143F)}.tb-sel{margin:4px 0 0;font-weight:600}</style><style>.bp .bp-desc{font-size:20px;line-height:1.65}.bp .bp-row span{font-size:17px}.bp .bp-help,.bp .bp-hint{font-size:16px;opacity:1}.bp .bp-foot{font-size:15px;opacity:.95}.bp h2{font-size:28px}.bp .bp-field,.bp legend{font-size:17px}.bp .bp-price strong{font-size:44px}</style><main class="bp"><div class="bp-in">
  <p class="lc-word" style="margin:0 0 20px;line-height:1;color:#E6CCFA"><span style="font-family:Georgia,serif;font-style:italic;font-size:clamp(44px,7vw,76px)">4to</span> <span style="font-family:Georgia,serif;font-weight:700;letter-spacing:.14em;font-size:clamp(34px,5vw,56px);color:#F3E8FB">SENTIDO</span><span style="display:block;margin-top:8px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;opacity:.85;color:#F3E8FB">Restaurant · San Antonio Tlayacapan</span></p><p class="bp-eyebrow">4º Encuentro · Ajijic 2027</p>
@@ -350,7 +350,7 @@ h2.in::after{width:56px}
 <div class="bp-foot">
   Una producción de Rezzonante Producciones · 4º Encuentro Internacional de Músicos de Jazz 2027<br>
   <a href="mailto:rezzonante@gmail.com">rezzonante@gmail.com</a> · <a href="tel:+523351221400">33 51 22 14 00</a>
-  <br><a class="bp-back" href="/">← Volver al Encuentro · 19–22 enero 2027</a>
+  <br>
  </div>
 </div></main>
 </main>
