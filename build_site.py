@@ -1482,8 +1482,6 @@ def home_en():
  <div class="hero-img hero-scene">{scene("encuentro")}</div>
 </div></section>
 <div class="marquee"><div><a href="/en/master-class-2027/">Master Class</a> <span>✦</span> <a href="/en/musica-viva-2027/">Música Viva</a> <span>✦</span> <a href="/en/sunset-set-2027/">The Sunset Set</a> <span>✦</span> <a href="/en/sebastian-dominguez-2027/">Sebastián Domínguez Quartet</a> <span>✦</span> Recording Session <span>✦</span></div></div>
-<section class="wrap rv" aria-label="Figures"><div class="stats">
-<div><b>139</b><span>concerts produced</span></div><div><b>25+</b><span>years teaching music</span></div><div><b>16</b><span>countries on stage</span></div><div><b>6</b><span>seasons of El Lago Suena</span></div></div></section>
 <section id="quienes" class="wrap rv" style="padding-top:clamp(40px,6vw,70px);padding-bottom:10px"><p class="kicker">Lineup</p><h2>Who plays</h2>
 <div class="team">
  <figure><img src="/assets/photos/gilberto-rios.jpg" alt="Gilberto Ríos playing the double bass" loading="lazy" width="800" height="533"><figcaption><b>Gilberto Ríos</b><span>Double bass and electric bass</span></figcaption></figure>
