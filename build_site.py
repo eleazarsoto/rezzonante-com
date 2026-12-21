@@ -1090,7 +1090,7 @@ def buy_page(e):
                       + sebas_menu_html("https://wa.me/523351221400"))
     else:
         step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Registra tu boleto</h2></div>'
-                      + reg_form_html(e["slug"], "es", people=True, pay=True))
+                      + reg_form_html(e["slug"], "es", people=True, pay=True, folios=(e["slug"] == "musica-viva-2027")))
     body = f"""
 <main class="bp"><div class="bp-in">
  <p class="bp-eyebrow">{html.escape(P["kicker"])}</p>
@@ -1231,7 +1231,7 @@ def buy_page_en(e):
                       + sebas_menu_html("https://wa.me/523351221400"))
     else:
         step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Register your ticket</h2></div>'
-                      + reg_form_html(e["slug"], "en", people=True, pay=True))
+                      + reg_form_html(e["slug"], "en", people=True, pay=True, folios=(e["slug"] == "musica-viva-2027")))
     body = f"""
 <main class="bp"><div class="bp-in">
  <p class="bp-eyebrow">{html.escape(E["kicker"])}</p>
