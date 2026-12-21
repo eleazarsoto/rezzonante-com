@@ -1802,7 +1802,7 @@ PROD2_CSS = """
 .pz-gal figure:hover img{transform:scale(1.04)}
 .pz-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:13px;color:#FAF8F2;background:linear-gradient(transparent,rgba(15,14,12,.9))}
 .pz-gal .g1{grid-column:span 4;grid-row:span 2}.pz-gal .g2{grid-column:span 2;grid-row:span 2}
-.pz-gal .g3{grid-column:span 2;grid-row:span 2}.pz-gal .g4{grid-column:span 2;grid-row:span 2}.pz-gal .g5{grid-column:span 2;grid-row:span 2}
+.pz-gal .g6{grid-column:1/-1;grid-row:span 3}.pz-gal .g6 img{object-position:50% 70%}.pz-gal .g3{grid-column:span 2;grid-row:span 2}.pz-gal .g4{grid-column:span 2;grid-row:span 2}.pz-gal .g5{grid-column:span 2;grid-row:span 2}
 .pz-fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px}
 .pz-card{display:flex;flex-direction:column;gap:10px;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--card,#fff)}
 .pz-card .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700}
@@ -1829,7 +1829,7 @@ PROD2_CSS = """
 .pz-end h2{color:#0F0E0C;max-width:16ch}.pz-end h2::after{background:#0F0E0C}.pz-end a{color:#0F0E0C}.pz-end .btn{background:#0F0E0C;color:#F3ECDF}
 @media (max-width:860px){.pz-stats{grid-template-columns:1fr 1fr}.pz-stats>div:nth-child(2){border-right:0}.pz-stats>div{padding-left:0}
 .pz-intro,.pz-ed,.pz-club,.pz-tiers{grid-template-columns:1fr}.pz-ed .ed-img,.pz-club .ci{min-height:240px}
-.pz-gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.pz-gal .g1{grid-column:span 2}.pz-gal .g2,.pz-gal .g3,.pz-gal .g4,.pz-gal .g5{grid-column:span 1;grid-row:span 1}}
+.pz-gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.pz-gal .g1,.pz-gal .g6{grid-column:span 2}.pz-gal .g2,.pz-gal .g3,.pz-gal .g4,.pz-gal .g5{grid-column:span 1;grid-row:span 1}}
 .pz-quote p{color:#0F0E0C}.pz-led .ed-row h3,.pz-led .ed-row .n{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-variation-settings:"wdth" 82;letter-spacing:-.02em}.pz-led .ed-row .n{color:var(--acc);font-size:44px}
 """
 
@@ -1934,6 +1934,7 @@ def prod_body(lang):
         ("g3", "speakeasy-vol2.webp", L("Lakeside Speakeasy Vol. 2, en Garden of Dreams", "Lakeside Speakeasy Vol. 2, at Garden of Dreams")),
         ("g4", "bateria-publico.webp", L("Ciclo Internacional de Jazz El Lago Suena, Ajijic", "El Lago Suena International Jazz Cycle, Ajijic")),
         ("g5", "publico.webp", L("La gente de la Ribera, la otra mitad de cada concierto", "The people of Lakeside, the other half of every concert")),
+        ("g6", "publico-jardin.webp", L("Una tarde de concierto en el jardín: la Ribera escucha", "An afternoon concert in the garden: Lakeside listens")),
     ]
     def rv(src, poster, kicker, text):
         on = L("Escuchar con sonido", "Play with sound"); off = L("Silenciar", "Mute")
@@ -1944,7 +1945,7 @@ def prod_body(lang):
         rv("speakeasy-comunidad.mp4", "speakeasy-comunidad.jpg", "Lakeside Speakeasy", L("Así se vive una noche de Speakeasy", "This is what a Speakeasy night feels like")),
         rv("speakeasy-vol3.mp4", "speakeasy-vol3.jpg", "Speakeasy Vol. 3", L("Con la música de Luis Shatter", "With the music of Luis Shatter")),
         rv("lago-suena-vol5.mp4", "lago-suena-vol5.jpg", "El Lago Suena Vol. 5", L("En La Puerta Azul, Ajijic", "At La Puerta Azul, Ajijic")),
-        rv("noche-concierto.mp4", "noche-concierto.jpg", L("En vivo", "Live"), L("Una noche de música bajo los árboles", "A night of music under the trees")),
+        rv("instante-azul.mp4", "instante-azul.jpg", "El Instante Azul", L("Sesión de grabación del álbum colectivo", "Recording session of the collective album")),
     ])
     gl = "".join(f'<figure class="{c}"><img src="{P}{f}" alt="{t}" loading="lazy"><figcaption>{t}</figcaption></figure>' for c, f, t in gal)
     fmts = [
