@@ -915,7 +915,7 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
             else f"Hi, I would like to join the waitlist for {WAIT_TITLE[slug]}. We are {{n}} person(s). ") if waitlist else O["head"]
     cfg = dict(code=EVENT_CODE[slug], ev=slug, idioma=lang, dish=bool(dishes_html), pay=pay,
                estado=("Lista de espera" if waitlist else "Pendiente de confirmar"),
-               wa="https://wa.me/523351221400", head=head, tail=("" if waitlist else O["tail"]), name=U["name_lbl"], folio=U["folio_lbl"], perdish=bool(perdish and dishes_html), folios=bool(folios),
+               wa="https://wa.me/523351221400", head=head, tail=("" if waitlist else O["tail"]), name=U["name_lbl"], folio=U["folio_lbl"], perdish=bool(perdish and dishes_html), folios=False,
                folioTxt=("Boleto " if lang == "es" else "Ticket "), errFolio=("Escribe un folio válido del 001 al 200 para cada boleto, sin repetir." if lang == "es" else "Enter a valid ticket number from 001 to 200 for each ticket, without repeats."),
                dishTxt=U["dish_lbl"], table=(("Mesa elegida: " if lang == "es" else "Chosen table: ") if slug == "sebastian-dominguez-2027" else U["table_lbl"]), payTxt=U["pay_lbl"], sending=U["sending"],
                errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"], errMail=("Escribe un correo electrónico válido." if lang == "es" else "Enter a valid email address."))
@@ -926,20 +926,9 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
     if folios:
         em_lbl, em_ph = ("Correo electrónico", "tu@correo.com") if lang == "es" else ("Email", "you@email.com")
         parts.append(f'<fieldset><label class="bp-field">{em_lbl}<input name="correo" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="{em_ph}"></label></fieldset>')
-    if perdish or folios:
-        if lang == "es":
-            persona, dish_lbl, folio_lbl, folio_ph = "Persona", U["dish"], "Folio de tu boleto", "001 – 200"
-        else:
-            persona, dish_lbl, folio_lbl, folio_ph = "Guest", U["dish"], "Your ticket number", "001 – 200"
-        tpl = ""
-        if folios:
-            tpl += f'<label class="bp-field">{folio_lbl}<input name="folio" type="text" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="{folio_ph}"></label>'
-        if perdish and dishes_html:
-            tpl += dishes_html
-        if not (perdish and dishes_html):
-            persona = "Boleto" if lang == "es" else "Ticket"
-            dish_lbl = folio_lbl
-        parts.append(f'<div class="bp-perdish" data-persona="{persona}" data-dish-label="{html.escape(dish_lbl)}"><template class="bp-dtpl">{tpl}</template><div class="bp-slots"></div></div>')
+    if perdish and dishes_html:
+        persona, dish_lbl = ("Persona", U["dish"]) if lang == "es" else ("Guest", U["dish"])
+        parts.append(f'<div class="bp-perdish" data-persona="{persona}" data-dish-label="{html.escape(dish_lbl)}"><template class="bp-dtpl">{dishes_html}</template><div class="bp-slots"></div></div>')
     elif dishes_html:
         parts.append(f'<fieldset><legend>{U["dish"]}</legend>{dishes_html}</fieldset>')
     if table and slug == "sebastian-dominguez-2027":
