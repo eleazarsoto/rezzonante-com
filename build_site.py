@@ -193,6 +193,8 @@ THEMES = {
  # Música Viva: turquesa profundo + durazno (paleta del kit)
  "musica": dict(bg="#0E2F36", ink="#F4F0E6", acc="#F6A56A", accTxt="#0E2F36", nav="#0A2228", navtxt="#F4F0E6", card="#163E47", line="#24535D"),
  # Master Class: papel crema + ciruela y rosa (paleta del kit)
+ "producciones": dict(bg="#0F0E0C", ink="#F3ECDF", acc="#F2A93B", accTxt="#0F0E0C", nav="#0F0E0C", navtxt="#F3ECDF", card="#1A1814", line="rgba(243,236,223,.14)"),
+ "estudio": dict(bg="#F6EEDF", ink="#2B1E16", acc="#C96A2B", accTxt="#FFF8EE", nav="#F6EEDF", navtxt="#2B1E16", card="#FFF9F0", line="rgba(43,30,22,.16)"),
  "master": dict(bg="#F4EDE0", ink="#3A2A4A", acc="#9C4A66", accTxt="#FFFFFF", nav="#3A2A4A", navtxt="#F4EDE0", card="#FFFFFF", line="#DCCFD6"),
 }
 
@@ -1766,69 +1768,127 @@ def _ed_wa(lang):
     return "https://wa.me/523351221400"
 
 PROD2_CSS = """
-.pz{--pz-ink:#262B80;--pz-gold:#E7B65C}
-.pz-hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#FAF8F2;overflow:hidden;background:#11143d}
+.pz{--pz-ink:#1A1814;--pz-gold:#F2A93B}
+.pz-hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#FAF8F2;overflow:hidden;background:#0F0E0C}
 .pz-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;filter:saturate(1.05) contrast(1.05)}
-.pz-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,20,61,.25) 0%,rgba(17,20,61,.35) 40%,rgba(17,20,61,.92) 100%)}
+.pz-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,12,.35) 0%,rgba(15,14,12,.45) 45%,rgba(15,14,12,.96) 100%)}
 .pz-hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(40px,7vw,80px)}
 .pz-hero .kicker{color:var(--pz-gold)}
-.pz-hero h1{font-size:clamp(46px,8vw,104px);line-height:.98;max-width:13ch;margin:14px 0 20px;color:#FAF8F2}
+.pz-hero h1{font-size:clamp(54px,9vw,128px);line-height:.92;max-width:12ch;font-weight:800;margin:14px 0 20px;color:#FAF8F2}
 .pz-hero p.lead{font-size:clamp(17px,1.9vw,21px);max-width:54ch;opacity:.95}
-.pz-hero .btn{background:#FAF8F2;color:var(--pz-ink)}.pz-hero .btn.ghost{background:transparent;color:#FAF8F2;border-color:rgba(250,248,242,.7)}
+.pz-hero .btn{background:var(--acc);color:#0F0E0C}.pz-hero .btn.ghost{background:transparent;color:#FAF8F2;border-color:rgba(250,248,242,.7)}
 .pz-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .pz-stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
 .pz-stats>div{padding:30px 20px 26px 0;border-right:1px solid var(--line)}.pz-stats>div:last-child{border-right:0}
-.pz-stats b{display:block;font-family:Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(40px,5.4vw,68px);line-height:1;color:var(--ink)}
+.pz-stats b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-variation-settings:"wdth" 80;letter-spacing:-.03em;font-size:clamp(48px,6.4vw,84px);line-height:1;color:var(--acc)}
 .pz-stats span{display:block;margin-top:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
 .pz-sec{padding:clamp(56px,8vw,104px) 0 0}
 .pz-sec>.wrap>h2{max-width:22ch}
 .pz-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:end}
 .pz-intro p{opacity:.9}
-.pz-ed{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:22px;overflow:hidden;background:var(--pz-ink);color:#FAF8F2;margin-top:28px}
+.pz-ed{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border-radius:22px;overflow:hidden;background:var(--pz-ink);border:1px solid var(--line);color:#FAF8F2;margin-top:28px}
 .pz-ed .ed-img{position:relative;min-height:340px}.pz-ed .ed-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pz-ed .ed-txt{padding:clamp(28px,4vw,48px)}
-.pz-ed .num{font-family:Georgia,serif;font-style:italic;font-size:clamp(64px,8vw,110px);line-height:.9;color:var(--pz-gold)}
-.pz-ed h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.1;margin:8px 0 14px}
+.pz-ed .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-variation-settings:"wdth" 75;letter-spacing:-.04em;font-size:clamp(84px,10vw,140px);line-height:.85;color:var(--pz-gold)}
+.pz-ed h3{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:8px 0 14px}
 .pz-ed ul{list-style:none;margin:18px 0 26px;border-top:1px solid rgba(250,248,242,.25)}
 .pz-ed li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(250,248,242,.25);font-size:15px}
 .pz-ed li b{letter-spacing:.12em;font-size:12px;text-transform:uppercase;color:var(--pz-gold);padding-top:3px}
 .pz-ed li a{color:#FAF8F2}
-.pz-ed .btn{background:#FAF8F2;color:var(--pz-ink)}
+.pz-ed .btn{background:var(--acc);color:#0F0E0C}
 .pz-gal{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(120px,14vw,190px);gap:12px;margin-top:30px}
-.pz-gal figure{position:relative;overflow:hidden;border-radius:14px;margin:0;background:#11143d}
+.pz-gal figure{position:relative;overflow:hidden;border-radius:14px;margin:0;background:#0F0E0C}
 .pz-gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
 .pz-gal figure:hover img{transform:scale(1.04)}
-.pz-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:13px;color:#FAF8F2;background:linear-gradient(transparent,rgba(17,20,61,.85))}
+.pz-gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:13px;color:#FAF8F2;background:linear-gradient(transparent,rgba(15,14,12,.9))}
 .pz-gal .g1{grid-column:span 4;grid-row:span 2}.pz-gal .g2{grid-column:span 2;grid-row:span 2}
 .pz-gal .g3{grid-column:span 2;grid-row:span 2}.pz-gal .g4{grid-column:span 2;grid-row:span 2}.pz-gal .g5{grid-column:span 2;grid-row:span 2}
 .pz-fmt{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px}
 .pz-card{display:flex;flex-direction:column;gap:10px;padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--card,#fff)}
 .pz-card .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700}
-.pz-card h3{font-family:Georgia,serif;font-weight:400;font-size:26px;line-height:1.1}
+.pz-card h3{font-size:28px;line-height:1}
 .pz-card p{font-size:16px;opacity:.88;margin:0}
 .pz-card .more{margin-top:auto;padding-top:8px;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-.pz-card .logo{height:54px;width:auto;object-fit:contain;object-position:left;margin-bottom:6px}
-.pz-quote{margin:clamp(56px,8vw,104px) 0 0;padding:clamp(40px,6vw,72px) 0;background:var(--pz-ink);color:#FAF8F2;text-align:center}
-.pz-quote blockquote{font-family:Georgia,serif;font-style:italic;font-size:clamp(28px,4vw,48px);line-height:1.2;max-width:24ch;margin:0 auto}
+.pz-card .logo{height:54px;width:auto;object-fit:contain;object-position:left;margin-bottom:6px;filter:invert(1)}
+.pz-quote{margin:clamp(56px,8vw,104px) 0 0;padding:clamp(48px,7vw,96px) 0;background:var(--acc);color:#0F0E0C;text-align:center}
+.pz-quote blockquote{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:clamp(40px,6.4vw,88px);line-height:1;max-width:18ch;margin:0 auto;letter-spacing:-.01em}
 .pz-quote p{margin:18px auto 0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.8;max-width:none}
 .pz-led .ed-row h3{font-size:22px}
 .pz-build{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
 .pz-build .pz-card{background:transparent}
 .pz-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
 .pz-tiers .pz-card ul{padding-left:18px;margin:6px 0 0;font-size:15px}.pz-tiers .pz-card li{margin:5px 0}
-.pz-tiers .pz-card.hl{background:var(--pz-ink);color:#FAF8F2;border-color:var(--pz-ink)}.pz-tiers .pz-card.hl .tag{color:var(--pz-gold)}
+.pz-tiers .pz-card.hl{background:var(--acc);color:#0F0E0C;border-color:var(--acc)}.pz-tiers .pz-card.hl .tag{color:#0F0E0C}
 .pz-allies{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .pz-allies span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
 .pz-club{display:grid;grid-template-columns:1fr 1.1fr;gap:0;border-radius:22px;overflow:hidden;margin-top:30px;border:1px solid var(--line);background:var(--card,#fff)}
 .pz-club .ci{position:relative;min-height:320px}.pz-club .ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pz-club .ct{padding:clamp(28px,4vw,48px)}
 .pz-club ul{padding-left:18px;margin:12px 0 22px}.pz-club li{margin:6px 0}
-.pz-end{margin:clamp(56px,8vw,104px) 0 60px;padding:clamp(30px,5vw,56px);border-radius:22px;background:var(--pz-ink);color:#FAF8F2}
-.pz-end h2{color:#FAF8F2;max-width:20ch}.pz-end a{color:#FAF8F2}.pz-end .btn{background:#FAF8F2;color:var(--pz-ink)}
+.pz-end{margin:clamp(56px,8vw,104px) 0 60px;padding:clamp(34px,6vw,72px);border-radius:22px;background:var(--acc);color:#0F0E0C}
+.pz-end h2{color:#0F0E0C;max-width:16ch}.pz-end h2::after{background:#0F0E0C}.pz-end a{color:#0F0E0C}.pz-end .btn{background:#0F0E0C;color:#F3ECDF}
 @media (max-width:860px){.pz-stats{grid-template-columns:1fr 1fr}.pz-stats>div:nth-child(2){border-right:0}.pz-stats>div{padding-left:0}
 .pz-intro,.pz-ed,.pz-club,.pz-tiers{grid-template-columns:1fr}.pz-ed .ed-img,.pz-club .ci{min-height:240px}
 .pz-gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.pz-gal .g1{grid-column:span 2}.pz-gal .g2,.pz-gal .g3,.pz-gal .g4,.pz-gal .g5{grid-column:span 1;grid-row:span 1}}
+.pz-quote p{color:#0F0E0C}.pz-led .ed-row h3,.pz-led .ed-row .n{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-variation-settings:"wdth" 82;letter-spacing:-.02em}.pz-led .ed-row .n{color:var(--acc);font-size:44px}
 """
+
+FONTS_FACE = """
+@font-face{font-family:"Bricolage Grotesque";src:url(/assets/fonts/BricolageGrotesque.woff2) format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(/assets/fonts/InstrumentSans.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/InstrumentSerif-Regular.woff2) format("woff2");font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/InstrumentSerif-Italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(/assets/fonts/Fraunces.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(/assets/fonts/Fraunces-Italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Figtree";src:url(/assets/fonts/Figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+"""
+
+PROD_TYPE = """
+body{font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.pz h3{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-style:normal;font-weight:700;font-variation-settings:"wdth" 82,"opsz" 60;letter-spacing:-.025em;line-height:.98}
+h2{font-size:clamp(34px,5vw,64px)}
+.js h2.in{letter-spacing:-.025em}
+.pz em,.pz .it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--acc)}
+.kicker{font-family:"Instrument Sans",sans-serif;font-weight:600;letter-spacing:.24em}
+.nav{border-bottom:1px solid rgba(243,236,223,.12)}
+.nav .brand img{height:30px;width:auto;filter:invert(1);display:block}
+footer{border-top:1px solid rgba(243,236,223,.12);letter-spacing:.06em}
+"""
+
+EST_TYPE = """
+body{font-family:"Figtree","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 96;letter-spacing:-.02em;line-height:1}
+h1{font-weight:600}
+.es h1 em,.es h2 em{font-style:italic;font-weight:400;color:var(--t)}
+.kicker{font-family:"Figtree",sans-serif;font-weight:700;letter-spacing:.2em}
+.nav{border-bottom:1.5px solid rgba(43,30,22,.16)}
+.nav .brand img{height:30px;width:auto;display:block}
+.nav nav a:hover{color:#C96A2B}
+.lang-sw a{border-color:rgba(43,30,22,.35)}.lang-sw a.on{background:rgba(201,106,43,.15)}
+footer{background:#2B1E16;color:#F6EEDF}footer a{color:#F6EEDF}
+"""
+
+def rebrand(text, kind, lang):
+    es = lang == "es"
+    b = "" if es else "/en"
+    logo = {"prod": ("/assets/site/rz-producciones.png" if es else "/assets/site/rz-production.png", "Rezzonante Producciones" if es else "Rezzonante Production", f"{b}/producciones/"),
+            "est": ("/assets/site/rz-estudio.png" if es else "/assets/site/rz-studio.png", "Rezzonante Estudio" if es else "Rezzonante Studio", f"{b}/estudio/")}[kind]
+    text = re.sub(r'<a class="brand" href="[^"]*">.*?</a>', f'<a class="brand" href="{logo[2]}"><img src="{logo[0]}" alt="{logo[1]}"></a>', text, count=1, flags=re.S)
+    links = (f'<a href="{b}/">' + ("Encuentro 2027" if es else "Encounter 2027") + '</a>'
+             f'<a href="{b}/producciones/">' + ("Producciones" if es else "Productions") + '</a>'
+             f'<a href="{b}/estudio/">' + ("Estudio" if es else "Studio") + '</a>'
+             '<a href="#contacto">' + ("Contacto" if es else "Contact") + '</a>')
+    text = re.sub(r'<nav>.*?</nav>', f'<nav>{links}</nav>', text, count=1, flags=re.S)
+    if kind == "prod":
+        top = "REZZONANTE PRODUCCIONES · RIBERA DE CHAPALA · DESDE 2017" if es else "REZZONANTE PRODUCCIONES · LAKE CHAPALA · SINCE 2017"
+    else:
+        top = "REZZONANTE ESTUDIO · CLASES Y TALLERES · AJIJIC, JALISCO" if es else "REZZONANTE STUDIO · LESSONS AND WORKSHOPS · AJIJIC, JALISCO"
+    priv = "Aviso de privacidad" if es else "Privacy notice"
+    ft = (f'<footer id="contacto">{top}<br><a href="https://wa.me/523351221400">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com · '
+          f'<a href="https://www.instagram.com/rezzonante">Instagram</a> · <a href="https://www.facebook.com/rezzonantemusic">Facebook</a> · <a href="{b}/aviso-de-privacidad/">{priv}</a></footer>')
+    text = re.sub(r'<footer id="contacto">.*?</footer>', ft, text, count=1, flags=re.S)
+    return text
+
 
 def prod_body(lang):
     es = lang == "es"
@@ -1925,7 +1985,7 @@ def prod_body(lang):
  <div class="wrap">
   <img src="{L('/assets/site/rz-producciones.png', '/assets/site/rz-production.png')}" alt="Rezzonante {L('Producciones', 'Production')}" style="height:clamp(44px,5vw,62px);width:auto;filter:invert(1);margin-bottom:22px">
   <p class="kicker">{L('Ribera de Chapala, desde 2017', 'Lake Chapala, since 2017')}</p>
-  <h1>{L('La música se vive en comunidad.', 'Music is meant to be lived together.')}</h1>
+  <h1>{L('La música se vive <em>en comunidad.</em>', 'Music is meant to be <em>lived together.</em>')}</h1>
   <p class="lead">{L('Desde 2017 creamos noches donde músicos de México y de otros 16 países se encuentran con la gente de la Ribera. Conciertos, festivales y encuentros hechos para compartir.', 'Since 2017 we have created nights where musicians from Mexico and 16 other countries meet the people of Lakeside. Concerts, festivals and gatherings made to be shared.')}</p>
   <div class="pz-ctas"><a class="btn" href="#encuentro">{L('Ver el 4º Encuentro', 'See the 4th Encounter')} →</a><a class="btn ghost" href="#comunidad">{L('Súmate a la comunidad', 'Join the community')}</a></div>
  </div>
@@ -1934,7 +1994,7 @@ def prod_body(lang):
 
 <section class="pz-sec" id="encuentro"><div class="wrap">
  <div class="pz-intro">
-  <div><p class="kicker">{L('Lo que viene', 'Coming up')}</p><h2>{L('Cuatro días de música original en la Ribera.', 'Four days of original music at Lakeside.')}</h2></div>
+  <div><p class="kicker">{L('Lo que viene', 'Coming up')}</p><h2>{L('Cuatro días de <em>música original</em> en la Ribera.', 'Four days of <em>original music</em> at Lakeside.')}</h2></div>
   <p>{L('Del 19 al 22 de enero de 2027, cuatro músicos de Costa Rica y México viven, crean y tocan en Ajijic. Cada noche tiene su propio lugar y su propia personalidad.', 'From January 19 to 22, 2027, four musicians from Costa Rica and Mexico live, create and play in Ajijic. Each night has its own venue and its own personality.')}</p>
  </div>
  <div class="pz-ed">
@@ -1951,7 +2011,7 @@ def prod_body(lang):
 
 <section class="pz-sec"><div class="wrap">
  <p class="kicker">{L('Así se vive', 'How it feels')}</p>
- <h2>{L('Cada concierto lo hacen dos: quienes tocan y quienes escuchan.', 'Every concert is made by two: those who play and those who listen.')}</h2>
+ <h2>{L('Cada concierto lo hacen dos: <em>quienes tocan y quienes escuchan.</em>', 'Every concert is made by two: <em>those who play and those who listen.</em>')}</h2>
  <div class="pz-gal">{gl}</div>
 </div></section>
 
@@ -1981,7 +2041,7 @@ def prod_body(lang):
 
 <section class="pz-sec" id="aliados"><div class="wrap">
  <p class="kicker">{L('Aliados', 'Partners')}</p>
- <h2>{L('Ningún concierto se hace solo.', 'No concert happens alone.')}</h2>
+ <h2>{L('Ningún concierto se hace <em>solo.</em>', 'No concert happens <em>alone.</em>')}</h2>
  <p>{L('Negocios, instituciones y causas de la Ribera hacen posible cada noche. Si quieres sumarte, hay un lugar para ti.', 'Businesses, institutions and causes from Lakeside make every night possible. If you want to join, there is a place for you.')}</p>
  <div class="pz-tiers">{tc}</div>
  <p style="margin-top:22px"><a class="btn wa-collab" href="https://wa.me/523351221400">{L('Quiero ser aliado', 'I want to be a partner')} →</a></p>
@@ -1994,7 +2054,7 @@ def prod_body(lang):
   <div class="ci"><img src="{P}publico.webp" alt="{L('Público disfrutando un concierto', 'Audience enjoying a concert')}" loading="lazy"></div>
   <div class="ct">
    <p class="kicker">Ajijic Jazz Club</p>
-   <h2 style="font-size:clamp(28px,3.6vw,44px)">{L('Una comunidad para vivir el jazz, no solo escucharlo.', 'A community to live jazz, not just listen to it.')}</h2>
+   <h2 style="font-size:clamp(28px,3.6vw,44px)">{L('Una comunidad para <em>vivir</em> el jazz, no solo escucharlo.', 'A community to <em>live</em> jazz, not just listen to it.')}</h2>
    <p>{L('Es nuestro grupo de WhatsApp: ahí nos encontramos quienes queremos la música cerca.', "It's our WhatsApp group, where everyone who wants music close by finds each other.")}</p>
    <ul>{ci}</ul>
    <a class="btn wa-general" href="https://wa.me/523351221400">{L('Unirme a la comunidad', 'Join the community')} →</a>
@@ -2014,7 +2074,7 @@ def prod_page(lang):
     title = "Producciones · Rezzonante" if es else "Productions · Rezzonante"
     desc = ("Conciertos, festivales y encuentros de jazz en la Ribera de Chapala desde 2017: El Lago Suena, Lakeside Speakeasy y el Encuentro Internacional de Músicos de Jazz." if es
             else "Jazz concerts, festivals and gatherings at Lake Chapala since 2017: El Lago Suena, Lakeside Speakeasy and the International Jazz Musicians' Encounter.")
-    return page(title, "encuentro", prod_body(lang), extra=PROD_CSS + PROD2_CSS, desc=desc, image="/assets/producciones/bateria-publico.webp", lang=lang, cur=("/producciones/" if es else "/en/producciones/"))
+    return rebrand(page(title, "producciones", prod_body(lang), extra=FONTS_FACE + PROD_CSS + PROD2_CSS + PROD_TYPE, desc=desc, image="/assets/producciones/bateria-publico.webp", lang=lang, cur=("/producciones/" if es else "/en/producciones/")), "prod", lang)
 
 EST_CSS = """
 .es{--t:#C96A2B;--tq:#0E9594;--cr:#F6EEDF;--dk:#2B1E16;--acc:#C96A2B;--line:rgba(43,30,22,.18)}
@@ -2038,21 +2098,21 @@ body:has(.es){background:#F6EEDF}
 @media (prefers-reduced-motion:reduce){.es-pulse circle.r{animation:none;opacity:.35}}
 .es-inst{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--dk);border-bottom:1.5px solid var(--dk)}
 .es-inst>div{padding:26px 22px 24px 0;border-right:1px solid rgba(43,30,22,.25)}.es-inst>div:last-child{border-right:0}
-.es-inst b{display:block;font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1}
+.es-inst b{display:block;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(30px,3.6vw,46px);line-height:1}
 .es-inst span{display:block;margin-top:10px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tq);font-weight:700}
 .es-sec{padding:clamp(56px,8vw,100px) 0 0}
 .es-sec h2{max-width:22ch}
 .es-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;counter-reset:st}
 .es-steps>div{position:relative;padding:26px 22px 8px 0;border-top:3px solid var(--t)}
 .es-steps>div:nth-child(2){border-color:#D98A54}.es-steps>div:nth-child(3){border-color:#3BA8A2}.es-steps>div:nth-child(4){border-color:var(--tq)}
-.es-steps .n{font-family:Georgia,serif;font-style:italic;font-size:44px;line-height:1;color:var(--t)}
+.es-steps .n{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:44px;line-height:1;color:var(--t)}
 .es-steps>div:nth-child(n+3) .n{color:var(--tq)}
-.es-steps h3{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:10px 0 8px}
+.es-steps h3{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:24px;margin:10px 0 8px}
 .es-steps p{font-size:16px;opacity:.85;padding-right:12px}
 .es-progs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
 .es-card{display:flex;flex-direction:column;gap:10px;padding:30px;border-radius:20px;background:#FFF9F0;border:1px solid rgba(43,30,22,.12)}
 .es-card .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--tq)}
-.es-card h3{font-family:Georgia,serif;font-weight:400;font-size:28px;line-height:1.05}
+.es-card h3{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:28px;line-height:1.05}
 .es-card p{font-size:16px;opacity:.88;margin:0}
 .es-card ul{padding-left:18px;margin:4px 0 0;font-size:15px}.es-card li{margin:4px 0}
 .es-card .more{margin-top:auto;padding-top:10px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px;color:var(--t)}
@@ -2062,13 +2122,13 @@ body:has(.es){background:#F6EEDF}
 .es-band h2,.es-band h3{color:var(--cr)}.es-band .kicker{color:#F0A46E}
 .es-band .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:start}
 .es-band .item{padding:20px 0;border-top:1px solid rgba(246,238,223,.22)}
-.es-band .item h3{font-family:Georgia,serif;font-weight:400;font-size:24px;margin-bottom:6px}
+.es-band .item h3{font-family:"Fraunces",Georgia,serif;font-weight:400;font-size:24px;margin-bottom:6px}
 .es-band .item p{opacity:.85;font-size:16px}
 .es-band a.more{color:#F0A46E;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .es-band .btn{background:var(--cr);color:var(--dk)}
 .es-faq{margin-top:26px;border-top:1.5px solid var(--dk)}
 .es-faq details{border-bottom:1px solid rgba(43,30,22,.2);padding:18px 0}
-.es-faq summary{cursor:pointer;font-family:Georgia,serif;font-size:22px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.es-faq summary{cursor:pointer;font-family:"Fraunces",Georgia,serif;font-size:22px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .es-faq summary::-webkit-details-marker{display:none}.es-faq summary::after{content:"+";color:var(--t);font-size:26px;line-height:1}
 .es-faq details[open] summary::after{content:"–"}
 .es-faq p{margin-top:10px;opacity:.88}
@@ -2174,7 +2234,7 @@ def estudio_body(lang):
 
 <section class="es-sec"><div class="wrap">
  <p class="kicker">{L('Programas', 'Programs')}</p>
- <h2>{L('Elige por dónde empezar.', 'Choose where to begin.')}</h2>
+ <h2>{L('Elige por dónde <em>empezar.</em>', 'Choose where to <em>begin.</em>')}</h2>
  <div class="es-progs">{progs}</div>
 </div></section>
 
@@ -2253,7 +2313,7 @@ def estudio_page(lang):
     title = "Estudio · Rezzonante" if es else "Studio · Rezzonante"
     desc = ("Clases de guitarra, piano y saxofón en Ajijic, talleres para adultos y producción de audio. Más de 25 años enseñando música." if es
             else "Guitar, piano and saxophone lessons in Ajijic, adult workshops and audio production. More than 25 years teaching music.")
-    return page(title, "encuentro", estudio_body(lang), extra=PROD_CSS + EST_CSS, desc=desc, image="/assets/site/rz-estudio.png", lang=lang, cur=("/estudio/" if es else "/en/estudio/"))
+    return rebrand(page(title, "estudio", estudio_body(lang), extra=FONTS_FACE + PROD_CSS + EST_CSS + EST_TYPE, desc=desc, image="/assets/site/rz-estudio.png", lang=lang, cur=("/estudio/" if es else "/en/estudio/")), "est", lang)
 
 
 def write(path, text):
