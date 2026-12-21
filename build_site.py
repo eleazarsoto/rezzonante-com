@@ -904,6 +904,11 @@ TABLE_CSS = ("<style>.tmap{width:100%;max-width:440px;display:block;margin:10px 
              ".tmap .tb.on circle{fill:currentColor;fill-opacity:.9}.tmap .tb.on text{fill:var(--tb-on,#2A143F)}"
              ".tb-sel{margin:4px 0 0;font-weight:600}</style>")
 
+NOTICE_TXT = {
+    "es": "Recibirás tu boleto digital con su folio y código QR en el correo que escribas, una vez confirmado tu pago. Revisa también tu carpeta de spam.",
+    "en": "You will receive your digital ticket with its ticket number and QR code at the email you enter, once your payment is confirmed. Please also check your spam folder.",
+}
+
 def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, free=False, hidden=False, waitlist=False, perdish=False, folios=False):
     U = UI_TXT[lang]; O = ORDER_TXT[slug][lang]
     head = (f"Hola, quiero anotarme en la lista de espera de {WAIT_TITLE[slug]}. Somos {{n}} persona(s). " if lang == "es"
@@ -913,11 +918,14 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
                wa="https://wa.me/523351221400", head=head, tail=("" if waitlist else O["tail"]), name=U["name_lbl"], folio=U["folio_lbl"], perdish=bool(perdish and dishes_html), folios=bool(folios),
                folioTxt=("Boleto " if lang == "es" else "Ticket "), errFolio=("Escribe un folio válido del 001 al 200 para cada boleto, sin repetir." if lang == "es" else "Enter a valid ticket number from 001 to 200 for each ticket, without repeats."),
                dishTxt=U["dish_lbl"], table=(("Mesa elegida: " if lang == "es" else "Chosen table: ") if slug == "sebastian-dominguez-2027" else U["table_lbl"]), payTxt=U["pay_lbl"], sending=U["sending"],
-               errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"])
+               errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"], errMail=("Escribe un correo electrónico válido." if lang == "es" else "Enter a valid email address."))
     cfg_attr = html.escape(json.dumps(cfg, ensure_ascii=False), quote=True)
     parts = [f'<fieldset><label class="bp-field">{U["name"]}<input name="nombre" type="text" maxlength="80" autocomplete="name"></label></fieldset>']
     if people:
         parts.append(f'<fieldset><label class="bp-field">{U["people"]}<input name="personas" type="number" min="1" max="20" value="1" inputmode="numeric"></label></fieldset>')
+    if folios:
+        em_lbl, em_ph = ("Correo electrónico", "tu@correo.com") if lang == "es" else ("Email", "you@email.com")
+        parts.append(f'<fieldset><label class="bp-field">{em_lbl}<input name="correo" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="{em_ph}"></label></fieldset>')
     if perdish or folios:
         if lang == "es":
             persona, dish_lbl, folio_lbl, folio_ph = "Persona", U["dish"], "Folio de tu boleto", "001 – 200"
@@ -944,9 +952,10 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
     btn_txt = U["btn_free"] if free else U["btn"]
     if waitlist:
         btn_txt = "Anotarme en la lista de espera" if lang == "es" else "Join the waitlist"
+    notice = f'<p class="bp-help bp-notice">{NOTICE_TXT[lang]}</p>' if folios else ""
     hid = " hidden" if hidden else ""
     return (f'<form class="bp-menu bp-reg" data-lang="{lang}" data-cfg="{cfg_attr}" novalidate{hid}>' + "".join(parts)
-            + f'<p class="bp-err" role="alert" hidden></p><button class="bp-btn" type="button">{btn_txt}</button>'
+            + notice + f'<p class="bp-err" role="alert" hidden></p><button class="bp-btn" type="button">{btn_txt}</button>'
             + f'<p class="bp-help">{U["help"]}</p></form>')
 
 ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
@@ -963,8 +972,9 @@ ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
  'if(!nombre){err.textContent=C.errName;err.hidden=false;return;}'
  'if(C.dish&&!C.perdish&&!dish){err.textContent=C.errDish;err.hidden=false;return;}'
  'if(C.pay&&!pay){err.textContent=C.errPay;err.hidden=false;return;}'
+ 'var coEl=f.querySelector("input[name=correo]");var correo=coEl?coEl.value.trim():"";if(C.folios&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(correo)){err.textContent=C.errMail;err.hidden=false;return;}'
  'var folio=fo(C.code);'
- 'var UP=new URLSearchParams(window.location.search);var origen=(UP.get("utm_source")||"directo")+(UP.get("utm_campaign")?"/"+UP.get("utm_campaign"):"");var q=new URLSearchParams({evento:C.ev,folio:folio,nombre:nombre,personas:String(pers),boletos:folioVal,platillo:dishVal,mesa:mesa,pago:pay?pay.value:"",idioma:C.idioma,estado:C.estado,origen:origen});'
+ 'var UP=new URLSearchParams(window.location.search);var origen=(UP.get("utm_source")||"directo")+(UP.get("utm_campaign")?"/"+UP.get("utm_campaign"):"");var q=new URLSearchParams({evento:C.ev,folio:folio,nombre:nombre,personas:String(pers),boletos:folioVal,platillo:dishVal,mesa:mesa,pago:pay?pay.value:"",idioma:C.idioma,estado:C.estado,origen:origen,correo:correo});'
  'var sent=false;var go=function(){if(!sent){sent=true;window.location.href=C.wa+"?text="+encodeURIComponent(msg);}};'
  'fetch(END+"?"+q.toString(),{mode:"no-cors",keepalive:true}).then(go,go);'
  'btn.disabled=true;btn.textContent=C.sending;'
