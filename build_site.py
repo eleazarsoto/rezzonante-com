@@ -149,12 +149,12 @@ LOGO_CSS = """
 .portrait{display:grid;grid-template-columns:minmax(200px,.8fr) 1.2fr;gap:clamp(20px,4vw,40px);align-items:center;margin-top:34px}
 .portrait img{width:100%;border-radius:18px;aspect-ratio:1/1;object-fit:cover;filter:grayscale(.15) contrast(1.05);transition:transform 1s ease}
 .portrait:hover img{transform:scale(1.03)}
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px;align-items:start}
-.team figure{position:relative;z-index:2;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:28px;align-items:stretch}
+.team figure{position:relative;z-index:2;margin:0;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s ease,box-shadow .35s ease}
 .team figure:hover{transform:translateY(-6px);box-shadow:0 22px 40px -26px rgba(0,0,0,.45)}
 .team img{width:100%;height:340px;object-fit:cover;object-position:center top;transition:transform 1s ease}
 .team figure:hover img{transform:scale(1.04)}
-.team figcaption{padding:14px 16px 18px;display:flex;flex-direction:column;gap:2px}
+.team figcaption{padding:14px 16px 18px;display:flex;flex-direction:column;gap:2px;flex:1}
 .team figcaption b{font-family:Georgia,serif;font-weight:400;font-size:20px}
 .team figcaption span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
 @media (max-width:820px){.portrait{grid-template-columns:1fr}}
