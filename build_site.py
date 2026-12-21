@@ -1027,8 +1027,8 @@ def menus_html(kind, wa_base, lang="es"):
 def sunset_menu_html(wa_base, lang="es"):
     return menus_html("sunset", wa_base, lang)
 
-def sebas_menu_html(wa_base):
-    return menus_html("sebas", wa_base)
+def sebas_menu_html(wa_base, lang="es"):
+    return menus_html("sebas", wa_base, lang)
 
 BP_DESC = {
  "es": {
@@ -1247,7 +1247,7 @@ def buy_page_en(e):
                       + sunset_menu_html("https://wa.me/523351221400", lang="en"))
     elif e["slug"] == "sebastian-dominguez-2027":
         step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Choose your table</h2></div>'
-                      + sebas_menu_html("https://wa.me/523351221400"))
+                      + sebas_menu_html("https://wa.me/523351221400", lang="en"))
     else:
         step2_html = ('<div class="bp-step"><span class="bp-num">2</span><h2>Register your ticket</h2></div>'
                       + reg_form_html(e["slug"], "en", people=True, folios=(e["slug"] == "musica-viva-2027")))
