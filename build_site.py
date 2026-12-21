@@ -571,6 +571,8 @@ footer{font-size:16px;line-height:1.9}
 }
 """
 
+OG_DIM = '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
+
 def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png", jsonld=None, extra="", lang="es", cur="/"):
     T = THEMES[theme]
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
@@ -578,7 +580,7 @@ def page(title, theme, body, buybar="", desc="", image="/assets/rz-wordmark.png"
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · Rezzonante</title>
 <meta name="description" content="{html.escape(desc)}">
-<meta property="og:title" content="{html.escape(title)} · Rezzonante"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="https://rezzonante.com{image}"><meta property="og:type" content="website">
+<meta property="og:title" content="{html.escape(title)} · Rezzonante"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="https://rezzonante.com{image}">{OG_DIM if image.startswith("/assets/site/og-") else ""}<meta property="og:type" content="website">
 <meta name="theme-color" content="{T['nav']}">
 <link rel="preconnect" href="https://mpago.la">
 {ld}
@@ -812,7 +814,7 @@ def poster_page(e):
     if e["mp"]:
         ev["offers"]={"@type":"Offer","url":e["mp"],"price":e["price_num"],"priceCurrency":"MXN","availability":"https://schema.org/InStock","validFrom":"2026-12-19"}
     buy = f'<div class="buybar"><span class="serif">{html.escape(e["t"])}</span><a class="btn" href="{href}">{html.escape(e["cta"])}</a></div>'
-    return page(e["t"], t, body, buy, desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=PZ_CSS)
+    return page(e["t"], t, body, buy, desc=e["tag"], image="/assets/site/og-encuentro-es.jpg", jsonld=ev, extra=PZ_CSS)
 
 
 BUY_CSS = """
@@ -1239,7 +1241,7 @@ def buy_page(e):
  </div>
 </div></main>
 """
-        return page(e["t"], t, body, _buybar(e["t"], "Confirmar mi lugar"), desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
+        return page(e["t"], t, body, _buybar(e["t"], "Confirmar mi lugar"), desc=BP_DESC["es"][e["slug"]], image="/assets/site/og-encuentro-es.jpg", jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
 
     price_title = "Boleto" if e["slug"] != "musica-viva-2027" else "Entrada"
     if P["program"]:
@@ -1275,7 +1277,7 @@ def buy_page(e):
  </div>
 </div></main>
 """
-    return page(e["t"], t, body, _buybar(e["t"], "Comprar boletos"), desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
+    return page(e["t"], t, body, _buybar(e["t"], "Comprar boletos"), desc=BP_DESC["es"][e["slug"]], image="/assets/site/og-encuentro-es.jpg", jsonld=ev, extra=BUY_CSS, cur=f"/{e['slug']}/")
 
 EN_EVENT = {
  "musica-viva-2027": dict(
@@ -1360,7 +1362,7 @@ def buy_page_en(e):
  {back}
 </div></main>
 """
-        return page(e["t"], t, body, _buybar(e["t"], "Confirm my spot", lang="en"), desc=E["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
+        return page(e["t"], t, body, _buybar(e["t"], "Confirm my spot", lang="en"), desc=BP_DESC["en"][e["slug"]], image="/assets/site/og-encuentro-en.jpg", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
 
     price_title = E["price_title"]
     if E["program"]:
@@ -1392,7 +1394,7 @@ def buy_page_en(e):
  {back}
 </div></main>
 """
-    return page(e["t"], t, body, _buybar(e["t"], "Buy tickets", lang="en"), desc=E["tag"], image="/assets/rz-wordmark.png", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
+    return page(e["t"], t, body, _buybar(e["t"], "Buy tickets", lang="en"), desc=BP_DESC["en"][e["slug"]], image="/assets/site/og-encuentro-en.jpg", jsonld=ev, extra=BUY_CSS, lang="en", cur=f"/{e['slug']}/")
 
 def event_page(e):
     if e["slug"] in POSTER:
@@ -1483,7 +1485,7 @@ def event_page(e):
     if e["mp"]:
         ev["offers"]={"@type":"Offer","url":e["mp"],"price":e["price_num"],"priceCurrency":"MXN","availability":"https://schema.org/InStock","validFrom":"2026-12-19"}
     body = back + body
-    return page(e["t"], t, body, bar, desc=e["tag"], image="/assets/rz-wordmark.png", jsonld=ev)
+    return page(e["t"], t, body, bar, desc=e["tag"], image="/assets/site/og-encuentro-es.jpg", jsonld=ev)
 
 TICKET_CSS = """
 .tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;margin-top:26px}
@@ -1567,7 +1569,7 @@ def home():
 """
     body = ('' + body)
     body = prog_art(body)
-    return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body, extra=PZ_CSS+TICKET_CSS+TEAM_BIO_CSS, desc="Cuatro noches de jazz en Ajijic, Jalisco, del 19 al 22 de enero de 2027.", jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
+    return page("Encuentro Internacional de Músicos de Jazz 2027", "encuentro", body, image="/assets/site/og-encuentro-es.jpg", extra=PZ_CSS+TICKET_CSS+TEAM_BIO_CSS, desc="Cuatro noches de jazz en Ajijic, Jalisco, del 19 al 22 de enero de 2027.", jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
 
 def home_en():
     body = f"""
@@ -1605,7 +1607,7 @@ def home_en():
 """
     body = ('' + body)
     body = prog_art(body)
-    return page("International Jazz Musicians Meeting 2027", "encuentro", body, extra=PZ_CSS+TICKET_CSS+TEAM_BIO_CSS,
+    return page("International Jazz Musicians Meeting 2027", "encuentro", body, image="/assets/site/og-encuentro-en.jpg", extra=PZ_CSS+TICKET_CSS+TEAM_BIO_CSS,
                 desc="Four nights of jazz in Ajijic, Jalisco, January 19 to 22, 2027.", lang="en", cur="/",
                 jsonld={"@context":"https://schema.org","@type":"Organization","name":"Rezzonante Producciones","url":"https://rezzonante.com/en/","address":{"@type":"PostalAddress","addressLocality":"Ajijic","addressRegion":"Jalisco","addressCountry":"MX"},"email":"rezzonante@gmail.com"})
 
