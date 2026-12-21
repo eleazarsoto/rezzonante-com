@@ -916,7 +916,7 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
                wa="https://wa.me/523351221400", head=head, tail=("" if waitlist else O["tail"]), name=U["name_lbl"], folio=U["folio_lbl"], perdish=bool(perdish and dishes_html), folios=False,
                folioTxt=("Boleto " if lang == "es" else "Ticket "), errFolio=("Escribe un folio válido del 001 al 200 para cada boleto, sin repetir." if lang == "es" else "Enter a valid ticket number from 001 to 200 for each ticket, without repeats."),
                dishTxt=U["dish_lbl"], table=(("Mesa elegida: " if lang == "es" else "Chosen table: ") if slug == "sebastian-dominguez-2027" else U["table_lbl"]), payTxt=U["pay_lbl"], sending=U["sending"],
-               errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"], errMail=("Escribe un correo electrónico válido." if lang == "es" else "Enter a valid email address."), precio=(PRECIO_BOLETO.get(slug, 0) if folios else 0), )
+               errName=U["errName"], errDish=U["errDish"], errPay=U["errPay"], errMail=("Escribe un correo electrónico válido." if lang == "es" else "Enter a valid email address."), precio=(PRECIO_BOLETO.get(slug, 0) if folios else 0), errWa=("Escribe un número de WhatsApp de 10 dígitos." if lang == "es" else "Enter a 10-digit WhatsApp number."), )
     cfg_attr = html.escape(json.dumps(cfg, ensure_ascii=False), quote=True)
     parts = [f'<fieldset><label class="bp-field">{U["name"]}<input name="nombre" type="text" maxlength="80" autocomplete="name"></label></fieldset>']
     if people:
@@ -924,6 +924,11 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
     if folios:
         em_lbl, em_ph = ("Correo electrónico", "tu@correo.com") if lang == "es" else ("Email", "you@email.com")
         parts.append(f'<fieldset><label class="bp-field">{em_lbl}<input name="correo" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="{em_ph}"></label></fieldset>')
+        wa_lbl = "WhatsApp (10 dígitos)" if lang == "es" else "WhatsApp (10 digits)"
+        parts.append(f'<fieldset><label class="bp-field">{wa_lbl}<input name="whatsapp" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="33 1234 5678"></label></fieldset>')
+        consent = ("Acepto que Rezzonante Producciones me envíe información de futuros eventos por correo y WhatsApp. Puedo darme de baja cuando quiera." if lang == "es"
+                   else "I agree that Rezzonante Producciones may send me information about future events by email and WhatsApp. I can unsubscribe at any time.")
+        parts.append(f'<fieldset><label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;margin:6px 0"><input type="checkbox" name="acepta" value="si" style="margin-top:4px"><span>{consent}</span></label></fieldset>')
     if perdish and dishes_html:
         persona, dish_lbl = ("Persona", U["dish"]) if lang == "es" else ("Guest", U["dish"])
         parts.append(f'<div class="bp-perdish" data-persona="{persona}" data-dish-label="{html.escape(dish_lbl)}"><template class="bp-dtpl">{dishes_html}</template><div class="bp-slots"></div></div>')
@@ -970,8 +975,10 @@ ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
  'if(C.dish&&!C.perdish&&!dish){err.textContent=C.errDish;err.hidden=false;return;}'
  'if(C.pay&&!pay){err.textContent=C.errPay;err.hidden=false;return;}'
  'var coEl=f.querySelector("input[name=correo]");var correo=coEl?coEl.value.trim():"";if(C.folios&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(correo)){err.textContent=C.errMail;err.hidden=false;return;}'
+ 'var waEl=f.querySelector("input[name=whatsapp]");var wa=waEl?waEl.value.replace(/\\D/g,""):"";if(wa.length===12&&wa.indexOf("52")===0)wa=wa.slice(2);if(C.folios&&wa.length!==10){err.textContent=C.errWa;err.hidden=false;return;}'
+ 'var acEl=f.querySelector("input[name=acepta]");var acepta=acEl&&acEl.checked?"si":"no";'
  'var folio=fo(C.code);'
- 'var UP=new URLSearchParams(window.location.search);var origen=(UP.get("utm_source")||"directo")+(UP.get("utm_campaign")?"/"+UP.get("utm_campaign"):"");var q=new URLSearchParams({evento:C.ev,folio:folio,nombre:nombre,personas:String(pers),boletos:folioVal,platillo:dishVal,mesa:mesa,pago:pay?pay.value:"",idioma:C.idioma,estado:C.estado,origen:origen,correo:correo});'
+ 'var UP=new URLSearchParams(window.location.search);var origen=(UP.get("utm_source")||"directo")+(UP.get("utm_campaign")?"/"+UP.get("utm_campaign"):"");var q=new URLSearchParams({evento:C.ev,folio:folio,nombre:nombre,personas:String(pers),boletos:folioVal,platillo:dishVal,mesa:mesa,pago:pay?pay.value:"",idioma:C.idioma,estado:C.estado,origen:origen,correo:correo,whatsapp:wa,acepta:acepta});'
  'var sent=false;var go=function(u){if(!sent){sent=true;mostrarConf(f,C,folio,msg,u||"");}};'
  'fetch(END+"?"+q.toString(),{keepalive:true}).then(function(r){return r.json();}).then(function(j){go(j.pagoUrl);},function(){go("");});'
  'btn.disabled=true;btn.textContent=C.sending;'

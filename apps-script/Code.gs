@@ -36,11 +36,13 @@ var EVENTOS = {
   }
 };
 
-var ENCABEZADOS = ["Fecha", "Folio", "Evento", "Nombre", "Personas", "Platillo", "Mesa", "Pago", "Idioma", "Estado", "Boletos", "Origen", "Correo"];
+var ENCABEZADOS = ["Fecha", "Folio", "Evento", "Nombre", "Personas", "Platillo", "Mesa", "Pago", "Idioma", "Estado", "Boletos", "Origen", "Correo", "WhatsApp", "Marketing"];
 var COL_FOLIO = 2;     // B
 var COL_ESTADO = 10;   // J
 var COL_BOLETOS = 11;  // K
 var COL_CORREO = 13;   // M
+var COL_WA = 14;       // N
+var COL_MKT = 15;      // O
 
 // Precio por boleto en MXN (mismo que la página)
 var PRECIOS = {
@@ -74,7 +76,7 @@ function esc(s) {
 }
 
 function asegurarEncabezados(sh) {
-  if (sh.getLastRow() === 0 || String(sh.getRange(1, ENCABEZADOS.length).getValue()) !== "Correo") {
+  if (sh.getLastRow() === 0 || String(sh.getRange(1, ENCABEZADOS.length).getValue()) !== "Marketing") {
     sh.getRange(1, 1, 1, ENCABEZADOS.length).setValues([ENCABEZADOS]);
   }
 }
@@ -114,6 +116,13 @@ function guardar(d) {
       return respuesta({ ok: false, error: "Correo no válido" });
     }
 
+    var wa = limpiar(d.whatsapp, 30).replace(/\D/g, "");
+    if (wa.length === 12 && wa.indexOf("52") === 0) wa = wa.slice(2);
+    if (EVENTOS[evento] && wa.length !== 10) {
+      return respuesta({ ok: false, error: "WhatsApp no válido" });
+    }
+    var marketing = (d.acepta === "si" || d.acepta === "1") ? "Sí" : "No";
+
     var lock = LockService.getScriptLock();
     lock.waitLock(30000);
     try {
@@ -151,7 +160,9 @@ function guardar(d) {
         limpiar(d.estado, 40) || "Pendiente de confirmar",
         boletos,
         limpiar(d.origen, 80),
-        correo
+        correo,
+        wa,
+        marketing
       ]);
       var pagoUrl = "";
       var errorPago = "";
@@ -172,7 +183,47 @@ function guardar(d) {
 function onOpen() {
   SpreadsheetApp.getUi().createMenu("Rezzonante")
     .addItem("Enviar boletos de pedidos pagados", "enviarBoletosPagados")
+    .addItem("Actualizar base de clientes", "actualizarBaseClientesMenu")
     .addToUi();
+}
+
+// Pestaña "Clientes": una fila por persona (WhatsApp o correo), con los eventos a los que ha asistido
+function actualizarBaseClientes() {
+  var ss = SpreadsheetApp.openById(HOJA_ID);
+  var mapa = {};
+  Object.keys(PESTANAS).forEach(function (evento) {
+    var sh = ss.getSheetByName(PESTANAS[evento]);
+    if (!sh || sh.getLastRow() < 2) return;
+    var filas = sh.getRange(2, 1, sh.getLastRow() - 1, ENCABEZADOS.length).getValues();
+    filas.forEach(function (f) {
+      var nombre = String(f[3]).trim();
+      var correo = String(f[COL_CORREO - 1]).trim();
+      var wa = String(f[COL_WA - 1] || "").replace(/\D/g, "");
+      var clave = wa || correo.toLowerCase();
+      if (!clave) return;
+      var c = mapa[clave] || (mapa[clave] = { whatsapp: wa, nombre: "", correo: "", marketing: "No", eventos: {}, pedidos: 0 });
+      c.nombre = nombre || c.nombre;
+      c.correo = correo || c.correo;
+      if (String(f[COL_MKT - 1]) === "Sí") c.marketing = "Sí";
+      c.eventos[PESTANAS[evento]] = true;
+      c.pedidos++;
+    });
+  });
+  var hoja = ss.getSheetByName("Clientes") || ss.insertSheet("Clientes");
+  hoja.clear();
+  var cab = ["WhatsApp", "Nombre", "Correo", "Acepta comunicaciones", "Eventos", "Pedidos"];
+  var filas = Object.keys(mapa).map(function (k) {
+    var c = mapa[k];
+    return [c.whatsapp, c.nombre, c.correo, c.marketing, Object.keys(c.eventos).join(", "), c.pedidos];
+  });
+  hoja.getRange(1, 1, 1, cab.length).setValues([cab]);
+  if (filas.length) hoja.getRange(2, 1, filas.length, cab.length).setValues(filas);
+  return filas.length;
+}
+
+function actualizarBaseClientesMenu() {
+  var n = actualizarBaseClientes();
+  SpreadsheetApp.getUi().alert("Base de clientes actualizada: " + n + " personas.");
 }
 
 function enviarBoletosPagados() {
