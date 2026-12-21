@@ -1795,8 +1795,9 @@ def buy_allies(slug, lang):
     org = {"musica-viva-2027": 0, "master-class-2027": 0, "sunset-set-2027": 1, "sebastian-dominguez-2027": 2}[slug]
     sede = ALLIES_CARDS[lang][org]
     lab = ("Sede: " if lang == "es" else "Venue: ") + sede[1]
-    imgstyle = ' style="max-width:150px;opacity:.8"' if slug == "sunset-set-2027" else ''
-    venue = f'<div class="logos" style="margin-top:18px"><div class="logo-card"><div class="lg"><img src="{sede[0]}" alt="{html.escape(sede[1])}" loading="lazy"{imgstyle}></div><p>{html.escape(lab)}</p></div></div>'
+    imgstyle = ' style="max-width:150px"' if slug == "sunset-set-2027" else ''
+    src = "/assets/kit/letra_ch_claro.png" if slug == "sunset-set-2027" else sede[0]   # versión clara sobre fondo verde
+    venue = f'<div class="logos" style="margin-top:18px"><div class="logo-card"><div class="lg"><img src="{src}" alt="{html.escape(sede[1])}" loading="lazy"{imgstyle}></div><p>{html.escape(lab)}</p></div></div>'
     return venue
 
 TEAM_ORDER = ["Sebastián Domínguez", "Pablo Loaiza", "Gilberto Ríos", "Eleazar Soto"]
