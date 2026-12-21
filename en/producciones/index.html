@@ -344,10 +344,25 @@ h2.in::after{width:56px}
 .pz-gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.pz-gal .g1{grid-column:span 2}.pz-gal .g2,.pz-gal .g3,.pz-gal .g4,.pz-gal .g5{grid-column:span 1;grid-row:span 1}}
 .pz-quote p{color:#0F0E0C}.pz-led .ed-row h3,.pz-led .ed-row .n{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-variation-settings:"wdth" 82;letter-spacing:-.02em}.pz-led .ed-row .n{color:var(--acc);font-size:44px}
 
+.pz-hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.pz-vfeat{position:relative;margin-top:30px;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.pz-vfeat video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.pz-vfeat .cap{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:18px 22px;background:var(--card)}
+.pz-vfeat .cap b{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em}
+.pz-vfeat .cap span{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.pz-reels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.rz-v{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/5}
+.rz-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rz-v .tag{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(15,14,12,.92));color:#F3ECDF;font-size:14px;line-height:1.35}
+.rz-v .tag b{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#F2A93B;margin-bottom:4px}
+.rz-snd{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(15,14,12,.65);color:#F3ECDF;font-size:17px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.rz-snd:hover{background:rgba(242,169,59,.9);color:#0F0E0C}
+@media (max-width:860px){.pz-reels{grid-template-columns:1fr 1fr}.pz-vfeat .cap{flex-direction:column}}
+
 body{font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.pz h3{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-style:normal;font-weight:700;font-variation-settings:"wdth" 82,"opsz" 60;letter-spacing:-.025em;line-height:.98}
 h2{font-size:clamp(34px,5vw,64px)}
-.js h2.in{letter-spacing:-.025em}
+.js h2,.js h2.in{letter-spacing:-.025em}
 .pz em,.pz .it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--acc)}
 .kicker{font-family:"Instrument Sans",sans-serif;font-weight:600;letter-spacing:.24em}
 .nav{border-bottom:1px solid rgba(243,236,223,.12)}
@@ -360,7 +375,7 @@ footer{border-top:1px solid rgba(243,236,223,.12);letter-spacing:.06em}
 <main id="contenido">
 <div class="pz">
 <section class="pz-hero">
- <img src="/assets/producciones/bateria-publico.webp" alt="Jazz concert with an audience in Ajijic" fetchpriority="high">
+ <video src="/assets/video/hero-speakeasy.mp4" poster="/assets/video/hero-speakeasy.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
  <div class="wrap">
   <img src="/assets/site/rz-production.png" alt="Rezzonante Production" style="height:clamp(44px,5vw,62px);width:auto;filter:invert(1);margin-bottom:22px">
   <p class="kicker">Lake Chapala, since 2017</p>
@@ -388,10 +403,13 @@ footer{border-top:1px solid rgba(243,236,223,.12);letter-spacing:.06em}
  </div>
 </div></section>
 
-<section class="pz-sec"><div class="wrap">
+<section class="pz-sec" id="videos"><div class="wrap">
  <p class="kicker">How it feels</p>
  <h2>Every concert is made by two: <em>those who play and those who listen.</em></h2>
- <div class="pz-gal"><figure class="g1"><img src="/assets/producciones/bateria-publico.webp" alt="4th concert of the El Lago Suena International Jazz Cycle, Ajijic" loading="lazy"><figcaption>4th concert of the El Lago Suena International Jazz Cycle, Ajijic</figcaption></figure><figure class="g2"><img src="/assets/producciones/publico.webp" alt="The people of Lakeside, the other half of every concert" loading="lazy"><figcaption>The people of Lakeside, the other half of every concert</figcaption></figure><figure class="g3"><img src="/assets/producciones/lago-suena-guitarra-2.webp" alt="First concert of the El Lago Suena Cycle" loading="lazy"><figcaption>First concert of the El Lago Suena Cycle</figcaption></figure><figure class="g4"><img src="/assets/producciones/bateria-escena.webp" alt="El Lago Suena, live" loading="lazy"><figcaption>El Lago Suena, live</figcaption></figure><figure class="g5"><img src="/assets/producciones/lago-suena-guitarra-1.webp" alt="Musicians from abroad, playing at Lakeside" loading="lazy"><figcaption>Musicians from abroad, playing at Lakeside</figcaption></figure></div>
+ <figure class="pz-vfeat"><video src="/assets/video/ciclo-jazz-2026-recap.mp4" poster="/assets/video/ciclo-jazz-2026-recap.jpg" controls playsinline preload="none"></video>
+  <figcaption class="cap"><b>El Lago Suena International Jazz Cycle 2026</b><span>Official recap</span></figcaption></figure>
+ <div class="pz-reels"><figure class="rz-v"><video src="/assets/video/speakeasy-comunidad.mp4" poster="/assets/video/speakeasy-comunidad.jpg" muted loop playsinline preload="none" data-auto></video><button class="rz-snd" type="button" aria-label="Play with sound" data-on="Play with sound" data-off="Mute">🔇</button><figcaption class="tag"><b>Lakeside Speakeasy</b>This is what a Speakeasy night feels like</figcaption></figure><figure class="rz-v"><video src="/assets/video/speakeasy-vol3.mp4" poster="/assets/video/speakeasy-vol3.jpg" muted loop playsinline preload="none" data-auto></video><button class="rz-snd" type="button" aria-label="Play with sound" data-on="Play with sound" data-off="Mute">🔇</button><figcaption class="tag"><b>Speakeasy Vol. 3</b>With the music of Luis Shatter</figcaption></figure><figure class="rz-v"><video src="/assets/video/lago-suena-vol5.mp4" poster="/assets/video/lago-suena-vol5.jpg" muted loop playsinline preload="none" data-auto></video><button class="rz-snd" type="button" aria-label="Play with sound" data-on="Play with sound" data-off="Mute">🔇</button><figcaption class="tag"><b>El Lago Suena Vol. 5</b>At La Puerta Azul, Ajijic</figcaption></figure><figure class="rz-v"><video src="/assets/video/noche-concierto.mp4" poster="/assets/video/noche-concierto.jpg" muted loop playsinline preload="none" data-auto></video><button class="rz-snd" type="button" aria-label="Play with sound" data-on="Play with sound" data-off="Mute">🔇</button><figcaption class="tag"><b>Live</b>A night of music under the trees</figcaption></figure></div>
+ <div class="pz-gal"><figure class="g1"><img src="/assets/producciones/speakeasy-vol1.webp" alt="Lakeside Speakeasy Vol. 1: a full patio under the lights" loading="lazy"><figcaption>Lakeside Speakeasy Vol. 1: a full patio under the lights</figcaption></figure><figure class="g2"><img src="/assets/producciones/festival-contrabajo.webp" alt="4th concert of the El Lago Suena International Jazz Cycle" loading="lazy"><figcaption>4th concert of the El Lago Suena International Jazz Cycle</figcaption></figure><figure class="g3"><img src="/assets/producciones/speakeasy-vol2.webp" alt="Lakeside Speakeasy Vol. 2, at Garden of Dreams" loading="lazy"><figcaption>Lakeside Speakeasy Vol. 2, at Garden of Dreams</figcaption></figure><figure class="g4"><img src="/assets/producciones/bateria-publico.webp" alt="El Lago Suena International Jazz Cycle, Ajijic" loading="lazy"><figcaption>El Lago Suena International Jazz Cycle, Ajijic</figcaption></figure><figure class="g5"><img src="/assets/producciones/publico.webp" alt="The people of Lakeside, the other half of every concert" loading="lazy"><figcaption>The people of Lakeside, the other half of every concert</figcaption></figure></div>
 </div></section>
 
 <section class="pz-sec"><div class="wrap">
@@ -446,7 +464,9 @@ footer{border-top:1px solid rgba(243,236,223,.12);letter-spacing:.06em}
  <p>Tickets, collaborations, sponsorships or an idea for your space: it all starts with a message.</p>
  <div class="pz-ctas"><a class="btn wa-general" href="https://wa.me/523351221400">WhatsApp +52 33 5122 1400</a><a href="mailto:rezzonante@gmail.com" style="align-self:center">rezzonante@gmail.com</a></div>
 </section></div>
-</div></main>
+</div><script>(function(){var vs=document.querySelectorAll("video[data-auto]");if(!("IntersectionObserver" in window)){vs.forEach(function(v){v.play&&v.play().catch(function(){})});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();p&&p.catch(function(){})}else if(!v.dataset.keep){v.pause()}})},{threshold:.35});vs.forEach(function(v){io.observe(v)});
+document.querySelectorAll(".rz-snd").forEach(function(b){b.addEventListener("click",function(){var v=b.parentNode.querySelector("video");document.querySelectorAll(".rz-v video").forEach(function(o){if(o!==v){o.muted=true;var ob=o.parentNode.querySelector(".rz-snd");ob&&(ob.textContent="🔇")}});v.muted=!v.muted;v.dataset.keep=v.muted?"":"1";b.textContent=v.muted?"🔇":"🔊";b.setAttribute("aria-label",v.muted?b.dataset.on:b.dataset.off);if(!v.muted){v.currentTime=0;v.play()}})})})();</script></main>
 
 <footer id="contacto">REZZONANTE PRODUCCIONES · LAKE CHAPALA · SINCE 2017<br><a href="https://wa.me/523351221400">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com · <a href="https://www.instagram.com/rezzonante">Instagram</a> · <a href="https://www.facebook.com/rezzonantemusic">Facebook</a> · <a href="/en/aviso-de-privacidad/">Privacy notice</a></footer>
 <script>document.documentElement.classList.add('js');

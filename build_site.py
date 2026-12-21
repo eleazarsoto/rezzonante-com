@@ -1843,11 +1843,31 @@ FONTS_FACE = """
 @font-face{font-family:"Figtree";src:url(/assets/fonts/Figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 """
 
+MEDIA_CSS = """
+.pz-hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.pz-vfeat{position:relative;margin-top:30px;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.pz-vfeat video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.pz-vfeat .cap{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:18px 22px;background:var(--card)}
+.pz-vfeat .cap b{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em}
+.pz-vfeat .cap span{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.pz-reels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.rz-v{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/5}
+.rz-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rz-v .tag{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(15,14,12,.92));color:#F3ECDF;font-size:14px;line-height:1.35}
+.rz-v .tag b{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#F2A93B;margin-bottom:4px}
+.rz-snd{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(15,14,12,.65);color:#F3ECDF;font-size:17px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.rz-snd:hover{background:rgba(242,169,59,.9);color:#0F0E0C}
+@media (max-width:860px){.pz-reels{grid-template-columns:1fr 1fr}.pz-vfeat .cap{flex-direction:column}}
+"""
+VIDEO_JS = r'''<script>(function(){var vs=document.querySelectorAll("video[data-auto]");if(!("IntersectionObserver" in window)){vs.forEach(function(v){v.play&&v.play().catch(function(){})});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();p&&p.catch(function(){})}else if(!v.dataset.keep){v.pause()}})},{threshold:.35});vs.forEach(function(v){io.observe(v)});
+document.querySelectorAll(".rz-snd").forEach(function(b){b.addEventListener("click",function(){var v=b.parentNode.querySelector("video");document.querySelectorAll(".rz-v video").forEach(function(o){if(o!==v){o.muted=true;var ob=o.parentNode.querySelector(".rz-snd");ob&&(ob.textContent="🔇")}});v.muted=!v.muted;v.dataset.keep=v.muted?"":"1";b.textContent=v.muted?"🔇":"🔊";b.setAttribute("aria-label",v.muted?b.dataset.on:b.dataset.off);if(!v.muted){v.currentTime=0;v.play()}})})})();</script>'''
+
 PROD_TYPE = """
 body{font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.pz h3{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;font-style:normal;font-weight:700;font-variation-settings:"wdth" 82,"opsz" 60;letter-spacing:-.025em;line-height:.98}
 h2{font-size:clamp(34px,5vw,64px)}
-.js h2.in{letter-spacing:-.025em}
+.js h2,.js h2.in{letter-spacing:-.025em}
 .pz em,.pz .it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--acc)}
 .kicker{font-family:"Instrument Sans",sans-serif;font-weight:600;letter-spacing:.24em}
 .nav{border-bottom:1px solid rgba(243,236,223,.12)}
@@ -1859,6 +1879,7 @@ EST_TYPE = """
 body{font-family:"Figtree","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 96;letter-spacing:-.02em;line-height:1}
 h1{font-weight:600}
+.js h2,.js h2.in{letter-spacing:-.02em}
 .es h1 em,.es h2 em{font-style:italic;font-weight:400;color:var(--t)}
 .kicker{font-family:"Figtree",sans-serif;font-weight:700;letter-spacing:.2em}
 .nav{border-bottom:1.5px solid rgba(43,30,22,.16)}
@@ -1908,12 +1929,23 @@ def prod_body(lang):
     ]
     pl = "".join(f'<li><b>{d}</b><a href="{u}">{t}</a></li>' for d, t, u in prog)
     gal = [
-        ("g1", "bateria-publico.webp", L("4º concierto del Ciclo Internacional de Jazz El Lago Suena, Ajijic", "4th concert of the El Lago Suena International Jazz Cycle, Ajijic")),
-        ("g2", "publico.webp", L("La gente de la Ribera, la otra mitad de cada concierto", "The people of Lakeside, the other half of every concert")),
-        ("g3", "lago-suena-guitarra-2.webp", L("Primer concierto del Ciclo El Lago Suena", "First concert of the El Lago Suena Cycle")),
-        ("g4", "bateria-escena.webp", L("El Lago Suena, en vivo", "El Lago Suena, live")),
-        ("g5", "lago-suena-guitarra-1.webp", L("Músicos de otros países, tocando en la Ribera", "Musicians from abroad, playing at Lakeside")),
+        ("g1", "speakeasy-vol1.webp", L("Lakeside Speakeasy Vol. 1: el patio lleno, bajo las luces", "Lakeside Speakeasy Vol. 1: a full patio under the lights")),
+        ("g2", "festival-contrabajo.webp", L("4º concierto del Ciclo Internacional de Jazz El Lago Suena", "4th concert of the El Lago Suena International Jazz Cycle")),
+        ("g3", "speakeasy-vol2.webp", L("Lakeside Speakeasy Vol. 2, en Garden of Dreams", "Lakeside Speakeasy Vol. 2, at Garden of Dreams")),
+        ("g4", "bateria-publico.webp", L("Ciclo Internacional de Jazz El Lago Suena, Ajijic", "El Lago Suena International Jazz Cycle, Ajijic")),
+        ("g5", "publico.webp", L("La gente de la Ribera, la otra mitad de cada concierto", "The people of Lakeside, the other half of every concert")),
     ]
+    def rv(src, poster, kicker, text):
+        on = L("Escuchar con sonido", "Play with sound"); off = L("Silenciar", "Mute")
+        return (f'<figure class="rz-v"><video src="/assets/video/{src}" poster="/assets/video/{poster}" muted loop playsinline preload="none" data-auto></video>'
+                f'<button class="rz-snd" type="button" aria-label="{on}" data-on="{on}" data-off="{off}">🔇</button>'
+                f'<figcaption class="tag"><b>{kicker}</b>{text}</figcaption></figure>')
+    reels = "".join([
+        rv("speakeasy-comunidad.mp4", "speakeasy-comunidad.jpg", "Lakeside Speakeasy", L("Así se vive una noche de Speakeasy", "This is what a Speakeasy night feels like")),
+        rv("speakeasy-vol3.mp4", "speakeasy-vol3.jpg", "Speakeasy Vol. 3", L("Con la música de Luis Shatter", "With the music of Luis Shatter")),
+        rv("lago-suena-vol5.mp4", "lago-suena-vol5.jpg", "El Lago Suena Vol. 5", L("En La Puerta Azul, Ajijic", "At La Puerta Azul, Ajijic")),
+        rv("noche-concierto.mp4", "noche-concierto.jpg", L("En vivo", "Live"), L("Una noche de música bajo los árboles", "A night of music under the trees")),
+    ])
     gl = "".join(f'<figure class="{c}"><img src="{P}{f}" alt="{t}" loading="lazy"><figcaption>{t}</figcaption></figure>' for c, f, t in gal)
     fmts = [
         ("/assets/site/ciclo-jazz-2026.png", L("Festival y ciclo · desde 2018", "Festival and cycle · since 2018"), "El Lago Suena",
@@ -1981,7 +2013,7 @@ def prod_body(lang):
     return f"""
 <div class="pz">
 <section class="pz-hero">
- <img src="{P}bateria-publico.webp" alt="{L('Concierto de jazz con público en Ajijic', 'Jazz concert with an audience in Ajijic')}" fetchpriority="high">
+ <video src="/assets/video/hero-speakeasy.mp4" poster="/assets/video/hero-speakeasy.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
  <div class="wrap">
   <img src="{L('/assets/site/rz-producciones.png', '/assets/site/rz-production.png')}" alt="Rezzonante {L('Producciones', 'Production')}" style="height:clamp(44px,5vw,62px);width:auto;filter:invert(1);margin-bottom:22px">
   <p class="kicker">{L('Ribera de Chapala, desde 2017', 'Lake Chapala, since 2017')}</p>
@@ -2009,9 +2041,12 @@ def prod_body(lang):
  </div>
 </div></section>
 
-<section class="pz-sec"><div class="wrap">
+<section class="pz-sec" id="videos"><div class="wrap">
  <p class="kicker">{L('Así se vive', 'How it feels')}</p>
  <h2>{L('Cada concierto lo hacen dos: <em>quienes tocan y quienes escuchan.</em>', 'Every concert is made by two: <em>those who play and those who listen.</em>')}</h2>
+ <figure class="pz-vfeat"><video src="/assets/video/ciclo-jazz-2026-recap.mp4" poster="/assets/video/ciclo-jazz-2026-recap.jpg" controls playsinline preload="none"></video>
+  <figcaption class="cap"><b>{L('Ciclo Internacional de Jazz El Lago Suena 2026', 'El Lago Suena International Jazz Cycle 2026')}</b><span>{L('Recap oficial', 'Official recap')}</span></figcaption></figure>
+ <div class="pz-reels">{reels}</div>
  <div class="pz-gal">{gl}</div>
 </div></section>
 
@@ -2067,14 +2102,14 @@ def prod_body(lang):
  <p>{L('Boletos, colaboraciones, patrocinios o una idea para tu espacio: todo empieza con un mensaje.', 'Tickets, collaborations, sponsorships or an idea for your space: it all starts with a message.')}</p>
  <div class="pz-ctas"><a class="btn wa-general" href="https://wa.me/523351221400">WhatsApp +52 33 5122 1400</a><a href="mailto:rezzonante@gmail.com" style="align-self:center">rezzonante@gmail.com</a></div>
 </section></div>
-</div>"""
+</div>""" + VIDEO_JS
 
 def prod_page(lang):
     es = lang == "es"
     title = "Producciones · Rezzonante" if es else "Productions · Rezzonante"
     desc = ("Conciertos, festivales y encuentros de jazz en la Ribera de Chapala desde 2017: El Lago Suena, Lakeside Speakeasy y el Encuentro Internacional de Músicos de Jazz." if es
             else "Jazz concerts, festivals and gatherings at Lake Chapala since 2017: El Lago Suena, Lakeside Speakeasy and the International Jazz Musicians' Encounter.")
-    return rebrand(page(title, "producciones", prod_body(lang), extra=FONTS_FACE + PROD_CSS + PROD2_CSS + PROD_TYPE, desc=desc, image="/assets/producciones/bateria-publico.webp", lang=lang, cur=("/producciones/" if es else "/en/producciones/")), "prod", lang)
+    return rebrand(page(title, "producciones", prod_body(lang), extra=FONTS_FACE + PROD_CSS + PROD2_CSS + MEDIA_CSS + PROD_TYPE, desc=desc, image="/assets/producciones/bateria-publico.webp", lang=lang, cur=("/producciones/" if es else "/en/producciones/")), "prod", lang)
 
 EST_CSS = """
 .es{--t:#C96A2B;--tq:#0E9594;--cr:#F6EEDF;--dk:#2B1E16;--acc:#C96A2B;--line:rgba(43,30,22,.18)}
@@ -2126,6 +2161,7 @@ body:has(.es){background:#F6EEDF}
 .es-band .item p{opacity:.85;font-size:16px}
 .es-band a.more{color:#F0A46E;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .es-band .btn{background:var(--cr);color:var(--dk)}
+.es .es-vid{margin-top:28px;max-width:340px;aspect-ratio:9/16}.es-vid .tag b{color:#F0A46E}
 .es-faq{margin-top:26px;border-top:1.5px solid var(--dk)}
 .es-faq details{border-bottom:1px solid rgba(43,30,22,.2);padding:18px 0}
 .es-faq summary{cursor:pointer;font-family:"Fraunces",Georgia,serif;font-size:22px;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -2242,7 +2278,9 @@ def estudio_body(lang):
  <div>
   <p class="kicker">{L('Del aula al escenario', 'From the classroom to the stage')}</p>
   <h2>{L('Aquí no solo aprendes música: la vives con los músicos que llegan a la Ribera.', 'Here you don’t just learn music: you live it with the musicians who come to Lakeside.')}</h2>
-  <p style="opacity:.85;margin-top:14px">{L('El Estudio es parte de Rezzonante Producciones. Eso significa que nuestros alumnos están cerca de los conciertos, de los artistas invitados y de la comunidad que los rodea.', 'The Studio is part of Rezzonante Producciones. That means our students are close to the concerts, the guest artists and the community around them.')}</p>
+  <p style="opacity:.85;margin-top:14px">{L('El Estudio es parte de Rezzonante Producciones. Eso significa que nuestros alumnos están cerca de los conciertos, de los artistas invitados y de la comunidad que los rodea.', 'The Studio is part of Rezzonante Producciones. That means our students are close to the concerts, the guest artists and the community around them.')}</p>  <figure class="rz-v es-vid"><video src="/assets/video/estudio-ensamble.mp4" poster="/assets/video/estudio-ensamble.jpg" muted loop playsinline preload="none" data-auto></video>
+   <button class="rz-snd" type="button" aria-label="{L('Escuchar con sonido', 'Play with sound')}" data-on="{L('Escuchar con sonido', 'Play with sound')}" data-off="{L('Silenciar', 'Mute')}">🔇</button>
+   <figcaption class="tag"><b>{L('Ensamble', 'Ensemble')}</b>{L('Ensamble y práctica colectiva, con Los Pablos Jazz', 'Ensemble and group practice, with Los Pablos Jazz')}</figcaption></figure>
  </div>
  <div>{band}</div>
 </div></div></section>
@@ -2264,7 +2302,7 @@ def estudio_body(lang):
  <p>{L('Cuéntanos qué instrumento te llama y te ayudamos a encontrar tu lugar en el Estudio.', 'Tell us which instrument calls you, and we will help you find your place at the Studio.')}</p>
  <div class="es-ctas"><a class="btn wa-trial" href="{wa}">WhatsApp +52 33 5122 1400</a><a href="mailto:rezzonante@gmail.com" style="align-self:center">rezzonante@gmail.com</a></div>
 </section></div>
-</div>"""
+</div>""" + VIDEO_JS
 
 AVISO_ES = """<section class="wrap" style="padding-top:clamp(110px,14vh,140px);padding-bottom:60px;max-width:760px">
 <p class="kicker">Rezzonante Producciones</p>
@@ -2313,7 +2351,7 @@ def estudio_page(lang):
     title = "Estudio · Rezzonante" if es else "Studio · Rezzonante"
     desc = ("Clases de guitarra, piano y saxofón en Ajijic, talleres para adultos y producción de audio. Más de 25 años enseñando música." if es
             else "Guitar, piano and saxophone lessons in Ajijic, adult workshops and audio production. More than 25 years teaching music.")
-    return rebrand(page(title, "estudio", estudio_body(lang), extra=FONTS_FACE + PROD_CSS + EST_CSS + EST_TYPE, desc=desc, image="/assets/site/rz-estudio.png", lang=lang, cur=("/estudio/" if es else "/en/estudio/")), "est", lang)
+    return rebrand(page(title, "estudio", estudio_body(lang), extra=FONTS_FACE + PROD_CSS + EST_CSS + MEDIA_CSS + EST_TYPE, desc=desc, image="/assets/site/rz-estudio.png", lang=lang, cur=("/estudio/" if es else "/en/estudio/")), "est", lang)
 
 
 def write(path, text):

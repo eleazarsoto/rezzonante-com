@@ -329,6 +329,7 @@ body:has(.es){background:#F6EEDF}
 .es-band .item p{opacity:.85;font-size:16px}
 .es-band a.more{color:#F0A46E;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .es-band .btn{background:var(--cr);color:var(--dk)}
+.es .es-vid{margin-top:28px;max-width:340px;aspect-ratio:9/16}.es-vid .tag b{color:#F0A46E}
 .es-faq{margin-top:26px;border-top:1.5px solid var(--dk)}
 .es-faq details{border-bottom:1px solid rgba(43,30,22,.2);padding:18px 0}
 .es-faq summary{cursor:pointer;font-family:"Fraunces",Georgia,serif;font-size:22px;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -343,9 +344,25 @@ body:has(.es){background:#F6EEDF}
 .es-steps,.es-progs{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.es-steps,.es-progs{grid-template-columns:1fr}}
 
+.pz-hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.pz-vfeat{position:relative;margin-top:30px;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.pz-vfeat video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.pz-vfeat .cap{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:18px 22px;background:var(--card)}
+.pz-vfeat .cap b{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em}
+.pz-vfeat .cap span{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.pz-reels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.rz-v{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/5}
+.rz-v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rz-v .tag{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(15,14,12,.92));color:#F3ECDF;font-size:14px;line-height:1.35}
+.rz-v .tag b{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#F2A93B;margin-bottom:4px}
+.rz-snd{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;background:rgba(15,14,12,.65);color:#F3ECDF;font-size:17px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.rz-snd:hover{background:rgba(242,169,59,.9);color:#0F0E0C}
+@media (max-width:860px){.pz-reels{grid-template-columns:1fr 1fr}.pz-vfeat .cap{flex-direction:column}}
+
 body{font-family:"Figtree","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 96;letter-spacing:-.02em;line-height:1}
 h1{font-weight:600}
+.js h2,.js h2.in{letter-spacing:-.02em}
 .es h1 em,.es h2 em{font-style:italic;font-weight:400;color:var(--t)}
 .kicker{font-family:"Figtree",sans-serif;font-weight:700;letter-spacing:.2em}
 .nav{border-bottom:1.5px solid rgba(43,30,22,.16)}
@@ -399,7 +416,9 @@ footer{background:#2B1E16;color:#F6EEDF}footer a{color:#F6EEDF}
  <div>
   <p class="kicker">From the classroom to the stage</p>
   <h2>Here you don’t just learn music: you live it with the musicians who come to Lakeside.</h2>
-  <p style="opacity:.85;margin-top:14px">The Studio is part of Rezzonante Producciones. That means our students are close to the concerts, the guest artists and the community around them.</p>
+  <p style="opacity:.85;margin-top:14px">The Studio is part of Rezzonante Producciones. That means our students are close to the concerts, the guest artists and the community around them.</p>  <figure class="rz-v es-vid"><video src="/assets/video/estudio-ensamble.mp4" poster="/assets/video/estudio-ensamble.jpg" muted loop playsinline preload="none" data-auto></video>
+   <button class="rz-snd" type="button" aria-label="Play with sound" data-on="Play with sound" data-off="Mute">🔇</button>
+   <figcaption class="tag"><b>Ensemble</b>Ensemble and group practice, with Los Pablos Jazz</figcaption></figure>
  </div>
  <div><div class="item"><h3>Master classes with the artists</h3><p>When the musicians of El Lago Suena and the Encounter come to Lakeside, they also teach. On January 19, 2027, Sebastián Domínguez gives the modal harmony Master Class, free entry.</p><a class="more" href="/en/master-class-2027/">Save my spot →</a></div><div class="item"><h3>Open jams</h3><p>After some concerts the stage opens up. If you study with us, that's where your first stage is waiting.</p><a class="more" href="/en/producciones/">See our productions →</a></div><div class="item"><h3>Young musicians</h3><p>Are you 16 to 25 and play, or want to play? Write to us: we want more young people from Lakeside to experience live music.</p><a class="more wa-general" href="https://wa.me/523351221400">Write to us →</a></div></div>
 </div></div></section>
@@ -421,7 +440,9 @@ footer{background:#2B1E16;color:#F6EEDF}footer a{color:#F6EEDF}
  <p>Tell us which instrument calls you, and we will help you find your place at the Studio.</p>
  <div class="es-ctas"><a class="btn wa-trial" href="https://wa.me/523351221400">WhatsApp +52 33 5122 1400</a><a href="mailto:rezzonante@gmail.com" style="align-self:center">rezzonante@gmail.com</a></div>
 </section></div>
-</div></main>
+</div><script>(function(){var vs=document.querySelectorAll("video[data-auto]");if(!("IntersectionObserver" in window)){vs.forEach(function(v){v.play&&v.play().catch(function(){})});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();p&&p.catch(function(){})}else if(!v.dataset.keep){v.pause()}})},{threshold:.35});vs.forEach(function(v){io.observe(v)});
+document.querySelectorAll(".rz-snd").forEach(function(b){b.addEventListener("click",function(){var v=b.parentNode.querySelector("video");document.querySelectorAll(".rz-v video").forEach(function(o){if(o!==v){o.muted=true;var ob=o.parentNode.querySelector(".rz-snd");ob&&(ob.textContent="🔇")}});v.muted=!v.muted;v.dataset.keep=v.muted?"":"1";b.textContent=v.muted?"🔇":"🔊";b.setAttribute("aria-label",v.muted?b.dataset.on:b.dataset.off);if(!v.muted){v.currentTime=0;v.play()}})})})();</script></main>
 
 <footer id="contacto">REZZONANTE STUDIO · LESSONS AND WORKSHOPS · AJIJIC, JALISCO<br><a href="https://wa.me/523351221400">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com · <a href="https://www.instagram.com/rezzonante">Instagram</a> · <a href="https://www.facebook.com/rezzonantemusic">Facebook</a> · <a href="/en/aviso-de-privacidad/">Privacy notice</a></footer>
 <script>document.documentElement.classList.add('js');
