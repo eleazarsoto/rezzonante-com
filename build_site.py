@@ -905,10 +905,11 @@ SUNSET_MENU = [
 # el formulario solo abre WhatsApp.
 SUNSET_ENDPOINT = "https://rezzonante-registro.eleazarsoto-data.workers.dev/"
 
+# 4to Sentido: entrada fija (sopa de champiñón) y un plato fuerte a elegir por persona
 SEBAS_MENU = [
-    ("Entrada · PROVISIONAL", "Platillo de prueba, por confirmar con el restaurante."),
-    ("Plato fuerte · PROVISIONAL", "Platillo de prueba, por confirmar con el restaurante."),
-    ("Postre · PROVISIONAL", "Platillo de prueba, por confirmar con el restaurante."),
+    ("Pollo relleno de espinaca y mozzarella", "Bañado en salsa de chipotle."),
+    ("Filete de res con salsa de pimientas", ""),
+    ("Medallón de atún en salsa cítrica", ""),
 ]
 
 SUNSET_MENU_EN = {
@@ -921,9 +922,9 @@ SUNSET_MENU_EN = {
 }
 
 SEBAS_MENU_EN = [
-  ("Starter · PROVISIONAL", "Test dish, to be confirmed with the restaurant."),
-  ("Main course · PROVISIONAL", "Test dish, to be confirmed with the restaurant."),
-  ("Dessert · PROVISIONAL", "Test dish, to be confirmed with the restaurant."),
+  ("Chicken stuffed with spinach and mozzarella", "Topped with chipotle sauce."),
+  ("Beef fillet with peppercorn sauce", ""),
+  ("Tuna medallion in citrus sauce", ""),
 ]
 
 MENU_T = {
@@ -984,7 +985,8 @@ def _dishes(kind, lang):
             label, desc = (es_name, dict(SUNSET_MENU).get(es_name, "") if kind == "sunset" else dict(SEBAS_MENU)[es_name])
         else:
             label, desc = en_name, en_desc
-        out.append(f'<label class="bp-dish"><input type="radio" name="platillo" value="{html.escape(es_name)}"><span><b>{html.escape(label)}</b><small>{html.escape(desc)}</small></span></label>')
+        small = f'<small>{html.escape(desc)}</small>' if desc else ''
+        out.append(f'<label class="bp-dish"><input type="radio" name="platillo" value="{html.escape(es_name)}"><span><b>{html.escape(label)}</b>{small}</span></label>')
     return "".join(out)
 
 WAIT_TITLE = {"sunset-set-2027": "The Sunset Set", "sebastian-dominguez-2027": "Sebastián Domínguez Quartet", "musica-viva-2027": "Música Viva 2027", "master-class-2027": "Master Class"}
@@ -1055,6 +1057,9 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
         consent = ("Quiero recibir avisos de próximos conciertos por correo y WhatsApp. Puedo darme de baja cuando quiera. <a href='/aviso-de-privacidad/' target='_blank' rel='noopener'>Aviso de privacidad</a>." if lang == "es"
                    else "Send me news about upcoming concerts by email and WhatsApp. I can unsubscribe at any time. <a href='/en/aviso-de-privacidad/' target='_blank' rel='noopener'>Privacy notice</a>.")
         parts.append(f'<fieldset><label class="bp-consent"><input type="checkbox" name="acepta" value="si"><span>{consent}</span></label></fieldset>')
+    if perdish and dishes_html and slug == "sebastian-dominguez-2027":
+        parts.append('<p class="bp-help">' + ("Todos empiezan con <b>sopa de champiñón</b> de entrada. Elige el plato fuerte de cada persona." if lang == "es"
+                     else "Everyone starts with <b>mushroom soup</b>. Choose each guest's main course.") + '</p>')
     if perdish and dishes_html:
         persona, dish_lbl = ("Persona", U["dish"]) if lang == "es" else ("Guest", U["dish"])
         parts.append(f'<div class="bp-perdish" data-persona="{persona}" data-dish-label="{html.escape(dish_lbl)}"><template class="bp-dtpl">{dishes_html}</template><div class="bp-slots"></div></div>')
@@ -1142,7 +1147,7 @@ def menus_html(kind, wa_base, lang="es"):
     switch = ('<div class="bp-lang" role="group" aria-label="Idioma / Language">'
               '<button type="button" data-set="en"' + (' class="on"' if lang == "en" else '') + '>English</button>'
               '<button type="button" data-set="es"' + (' class="on"' if lang == "es" else '') + '>Español</button></div>')
-    forms = "".join(order_form(slug, l, dishes_html=("" if kind == "sebas" else _dishes(kind, l)), table=(kind == "sebas"), people=True, perdish=(kind == "sunset"), folios=True, hidden=(l != lang)) for l in ("es", "en"))
+    forms = "".join(order_form(slug, l, dishes_html=_dishes(kind, l), table=(kind == "sebas"), people=True, perdish=True, folios=True, hidden=(l != lang)) for l in ("es", "en"))
     show = ('<script>(function(){var sw=document.querySelectorAll(".bp-lang button");'
             'function show(l){Array.prototype.forEach.call(document.querySelectorAll("form.bp-menu"),function(f){f.hidden=f.getAttribute("data-lang")!==l;});'
             'Array.prototype.forEach.call(sw,function(b){b.classList.toggle("on",b.getAttribute("data-set")===l);});}'
@@ -1265,7 +1270,7 @@ def buy_page(e):
         step2_html = ('<h2 id="paso-1">Tus datos y tu platillo</h2>'
                       + sunset_menu_html("https://wa.me/523351221400"))
     elif e["slug"] == "sebastian-dominguez-2027":
-        step2_html = ('<h2 id="paso-1">Tus datos y tu mesa</h2>'
+        step2_html = ('<h2 id="paso-1">Tus datos, tu platillo y tu mesa</h2>'
                       + sebas_menu_html("https://wa.me/523351221400"))
     else:
         step2_html = ('<h2 id="paso-1">Tus datos</h2>'
@@ -1386,7 +1391,7 @@ def buy_page_en(e):
         step2_html = ('<h2 id="paso-1">Your details and your dish</h2>'
                       + sunset_menu_html("https://wa.me/523351221400", lang="en"))
     elif e["slug"] == "sebastian-dominguez-2027":
-        step2_html = ('<h2 id="paso-1">Your details and your table</h2>'
+        step2_html = ('<h2 id="paso-1">Your details, your dish and your table</h2>'
                       + sebas_menu_html("https://wa.me/523351221400", lang="en"))
     else:
         step2_html = ('<h2 id="paso-1">Your details</h2>'
