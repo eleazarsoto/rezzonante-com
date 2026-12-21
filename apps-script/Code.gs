@@ -33,8 +33,15 @@ var EVENTOS = {
   "musica-viva-2027": {
     titulo: "Música Viva", fecha: "Miércoles 20 de enero de 2027 · 6:00 p. m.",
     lugar: "La Puerta Azul · Boulevard de Jin Xi 46, Ajijic"
+  },
+  "master-class-2027": {
+    titulo: "Master Class · Armonía Modal", fecha: "Martes 19 de enero de 2027 · 4:00 p. m.",
+    lugar: "La Puerta Azul · Boulevard de Jin Xi 46, Ajijic"
   }
 };
+
+// Eventos sin cobro: no se crea pago en Mercado Pago. El organizador marca Pagado y envía el boleto.
+var GRATIS = { "master-class-2027": true };
 
 var ENCABEZADOS = ["Fecha", "Folio", "Evento", "Nombre", "Personas", "Platillo", "Mesa", "Pago", "Idioma", "Estado", "Boletos", "Origen", "Correo", "WhatsApp", "Marketing"];
 var COL_FOLIO = 2;     // B
@@ -166,7 +173,7 @@ function guardar(d) {
       ]);
       var pagoUrl = "";
       var errorPago = "";
-      if (EVENTOS[evento]) {
+      if (EVENTOS[evento] && !GRATIS[evento]) {
         try { pagoUrl = crearPreferenciaPago(evento, nombre, correo, personas, folio); }
         catch (errPago) { errorPago = String(errPago); }
       }

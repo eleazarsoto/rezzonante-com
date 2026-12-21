@@ -835,8 +835,8 @@ ORDER_TXT = {
    "es": dict(head="¡Bienvenido a The Sunset Set! Hola, quiero mi boleto para The Sunset Set (jueves 21 de enero). ", tail=""),
    "en": dict(head="Welcome to The Sunset Set! Hi, I would like my ticket for The Sunset Set (Thursday, January 21). ", tail="")},
  "sebastian-dominguez-2027": {
-   "es": dict(head="¡Bienvenido al Viernes 22 · Sebastián Domínguez Quartet! Hola, quiero confirmar mi lugar en 4to Sentido (viernes 22 de enero) para {n} persona(s). ", tail="Quiero elegir mesa."),
-   "en": dict(head="Welcome to Friday 22 · Sebastián Domínguez Quartet! Hi, I would like to confirm my spot at 4to Sentido (Friday, January 22) for {n} person(s). ", tail="I would like to choose a table.")},
+   "es": dict(head="¡Bienvenido al Viernes 22 · Sebastián Domínguez Quartet! Hola, quiero confirmar mi lugar en 4to Sentido (viernes 22 de enero) para {n} persona(s). ", tail=""),
+   "en": dict(head="Welcome to Friday 22 · Sebastián Domínguez Quartet! Hi, I would like to confirm my spot at 4to Sentido (Friday, January 22) for {n} person(s). ", tail="")},
  "musica-viva-2027": {
    "es": dict(head="¡Bienvenido a Música Viva 2027! Hola, quiero mi boleto para {n} persona(s) (miércoles 20 de enero). ", tail=""),
    "en": dict(head="Welcome to Música Viva 2027! Hi, I would like tickets for {n} person(s) (Wednesday, January 20). ", tail="")},
@@ -1079,7 +1079,7 @@ def buy_page(e):
         ev["offers"]={"@type":"Offer","url":e["mp"],"price":e["price_num"],"priceCurrency":"MXN","availability":"https://schema.org/InStock","validFrom":"2026-12-19"}
 
     if P.get("free"):
-        free_form = reg_form_html(e["slug"], "es", people=True, free=True)
+        free_form = reg_form_html(e["slug"], "es", people=True, free=True, folios=True)
         wa_text = P.get("tag_wa", "¡Bienvenido!") + " Hola, quiero confirmar mi lugar en la " + P["h1"] + " (19 de enero, La Puerta Azul)."
         wa_href = P["phone_href"] + "?text=" + __import__("urllib.parse").parse.quote(wa_text)
         ev["@type"] = "EducationEvent"
@@ -1218,7 +1218,7 @@ def buy_page_en(e):
     wa_base = P["phone_href"]
 
     if P.get("free"):
-        free_form = reg_form_html(e["slug"], "en", people=True, free=True)
+        free_form = reg_form_html(e["slug"], "en", people=True, free=True, folios=True)
         wa_text = E["wa_en"] + " Hi, I'd like to confirm my spot at " + E["wa_phrase"] + " (January 19, La Puerta Azul)."
         wa_href = wa_base + "?text=" + _up.quote(wa_text)
         wa_es = P.get("tag_wa", "¡Bienvenido!") + " Hola, quiero confirmar mi lugar en la " + P["h1"] + " (19 de enero, La Puerta Azul)."
