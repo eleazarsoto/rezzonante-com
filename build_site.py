@@ -445,9 +445,9 @@ def nav(lang="es", cur=""):
 def footer(lang="es"):
     if lang == "en":
         return f"""<footer id="contacto">4TH INTERNATIONAL JAZZ MUSICIANS MEETING · AJIJIC, JALISCO<br>
-Organized by Rezzonante Producciones · <a href="{WA_STUDIO}">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com · <a href="https://www.instagram.com/rezzonante">Instagram</a> · <a href="https://www.facebook.com/rezzonantemusic">Facebook</a></footer>"""
+Organized by Rezzonante Producciones · <a href="{WA_STUDIO}">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com · <a href="https://www.instagram.com/rezzonante">Instagram</a> · <a href="https://www.facebook.com/rezzonantemusic">Facebook</a> · <a href="/en/aviso-de-privacidad/">Privacy notice</a></footer>"""
     return f"""<footer id="contacto">4º ENCUENTRO INTERNACIONAL DE MÚSICOS DE JAZZ · AJIJIC, JALISCO<br>
-Organiza Rezzonante Producciones · <a href="{WA_STUDIO}">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com · <a href="https://www.instagram.com/rezzonante">Instagram</a> · <a href="https://www.facebook.com/rezzonantemusic">Facebook</a></footer>"""
+Organiza Rezzonante Producciones · <a href="{WA_STUDIO}">WhatsApp +52 33 5122 1400</a> · rezzonante@gmail.com · <a href="https://www.instagram.com/rezzonante">Instagram</a> · <a href="https://www.facebook.com/rezzonantemusic">Facebook</a> · <a href="/aviso-de-privacidad/">Aviso de privacidad</a></footer>"""
 
 LANG_JS = r"""<script>(function(){try{
  var p=location.pathname,isEn=/^\/en(\/|$)/.test(p);
@@ -926,8 +926,8 @@ def order_form(slug, lang, dishes_html="", table=False, people=True, pay=False, 
         parts.append(f'<fieldset><label class="bp-field">{em_lbl}<input name="correo" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="{em_ph}"></label></fieldset>')
         wa_lbl = "WhatsApp (10 dígitos)" if lang == "es" else "WhatsApp (10 digits)"
         parts.append(f'<fieldset><label class="bp-field">{wa_lbl}<input name="whatsapp" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="33 1234 5678"></label></fieldset>')
-        consent = ("Acepto que Rezzonante Producciones me envíe información de futuros eventos por correo y WhatsApp. Puedo darme de baja cuando quiera." if lang == "es"
-                   else "I agree that Rezzonante Producciones may send me information about future events by email and WhatsApp. I can unsubscribe at any time.")
+        consent = ("Acepto que Rezzonante Producciones me envíe información de futuros eventos por correo y WhatsApp. Puedo darme de baja cuando quiera. <a href='/aviso-de-privacidad/' target='_blank' rel='noopener'>Aviso de privacidad</a>." if lang == "es"
+                   else "I agree that Rezzonante Producciones may send me information about future events by email and WhatsApp. I can unsubscribe at any time. <a href='/en/aviso-de-privacidad/' target='_blank' rel='noopener'>Privacy notice</a>.")
         parts.append(f'<fieldset><label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;margin:6px 0"><input type="checkbox" name="acepta" value="si" style="margin-top:4px"><span>{consent}</span></label></fieldset>')
     if perdish and dishes_html:
         persona, dish_lbl = ("Persona", U["dish"]) if lang == "es" else ("Guest", U["dish"])
@@ -1690,6 +1690,7 @@ def finish_page(text, slug, lang):
     if slug in ("sunset-set-2027", "sebastian-dominguez-2027", "musica-viva-2027", "master-class-2027"):
         # Páginas de compra: sin menú ni enlaces que desvíen; el logo queda como texto y se conserva el cambio de idioma
         text = re.sub(r'<nav>.*?</nav>', '', text, count=1, flags=re.S)
+        text = re.sub(r' · <a href="/(en/)?aviso-de-privacidad/">[^<]*</a>', '', text)
         text = re.sub(r'<a class="brand" href="[^"]*">(.*?)</a>', r'<span class="brand">\1</span>', text, count=1)
         text = re.sub(r'<a class="bp-back" href="[^"]*">[^<]*</a>', '', text)
     if slug == "master-class-2027":
@@ -1891,6 +1892,48 @@ def estudio_body(lang):
  </section>
 </main>"""
 
+AVISO_ES = """<section class="wrap" style="padding-top:clamp(110px,14vh,140px);padding-bottom:60px;max-width:760px">
+<p class="kicker">Rezzonante Producciones</p>
+<h1 style="font-size:clamp(36px,6vw,56px);margin-top:10px">Aviso de privacidad</h1>
+<p style="margin-top:18px">Jesús Eleazar Soto Luna, responsable de Rezzonante Producciones, con domicilio en Ajijic, Jalisco, México, es responsable del tratamiento de tus datos personales. Puedes contactarnos en rezzonante@gmail.com o por WhatsApp al 33 51 22 14 00.</p>
+<h2 style="font-size:24px;margin-top:30px">Datos que recabamos</h2>
+<p>Nombre, correo electrónico, número de WhatsApp, número de personas, platillo y mesa elegidos, forma de pago y el origen de tu compra (por ejemplo, el enlace por el que llegaste al sitio).</p>
+<h2 style="font-size:24px;margin-top:30px">Finalidades</h2>
+<p><b>Principales:</b> registrar tu pedido, procesar tu pago, enviarte tu boleto digital y contactarte sobre tu compra o tu evento.</p>
+<p style="margin-top:12px"><b>Secundarias:</b> enviarte información de futuros eventos de Rezzonante por correo y WhatsApp. Solo las usamos si marcas la casilla de aceptación en el formulario. Puedes retirar tu consentimiento en cualquier momento escribiendo a rezzonante@gmail.com.</p>
+<h2 style="font-size:24px;margin-top:30px">Transferencias</h2>
+<p>Mercado Pago procesa los pagos en línea. Tus datos se almacenan en Google Sheets y se envían por Gmail (Google LLC) para operar el registro y el envío de boletos. No vendemos tus datos ni los cedemos a terceros para fines distintos a estos.</p>
+<h2 style="font-size:24px;margin-top:30px">Tus derechos</h2>
+<p>Puedes acceder, rectificar, cancelar u oponerte al tratamiento de tus datos personales, así como revocar tu consentimiento. Para hacerlo, escribe a rezzonante@gmail.com con tu nombre, el correo con el que compraste y tu solicitud. Responderemos en un plazo máximo de 20 días hábiles.</p>
+<h2 style="font-size:24px;margin-top:30px">Cambios</h2>
+<p>Cualquier cambio a este aviso se publicará en esta misma página.</p>
+<p style="margin-top:30px;opacity:.8">Última actualización: 20 de diciembre de 2026.</p>
+</section>"""
+AVISO_EN = """<section class="wrap" style="padding-top:clamp(110px,14vh,140px);padding-bottom:60px;max-width:760px">
+<p class="kicker">Rezzonante Producciones</p>
+<h1 style="font-size:clamp(36px,6vw,56px);margin-top:10px">Privacy notice</h1>
+<p style="margin-top:18px">Jesús Eleazar Soto Luna, responsible for Rezzonante Producciones, based in Ajijic, Jalisco, Mexico, is responsible for the processing of your personal data. You can contact us at rezzonante@gmail.com or by WhatsApp at 33 51 22 14 00.</p>
+<h2 style="font-size:24px;margin-top:30px">Data we collect</h2>
+<p>Name, email address, WhatsApp number, number of people, chosen dish and table, payment method, and the origin of your purchase (for example, the link you used to reach the site).</p>
+<h2 style="font-size:24px;margin-top:30px">Purposes</h2>
+<p><b>Primary:</b> to register your order, process your payment, send your digital ticket, and contact you about your purchase or your event.</p>
+<p style="margin-top:12px"><b>Secondary:</b> to send you information about future Rezzonante events by email and WhatsApp. We only use your data for this if you tick the consent box on the form. You can withdraw your consent at any time by writing to rezzonante@gmail.com.</p>
+<h2 style="font-size:24px;margin-top:30px">Transfers</h2>
+<p>Mercado Pago processes online payments. Your data is stored in Google Sheets and sent through Gmail (Google LLC) to manage registration and ticket delivery. We do not sell your data or share it with third parties for other purposes.</p>
+<h2 style="font-size:24px;margin-top:30px">Your rights</h2>
+<p>You can access, correct, cancel or object to the processing of your personal data, and withdraw your consent. To do so, write to rezzonante@gmail.com with your name, the email you used to buy, and your request. We will reply within a maximum of 20 business days.</p>
+<h2 style="font-size:24px;margin-top:30px">Changes</h2>
+<p>Any change to this notice will be published on this same page.</p>
+<p style="margin-top:30px;opacity:.8">Last updated: December 20, 2026.</p>
+</section>"""
+
+def aviso_page(lang):
+    es = lang == "es"
+    title = "Aviso de privacidad · Rezzonante" if es else "Privacy notice · Rezzonante"
+    desc = "Aviso de privacidad de Rezzonante Producciones." if es else "Privacy notice of Rezzonante Producciones."
+    return page(title, "encuentro", AVISO_ES if es else AVISO_EN, extra=PROD_CSS, desc=desc, lang=lang,
+                cur=("/aviso-de-privacidad/" if es else "/en/aviso-de-privacidad/"))
+
 def estudio_page(lang):
     es = lang == "es"
     title = "Estudio · Rezzonante" if es else "Studio · Rezzonante"
@@ -1904,6 +1947,8 @@ def write(path, text):
 
 write("producciones/index.html", prod_page("es"))
 write("estudio/index.html", estudio_page("es"))
+write("aviso-de-privacidad/index.html", aviso_page("es"))
+write("en/aviso-de-privacidad/index.html", aviso_page("en"))
 write("en/estudio/index.html", estudio_page("en"))
 write("en/producciones/index.html", prod_page("en"))
 write("index.html", reorder_team(home_bios(replace_allies(home(), "es"), "es")))
