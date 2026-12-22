@@ -742,7 +742,7 @@ POSTER["master-class-2027"] = dict(
     program=[], org_label="", org_text="", faq_buy="Confirma tu lugar escribiendo por WhatsApp al 33 51 22 14 00.",
 )
 POSTER_MEMBERS = {
-  "sebastian-dominguez-2027": [("Sebastián Domínguez", "Guitarra · líder del quartet"), ("Pablo Loaiza", "Batería"), ("Gilberto Ríos", "Contrabajo y bajo eléctrico"), ("Eleazar Soto", "Saxofón")],
+  "sebastian-dominguez-2027": [("Sebastián Domínguez", "Guitarra"), ("Pablo Loaiza", "Batería"), ("Gilberto Ríos", "Contrabajo y bajo eléctrico"), ("Eleazar Soto", "Saxofón")],
   "sunset-set-2027": [("Eleazar Soto", "Saxofón · Quartet")],
   "musica-viva-2027": [("Sebastián Domínguez", "Guitarra · México"), ("Pablo Loaiza", "Batería · Costa Rica"), ("Gilberto Ríos", "Contrabajo y bajo eléctrico · México"), ("Eleazar Soto", "Saxofón · México")],
 }
@@ -1648,11 +1648,11 @@ def soldout_page(text, slug, lang):
 
 ARTIST_BIO = {
  "sebastian-dominguez-2027": {
-  "es": dict(name="Sebastián Domínguez", role="Guitarra · líder del quartet",
+  "es": dict(name="Sebastián Domínguez", role="Guitarra",
     intro="Guitarrista de jazz y compositor de la Ciudad de México, formado en Barcelona. Esta noche trae su experiencia internacional a 4to Sentido.",
     items=["Estudió guitarra de jazz en la ESMUC, en Barcelona.",
            "Ha tocado en Barcelona, Madrid, São Paulo y Panamá, y en JazzMx 2025."]),
-  "en": dict(name="Sebastián Domínguez", role="Guitar · quartet leader",
+  "en": dict(name="Sebastián Domínguez", role="Guitar",
     intro="Jazz guitarist and composer from Mexico City, trained in Barcelona. Tonight he brings his international experience to 4to Sentido.",
     items=["Studied jazz guitar at ESMUC in Barcelona.",
            "Has played in Barcelona, Madrid, São Paulo and Panama, and at JazzMx 2025."]),
