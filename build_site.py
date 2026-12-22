@@ -2503,8 +2503,23 @@ def estudio_page(lang):
     return rebrand(page(title, "estudio", estudio_body(lang), extra=FONTS_FACE + PROD_CSS + EST_CSS + MEDIA_CSS + EST_TYPE, desc=desc, image="/assets/site/rz-estudio.png", lang=lang, cur=("/estudio/" if es else "/en/estudio/")), "est", lang)
 
 
+CREDIT_CSS = ('<style>.site-credit{display:block;margin-top:14px;font-size:13px;letter-spacing:.02em;opacity:.85}'
+              '.site-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600}</style>')
+
+def credit(path):
+    """Crédito del sitio: diseño, desarrollo y programación por Oráculo Analytics."""
+    if path.startswith("en/"):
+        return ('<span class="site-credit">Website design, development and programming: '
+                '<a href="https://oraculoanalytics.com/en/" target="_blank" rel="noopener">Oráculo Analytics</a></span>')
+    return ('<span class="site-credit">Diseño, desarrollo y programación del sitio: '
+            '<a href="https://oraculoanalytics.com/" target="_blank" rel="noopener">Oráculo Analytics</a></span>')
+
 def write(path, text):
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    if "</footer>" in text and "site-credit" not in text:
+        i = text.rfind("</footer>")
+        text = text[:i] + credit(path) + text[i:]
+        text = text.replace("</head>", CREDIT_CSS + "</head>", 1)
     open(path, "w", encoding="utf-8").write(text)
 
 write("producciones/index.html", prod_page("es"))
