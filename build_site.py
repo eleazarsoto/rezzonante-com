@@ -1197,8 +1197,8 @@ def how_block(slug, lang, free=False):
                  ["Fill in your details in the form below.", "Tap the “Confirm my spot” button.", "Get your confirmation by email."])
         title = "Así confirmas tu lugar" if es else "How to confirm your spot"
     else:
-        steps = (["Escribe tus datos en el formulario de abajo.", "Toca «Continuar al pago» y paga con Mercado Pago: tarjeta o transferencia.", "Recibe tu boleto con código QR en tu correo."] if es else
-                 ["Fill in your details in the form below.", "Tap “Continue to payment” and pay with Mercado Pago: card or bank transfer.", "Get your ticket with a QR code by email."])
+        steps = (["Escribe tus datos en el formulario de abajo.", "Toca «Continuar al pago» y paga con tarjeta o transferencia.", "Recibe tu boleto con código QR en tu correo."] if es else
+                 ["Fill in your details in the form below.", "Tap “Continue to payment” and pay by card or bank transfer.", "Get your ticket with a QR code by email."])
         title = "Así compras tu boleto" if es else "How to buy your ticket"
     ol = "".join(f"<li>{html.escape(x)}</li>" for x in steps)
     extra = ""
@@ -1455,7 +1455,7 @@ def event_page(e):
                 '</div>')
     href = e["mp"] or WA_FLYER
     cta_label = e["cta"]
-    e.setdefault("faq_buy", "Usa el botón de compra: el pago se procesa en Mercado Pago." if e["mp"] else "Confirma tu lugar escribiendo por WhatsApp; la entrada es libre.")
+    e.setdefault("faq_buy", "Usa el botón de compra y continúa con el pago." if e["mp"] else "Confirma tu lugar escribiendo por WhatsApp; la entrada es libre.")
     buy = f'<a class="btn" href="{href}">{cta_label} →</a>'
     bar = f'<div class="buybar"><span class="serif">{html.escape(e["t"])}</span><a class="btn" href="{href}">{cta_label}</a></div>'
     lineup = "".join(f"<span class='chip'>{html.escape(x)}</span>" for x in e["lineup"])
