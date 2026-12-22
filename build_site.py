@@ -2509,9 +2509,9 @@ CREDIT_CSS = ('<style>.site-credit{display:block;margin-top:14px;font-size:13px;
 def credit(path):
     """Crédito del sitio: diseño, desarrollo y programación por Oráculo Analytics."""
     if path.startswith("en/"):
-        return ('<span class="site-credit">Website design, development and programming: '
+        return ('<span class="site-credit">Web design, development and online ticketing system by '
                 '<a href="https://oraculoanalytics.com/en/" target="_blank" rel="noopener">Oráculo Analytics</a></span>')
-    return ('<span class="site-credit">Diseño, desarrollo y programación del sitio: '
+    return ('<span class="site-credit">Diseño web, desarrollo y sistema de venta de boletos en línea por '
             '<a href="https://oraculoanalytics.com/" target="_blank" rel="noopener">Oráculo Analytics</a></span>')
 
 def write(path, text):
