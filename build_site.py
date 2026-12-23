@@ -994,12 +994,12 @@ SOLD_OUT = set()  # slugs de conciertos agotados; ejemplo: {"sunset-set-2027"}
 
 # Croquis real de 4to Sentido (Horacio): 14 mesas, 56 lugares. (id, cx, cy, forma, sillas)
 SEBAS_TABLES = [
-    ("A2", 240, 170, "r", 2), ("M7", 356, 170, "d", 4), ("M8", 472, 170, "d", 4), ("M9", 588, 170, "r", 6),
+    ("A2", 240, 170, "r", 3), ("M7", 356, 170, "d", 4), ("M8", 472, 170, "d", 4), ("M9", 588, 170, "r", 6),
     ("M10", 704, 170, "d", 4), ("M11", 820, 170, "d", 4), ("M12", 936, 170, "d", 4),
-    ("A1", 240, 430, "r", 2), ("M6", 356, 430, "r", 4), ("M5", 472, 430, "d", 4), ("M4", 588, 430, "d", 4),
-    ("M3", 704, 430, "d", 4), ("M2", 820, 430, "r", 6), ("M1", 936, 430, "d", 4),
+    ("A1", 240, 430, "r", 2), ("M6", 356, 430, "r", 4), ("M5", 472, 430, "d", 4), ("M4", 588, 430, "r", 6),
+    ("M3", 704, 430, "d", 4), ("M2", 820, 430, "d", 4), ("M1", 936, 430, "d", 4),
 ]
-RECT_W = {2: 70, 4: 88, 6: 104}
+RECT_W = {2: 70, 3: 80, 4: 88, 6: 104}
 
 def _table_svg(tid, x, y, kind, seats, es):
     word = "Mesa " if es else "Table "
@@ -1013,10 +1013,11 @@ def _table_svg(tid, x, y, kind, seats, es):
         g.append(f'<polygon class="sh" points="{x},{y-h} {x+h},{y} {x},{y+h} {x-h},{y}"/>')
     else:
         w, hh = RECT_W[seats], 52
-        per = seats // 2
-        for i in range(per):
-            cx = x - w/2 + w*(i+0.5)/per
-            g.append(f'<circle class="ch" cx="{cx:.0f}" cy="{y-hh/2-15}" r="8"/><circle class="ch" cx="{cx:.0f}" cy="{y+hh/2+15}" r="8"/>')
+        top, bot = (seats + 1) // 2, seats // 2
+        for n_, cy_ in ((top, y - hh/2 - 15), (bot, y + hh/2 + 15)):
+            for i in range(n_):
+                cx = x - w/2 + w*(i+0.5)/n_
+                g.append(f'<circle class="ch" cx="{cx:.0f}" cy="{cy_:.0f}" r="8"/>')
         g.append(f'<rect class="sh" x="{x-w/2:.0f}" y="{y-hh/2:.0f}" width="{w}" height="{hh}" rx="6"/>')
     g.append(f'<text x="{x}" y="{y+(9 if len(tid) > 2 else 11)}" text-anchor="middle" class="tn{' t3' if len(tid) > 2 else ''}">{tid}</text></g>')
     return "".join(g)
