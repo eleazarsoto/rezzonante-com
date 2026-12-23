@@ -992,36 +992,70 @@ def _dishes(kind, lang):
 WAIT_TITLE = {"sunset-set-2027": "The Sunset Set", "sebastian-dominguez-2027": "Sebastián Domínguez Quartet", "musica-viva-2027": "Música Viva 2027", "master-class-2027": "Master Class"}
 SOLD_OUT = set()  # slugs de conciertos agotados; ejemplo: {"sunset-set-2027"}
 
-TABLE_IDS = list(range(1, 9))
+# Croquis real de 4to Sentido (Horacio): 14 mesas, 56 lugares. (id, cx, cy, forma, sillas)
+SEBAS_TABLES = [
+    ("A1", 240, 170, "r", 2), ("A2", 356, 170, "r", 4), ("M6", 472, 170, "d", 4), ("M7", 588, 170, "d", 4),
+    ("M8", 704, 170, "d", 4), ("M9", 820, 170, "r", 6), ("M10", 936, 170, "d", 4),
+    ("M1", 240, 430, "r", 2), ("M2", 356, 430, "d", 4), ("M3", 472, 430, "d", 4), ("M4", 588, 430, "r", 6),
+    ("M5", 704, 430, "d", 4), ("M11", 820, 430, "d", 4), ("M12", 936, 430, "d", 4),
+]
+RECT_W = {2: 70, 4: 88, 6: 104}
+
+def _table_svg(tid, x, y, kind, seats, es):
+    word = "Mesa " if es else "Table "
+    cap = (f"{seats} lugares" if es else f"{seats} seats")
+    g = [f'<g class="tb" role="button" tabindex="0" aria-label="{word}{tid}, {cap}" data-mesa="{word}{tid}" data-cap="{cap}">',
+         f'<circle class="hit" cx="{x}" cy="{y}" r="56"/>']
+    if kind == "d":
+        h = 46
+        for dx, dy in ((-33, -33), (33, -33), (33, 33), (-33, 33)):
+            g.append(f'<circle class="ch" cx="{x+dx}" cy="{y+dy}" r="8"/>')
+        g.append(f'<polygon class="sh" points="{x},{y-h} {x+h},{y} {x},{y+h} {x-h},{y}"/>')
+    else:
+        w, hh = RECT_W[seats], 52
+        per = seats // 2
+        for i in range(per):
+            cx = x - w/2 + w*(i+0.5)/per
+            g.append(f'<circle class="ch" cx="{cx:.0f}" cy="{y-hh/2-15}" r="8"/><circle class="ch" cx="{cx:.0f}" cy="{y+hh/2+15}" r="8"/>')
+        g.append(f'<rect class="sh" x="{x-w/2:.0f}" y="{y-hh/2:.0f}" width="{w}" height="{hh}" rx="6"/>')
+    g.append(f'<text x="{x}" y="{y+(9 if len(tid) > 2 else 11)}" text-anchor="middle" class="tn{' t3' if len(tid) > 2 else ''}">{tid}</text></g>')
+    return "".join(g)
 
 def table_map_html(lang):
     es = lang == "es"
-    tables = []
-    xs = [62, 140, 220, 298]
-    pos = [(x, 98) for x in xs] + [(x, 178) for x in xs]
-    for n, (x, y) in zip(TABLE_IDS, pos):
-        tables.append(f'<g class="tb" role="button" tabindex="0" data-mesa="{"Mesa " if es else "Table "}{n}">'
-                      f'<circle cx="{x}" cy="{y}" r="27"/>'
-                      f'<text x="{x}" y="{y-3}" text-anchor="middle">{"Mesa" if es else "Table"}</text>'
-                      f'<text x="{x}" y="{y+13}" text-anchor="middle" class="tn">{n}</text></g>')
-    stage = '<rect x="104" y="18" width="152" height="34" rx="6" class="stg"/><text x="180" y="40" text-anchor="middle" class="stt">' + ("Escenario" if es else "Stage") + '</text>'
-    svg = ('<svg class="tmap" viewBox="0 0 360 240" role="img" aria-label="' + ("Mapa de mesas" if es else "Table map") + '">'
-           + stage + "".join(tables) + '</svg>')
+    zones = ('<rect x="520" y="14" width="220" height="58" rx="6" class="stg"/>'
+             f'<text x="630" y="52" text-anchor="middle" class="stt">{"Escenario" if es else "Stage"}</text>'
+             '<rect x="180" y="596" width="396" height="56" rx="6" class="zn"/>'
+             f'<text x="378" y="632" text-anchor="middle" class="znt">{"Barra" if es else "Bar"}</text>'
+             '<rect x="584" y="596" width="396" height="56" rx="6" class="zn"/>'
+             f'<text x="782" y="632" text-anchor="middle" class="znt">{"Cocina" if es else "Kitchen"}</text>'
+             '<rect x="1010" y="230" width="96" height="270" rx="6" class="zn"/>'
+             f'<text x="1058" y="374" text-anchor="middle" class="znt" transform="rotate(-90 1058 365)">{"Entrada" if es else "Entrance"}</text>')
+    tables = "".join(_table_svg(*t, es) for t in SEBAS_TABLES)
+    svg = ('<svg class="tmap" viewBox="170 0 950 670" role="img" aria-label="' + ("Mapa de mesas de 4to Sentido" if es else "4to Sentido table map") + '">'
+           + zones + tables + '</svg>')
     label = "Elige tu mesa (opcional)" if es else "Choose your table (optional)"
     none = "Ninguna todavía" if es else "None yet"
     pre = "Mesa elegida: " if es else "Chosen table: "
+    help_ = ("Toca una mesa para elegirla. Toca de nuevo para quitarla. Los puntos son los lugares de cada mesa."
+             if es else "Tap a table to choose it. Tap again to clear it. The dots are each table's seats.")
     return (f'<fieldset><legend>{label}</legend>{svg}'
             f'<input type="hidden" name="mesa" value=""><p class="tb-sel" data-pre="{pre}" data-none="{none}">{none}</p>'
-            f'<p class="bp-help">{"Toca una mesa para elegirla. Toca de nuevo para quitarla." if es else "Tap a table to choose it. Tap again to clear it."}</p></fieldset>')
+            f'<p class="bp-help">{help_}</p></fieldset>')
 
-TABLE_CSS = ("<style>.tmap{width:100%;max-width:440px;display:block;margin:10px 0 6px}"
-             ".tmap .stg{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-dasharray:4 4}"
-             ".tmap .stt{fill:currentColor;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}"
-             ".tmap .tb{cursor:pointer;color:currentColor}"
-             ".tmap .tb circle{fill:none;stroke:currentColor;stroke-width:1.6;transition:all .2s}"
-             ".tmap .tb text{fill:currentColor;font-size:12.5px}.tmap .tb .tn{font-size:21px;font-family:Georgia,serif}"
-             ".tmap .tb:hover circle,.tmap .tb:focus circle{fill:currentColor;fill-opacity:.15}"
-             ".tmap .tb.on circle{fill:currentColor;fill-opacity:.9}.tmap .tb.on text{fill:var(--tb-on,#2A143F)}"
+TABLE_CSS = ("<style>.tmap{width:100%;max-width:600px;display:block;margin:10px 0 6px}"
+             ".tmap .stg{fill:none;stroke:currentColor;stroke-opacity:.6;stroke-width:2;stroke-dasharray:8 6}"
+             ".tmap .stt{fill:currentColor;font-size:26px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}"
+             ".tmap .zn{fill:currentColor;fill-opacity:.06;stroke:currentColor;stroke-opacity:.35;stroke-width:2}"
+             ".tmap .znt{fill:currentColor;font-size:24px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}"
+             ".tmap .tb{cursor:pointer;color:currentColor;outline:none}"
+             ".tmap .tb .hit{fill:transparent}"
+             ".tmap .tb .sh{fill:none;stroke:currentColor;stroke-width:3;transition:all .2s}"
+             ".tmap .tb .ch{fill:currentColor;fill-opacity:.45;transition:all .2s}"
+             ".tmap .tb .tn{fill:currentColor;font-size:31px;letter-spacing:-.02em;font-family:Georgia,serif;font-weight:700}"
+             ".tmap .tb .tn.t3{font-size:25px}"
+             ".tmap .tb:hover .sh,.tmap .tb:focus .sh{fill:currentColor;fill-opacity:.15}"
+             ".tmap .tb.on .sh{fill:currentColor;fill-opacity:.9}.tmap .tb.on .ch{fill-opacity:.95}.tmap .tb.on .tn{fill:var(--tb-on,#2A143F)}"
              ".tb-sel{margin:4px 0 0;font-weight:600}</style>")
 
 PRECIO_BOLETO = {"sunset-set-2027": 700, "sebastian-dominguez-2027": 700, "musica-viva-2027": 250}
@@ -1121,7 +1155,7 @@ ORDER_JS = ('(function(){var END=' + json.dumps(SUNSET_ENDPOINT) + ';'
 TABLE_JS = ('(function(){function pick(t){var f=t.closest("form");if(!f)return;var inp=f.querySelector("input[name=mesa]");'
  'var cur=f.querySelector(".tb.on");if(cur===t){t.classList.remove("on");t.setAttribute("aria-pressed","false");inp.value="";}'
  'else{if(cur){cur.classList.remove("on");cur.setAttribute("aria-pressed","false");}t.classList.add("on");t.setAttribute("aria-pressed","true");inp.value=t.getAttribute("data-mesa");}'
- 'var sel=f.querySelector(".tb-sel");if(sel){sel.textContent=inp.value?sel.getAttribute("data-pre")+inp.value:sel.getAttribute("data-none");}}'
+ 'var sel=f.querySelector(".tb-sel");if(sel){sel.textContent=inp.value?sel.getAttribute("data-pre")+inp.value+(t.classList.contains("on")&&t.getAttribute("data-cap")?" · "+t.getAttribute("data-cap"):""):sel.getAttribute("data-none");}}'
  'document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".tb");if(t)pick(t);});'
  'document.addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var t=e.target.closest&&e.target.closest(".tb");if(t){e.preventDefault();pick(t);}});})();')
 
